@@ -16,8 +16,8 @@ import java.io.IOException;
 public class UserServlet extends HttpServlet {
 
 
-   private static final long serialVersionUID = 1L;
-   private UserService userService;
+    private static final long serialVersionUID = 1L;
+    private UserService userService;
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -36,10 +36,16 @@ public class UserServlet extends HttpServlet {
         // student #, staff #, professor #
         String instID = req.getParameter("instID");
 
-        //add validation -> validate based on instID format??
+
+        // TODO: add validation -> validate based on instID format??
+
 
         //if instID matches format of StudentID
-        //create new Student
+
+        // create new Student
+        // user = new StudentUser(id, username, password, firstName, lastName, email.instID);
+        // basic syntax to create record in db with user reg, need to customize
+        // userService.registerUser(user);
 
         //else if instID matches format of ProfessorID
         //create new professor
@@ -53,6 +59,6 @@ public class UserServlet extends HttpServlet {
         // TODO: likely need to separate format of instID to another class
 
 
-        }
     }
+}
 }
