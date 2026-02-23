@@ -1,10 +1,8 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.dao.UserDao;
-import com.proctorhub.repository.UserRepository;
+
 import com.proctorhub.service.UserService;
 import com.proctorhub.user.User;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -40,18 +38,18 @@ public class UserServlet extends HttpServlet {
         // TODO: add validation -> validate based on instID format??
 
 
-        //if instID matches format of StudentID
+        // if instID matches format of StudentID
 
         // create new Student
         // user = new StudentUser(id, username, password, firstName, lastName, email.instID);
         // basic syntax to create record in db with user reg, need to customize
         // userService.registerUser(user);
 
-        //else if instID matches format of ProfessorID
-        //create new professor
+        // else if instID matches format of ProfessorID
+        // create new professor
 
-        //else if instID matches format of StaffID
-        //create new disability counselor
+        // else if instID matches format of StaffID
+        // create new disability counselor
 
         // BUT then... how do you make it so in the future new roles can be added?
         // OR if a new school buys software and has different formats?
@@ -61,4 +59,4 @@ public class UserServlet extends HttpServlet {
 
     }
 }
-}
+
