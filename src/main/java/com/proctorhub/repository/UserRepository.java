@@ -22,5 +22,6 @@ public interface UserRepository {
     void createUser(User user);
     //update a user
     void updateUser(User user);
+    void deleteLog(String id);
 
 }
