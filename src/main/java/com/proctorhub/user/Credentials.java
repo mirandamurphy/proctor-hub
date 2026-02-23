@@ -11,8 +11,22 @@ import java.util.List;
 public class Credentials {
     private String username;
     //password will need to be changed be more secure
+    // PBKDF2??
     private String password;
 
+
+    // password handling: Bcrypt
+    // take plain text from user for password
+    // run an algorithm on it
+    // find hash (unique fingerprint) // from plain text you can get hash, but you cannot get plain text from hash
+    // enter encrypted value into db
+
+    // rounds 10 = 2^10
+    // $2a$10$Q/fOtV0RAyxAvx21dqMRY.UaEm0TpknkSwd5/vf52mNlXbfmoFTxK
+    // $10 = round #
+
+    // every time a user creates an account, do not store pswd as pain text
+    // need to implement Bcrypt: 1. when user registers 2. when you validate
 
 
 
@@ -29,7 +43,7 @@ public class Credentials {
      * @return true if the enteredPassword equals saved password
      *
      */
-    public boolean verifyPassword(String enteredPassword){
+    /* public boolean verifyPassword(String enteredPassword){
         if(!(enteredPassword == null)) {
         return enteredPassword.equals(this.password);
     }
@@ -39,12 +53,14 @@ public class Credentials {
      *
      * @param enteredEmail
      * @return
-     */
+     *
     public boolean validateEmail(String enteredEmail){
         char symbol;
         if(!enteredEmail.contains('@')
 
     }
+
+    */
 
     public void setPassword(String password) {
         this.password = password;
