@@ -8,6 +8,7 @@ import java.util.Map;
 /**
  * Implements business and application logic for User
  * Calls UserDao to save to DB
+ * @author Miranda
  */
 public interface UserRepository {
 
