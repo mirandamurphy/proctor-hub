@@ -7,15 +7,15 @@ public class UserService {
 
     private UserRepository userRepo;
 
+
     /**
      * Calls createUser() from UserRepository (UserDao implementation used)
      * Creates a User record in the database
      * @author Miranda
      * @param user
-     * @return user
+     * @return user stored in the database
      */
-    public User register(User user){
-        userRepo.createUser(user);
-        return user;
+    public User registerUser(User user){
+        return userRepo.createUser(user);
     }
 }

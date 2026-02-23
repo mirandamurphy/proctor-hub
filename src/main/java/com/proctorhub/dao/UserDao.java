@@ -33,7 +33,8 @@ public class UserDao implements UserRepository {
             // get connection to database
             // write SQL query to get specific user by id
             // execute query, get ResultSet and return User info
-        }   // catch exceptions
+        }
+        // catch exceptions
         {
             // print exceptions
         }
@@ -41,16 +42,22 @@ public class UserDao implements UserRepository {
     }
 
     @Override
-    public void createUser(User user) {
-        // get connection to database
-        // write SQL query to get the user, insert details into table
-        // prepare statement
-        // execute query
-    } // catch exceptions
+    public User createUser(User user) {
+        try {
+            // get connection to database
+            // write SQL query to get the user, insert details into table
+            // prepare statement
+            // execute query
+        }
+        // catch exceptions
 
-    {
-        // print exceptions
+        {
+            // print exceptions
+        }
+        //return user
     }
+
+
 
     @Override
     public void updateUser(User user) {

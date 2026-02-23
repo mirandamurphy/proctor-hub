@@ -20,7 +20,7 @@ public interface UserRepository {
     // Read 1 user
     User readUser(String id);
     //create a user
-    void createUser(User user);
+    User createUser(User user);
     //update a user
     void updateUser(User user);
     void deleteLog(String id);
