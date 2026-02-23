@@ -1,5 +1,8 @@
 package com.proctorhub.user;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * User credentials class
  * @param
@@ -10,10 +13,13 @@ public class Credentials {
     //password will need to be changed be more secure
     private String password;
 
+
+
+
+
     public Credentials(){
 
     }
-
 
     /**
      * login() will call this method
@@ -24,7 +30,20 @@ public class Credentials {
      *
      */
     public boolean verifyPassword(String enteredPassword){
+        if(!(enteredPassword == null)) {
         return enteredPassword.equals(this.password);
+    }
+
+    /**
+     * Checks that an email entered contains the @ symbol and a valid domain
+     *
+     * @param enteredEmail
+     * @return
+     */
+    public boolean validateEmail(String enteredEmail){
+        char symbol;
+        if(!enteredEmail.contains('@')
+
     }
 
     public void setPassword(String password) {
@@ -39,4 +58,8 @@ public class Credentials {
     public void setUsername(String username) {
         this.username = username;
     }
+
+
+
+    
 }
