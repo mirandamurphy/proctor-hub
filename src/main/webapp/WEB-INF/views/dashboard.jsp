@@ -12,7 +12,7 @@
     <h2 class="addname">Dashboard</h2>
     <%
         /*
-        This should be added to ALL secure pages:
+        TODO: This should be added to ALL secure pages:
 
         label = Cache-Control
         instructions: no-cache, no-store, must-revalidate
@@ -24,7 +24,10 @@
                           while fresh: response can be stored in caches and reused
                           if stale: response must be revalidated by origin server before reuse
         */
-        response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate" );
+        response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate" ); // works on HTTP 1.1
+        response.setHeader("Pragma", "no-cache"); // works on HTTP 1.0
+        response.setHeader("Expires", "0"); // works on proxy server
+
         // Check if user is logged in to access secure page (*needs to be added to every secure page*)
         if(session.getAttribute("username") == null) {
             response.sendRedirect("login.jsp");
