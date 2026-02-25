@@ -12,18 +12,21 @@
     <h2 class="addname">Dashboard</h2>
     <%
         // Check if user is logged in to access secure page (*needs to be added to every secure page*)
-        String username = (String) session.getAttribute("username");
-        if(username != null) {
+        if(session.getAttribute("username") == null) {
+            response.sendRedirect("login.jsp");
+        }
             %>
-    <p>Welcome, <%=username%>!</p>
-    <p><a href="logout.jsp">Logout</a></p>
+    <!--switch to first name-->
+    Welcome ${username}
 
-    <% } else { %>
-
-    <p>Please login to access the ProctorHub dashboard <a href="login.jsp">Login</a></p>
-    <% } %>
-
+    <!--links to user features-->
 </div>
+
+<!-- When Logout button is clicked, it will call LogoutServlet-->
+<form action="Logout">
+    <input type="submit" value="logout">
+
+</form>
 
 </body>
 </html>
