@@ -13,7 +13,7 @@ public class LoginServlet extends HttpServlet {
 
     // not keeping getting user credentials as doGet, testing if it works right now
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
        String username = request.getParameter("username");
        String password = request.getParameter("password");
 
