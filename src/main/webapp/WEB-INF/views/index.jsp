@@ -22,7 +22,7 @@
 
     <!--Login Form-->
 
-    <form class="form-login" method="post" action="login.jsp">
+    <form class="form-login" action="login">
         <h2 class="addname">Login</h2>
         <% if (request.getParameter("error") != null) { %>
         <div class="alert alert-danger" role="alert">
@@ -30,11 +30,11 @@
         </div>
         <% } %>
         <div class="addname">
-            <label for="username" class="form-label">Username</label>
+            <label for="username" class="form-label">Username: </label>
             <input type="text" id="username" name="username" class="form-control" required>
         </div>
         <div class="addname">
-            <label for="password" class="form-label">Password</label>
+            <label for="password" class="form-label">Password: </label>
             <input type="password" id="password" name="password" class="form-control" required>
         </div>
         <button class="button btn-primary" type="submit">Login</button>
