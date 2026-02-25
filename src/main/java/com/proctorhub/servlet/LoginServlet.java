@@ -10,6 +10,7 @@ import java.io.IOException;
 
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
 
     // not keeping getting user credentials as doGet, testing if it works right now
     @Override
@@ -17,7 +18,8 @@ public class LoginServlet extends HttpServlet {
        String username = request.getParameter("username");
        String password = request.getParameter("password");
 
-       if(username.equals("usernameindb") && password.equals("passwordindb")){
+       // replace with what is saved in db
+       if(username.equals("dummy") && password.equals("dummy")){
 
            // set data in session; username entered at login
            HttpSession session = request.getSession();
