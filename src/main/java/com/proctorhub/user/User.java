@@ -9,6 +9,8 @@ import com.proctorhub.exceptions.UnverifiedAccountException;
 
 public abstract class User {
 
+
+
     Credentials credentials;
 
     boolean isVerified;
