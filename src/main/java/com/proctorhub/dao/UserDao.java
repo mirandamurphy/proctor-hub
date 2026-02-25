@@ -1,13 +1,14 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.repository.UserRepository;
-import com.proctorhub.user.User;
-
+//import com.proctorhub.repository.UserRepository;
+//import com.proctorhub.user.User;
+//
 import java.util.Map;
 
 /**
  * This class handles all DB logic
  */
+/*
 public class UserDao implements UserRepository {
 
     @Override
@@ -87,3 +88,4 @@ public class UserDao implements UserRepository {
 
     }
 }
+*/
