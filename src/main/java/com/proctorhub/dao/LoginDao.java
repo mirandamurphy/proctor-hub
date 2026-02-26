@@ -14,9 +14,9 @@ import java.sql.SQLException;
 public class LoginDao {
 
     // TODO: fix password to handle password hashing
-    private static final String loginQuery = "SELECT * FROM USER WHERE email = ? AND password_hash = ?";
+    private static final String loginQuery = "SELECT * FROM USER WHERE email = ? AND password = ?";
 
-    public boolean validateCredentials(String username, String password){
+    public boolean validateCredentials(String username, String passwordHash){
 
 
         // Get connection to db, execute login SQL query,
@@ -28,7 +28,7 @@ public class LoginDao {
 
             // set parameters in SQL query to what user entered
             statement.setString(1, username);
-            statement.setString(2, password);
+            statement.setString(2, passwordHash);
             // execute query
             ResultSet resultSet = statement.executeQuery();
 

@@ -1,4 +1,7 @@
 package com.proctorhub.servlet;
+import com.proctorhub.beans.User;
+import com.proctorhub.dao.LoginDao;
+
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -11,6 +14,7 @@ import javax.servlet.http.HttpSession;
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
+    private LoginDao loginDao;
 
     // not keeping getting user credentials as doGet, testing if it works right now
     @Override
@@ -19,6 +23,8 @@ public class LoginServlet extends HttpServlet {
        String password = request.getParameter("password");
 
        // replace with what is saved in db
+        User user = loginDao.validateCredentials(username, password);
+
        if(username.equals("dummy") && password.equals("dummy")){
 
            // set data in session; username entered at login
