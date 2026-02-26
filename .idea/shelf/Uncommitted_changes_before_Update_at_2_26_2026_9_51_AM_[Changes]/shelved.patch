@@ -1,0 +1,19 @@
+Index: src/main/java/com/proctorhub/servlet/LogoutServlet.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.proctorhub.servlet;\r\n\r\nimport javax.servlet.ServletException;\r\nimport javax.servlet.annotation.WebServlet;\r\nimport javax.servlet.http.HttpServlet;\r\nimport javax.servlet.http.HttpServletRequest;\r\nimport javax.servlet.http.HttpServletResponse;\r\nimport javax.servlet.http.HttpSession;\r\nimport java.io.IOException;\r\n\r\n/**\r\n * @author Miranda\r\n *\r\n * Called when logout button is clicked on Dashboard\r\n * Removes username attribute from session (to prevent hitting backspace and accessing secure page when logged out)\r\n * And invalidates session by removing all data associated with it\r\n * Once logged out, it redirects back to the login page\r\n */\r\n@WebServlet(urlPatterns = \"/logout\")\r\npublic class LogoutServlet extends HttpServlet {\r\n\r\n    @Override\r\n    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {\r\n\r\n        // when logout button is clicked, data is removed from the session\r\n        HttpSession session = request.getSession();\r\n        // remove username attribute from session\r\n        session.removeAttribute(\"username\");\r\n        // terminate user session and remove all data associated with it\r\n        session.invalidate();\r\n        // once logged out, go back to login page\r\n        response.sendRedirect(\"login.jsp\");\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/proctorhub/servlet/LogoutServlet.java b/src/main/java/com/proctorhub/servlet/LogoutServlet.java
+--- a/src/main/java/com/proctorhub/servlet/LogoutServlet.java	(revision 4df96f33225d87e521895f0a4adae687ff103eff)
++++ b/src/main/java/com/proctorhub/servlet/LogoutServlet.java	(date 1772113314749)
+@@ -17,7 +17,7 @@
+  * Once logged out, it redirects back to the login page
+  */
+ @WebServlet(urlPatterns = "/logout")
+-public class LogoutServlet extends HttpServlet {
++public class git LogoutServlet extends HttpServlet {
+ 
+     @Override
+     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
