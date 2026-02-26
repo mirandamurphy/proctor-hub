@@ -4,7 +4,7 @@ import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.exceptions.UnverifiedAccountException;
 
 /**
- *
+ * @author Miranda
  */
 
 public abstract class User {

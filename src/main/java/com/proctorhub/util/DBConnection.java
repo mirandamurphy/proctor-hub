@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
+ * @author Miranda
  * Connection to MySQL DB
  */
 public class DBConnection {
