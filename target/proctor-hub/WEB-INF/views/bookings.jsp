@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="java.util.*" %>
 <%@ page import="com.proctorhub.model.*" %>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,11 +9,35 @@
   <title>Proctor Hub - My Bookings</title>
   <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
 </head>
+
 <body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="<%= request.getContextPath() %>/" class="logo">
+        Proctor Hub
+      </a>
+
+      <div class="nav-actions">
+        <a href="<%= request.getContextPath() %>/login" class="login-btn">
+          Login
+        </a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
+
+    <!-- Back Button (Top Left) -->
+    <div class="top-back">
+      <a href="<%= request.getContextPath() %>/" class="back-btn">
+        <span class="arrow">←</span> Back to Home
+      </a>
+    </div>
+
     <header class="header">
-      <h1>Proctor Hub — My Bookings</h1>
-      <a class="link" href="<%= request.getContextPath() %>/">← Back to Home</a>
+      <h1>My Bookings</h1>
     </header>
 
     <% String flash = (String) request.getAttribute("flash"); %>
@@ -28,15 +53,18 @@
       List<Exam> exams = (List<Exam>) request.getAttribute("exams");
 
       Map<Integer, Exam> examMap = new HashMap<>();
-      for (Exam e : exams) examMap.put(e.getId(), e);
+      if (exams != null) {
+        for (Exam e : exams) examMap.put(e.getId(), e);
+      }
     %>
 
     <section class="card">
       <h2>Student ID: <span class="pill"><%= studentId %></span></h2>
 
       <% if (bookings == null || bookings.isEmpty()) { %>
-        <p class="muted">No bookings found.</p>
+        <p class="muted-2">No bookings found.</p>
       <% } else { %>
+
         <table>
           <thead>
             <tr>
@@ -49,6 +77,7 @@
               <th>Cancel</th>
             </tr>
           </thead>
+
           <tbody>
           <% for (Booking b : bookings) {
                Exam e = examMap.get(b.getExamId());
@@ -71,8 +100,14 @@
           <% } %>
           </tbody>
         </table>
+
       <% } %>
     </section>
+
+    <footer class="footer">
+      Proctor Hub (MVP base)
+    </footer>
+
   </div>
 </body>
 </html>
