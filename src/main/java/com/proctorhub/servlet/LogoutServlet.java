@@ -1,5 +1,6 @@
 package com.proctorhub.servlet;
 
+
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -8,26 +9,27 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-
-@WebServlet(urlPatterns = {"/logout"})
-public class LogoutServlet extends HttpServlet {
+/**
+ * @author Miranda
+ *
+ * Called when logout button is clicked on Dashboard
+ * Removes username attribute from session (to prevent hitting backspace and accessing secure page when logged out)
+ * And invalidates session by removing all data associated with it
+ * Once logged out, it redirects back to the login page
+ */
+@WebServlet(urlPatterns = "/logout")
+public class git LogoutServlet extends HttpServlet {
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // preserve a flash message across invalidation
-        HttpSession old = req.getSession(false);
-        String flash = null;
-        if (old != null) {
-            flash = (String) old.getAttribute("flash");
-            old.invalidate();
-        }
-        HttpSession session = req.getSession(true);
-        session.setAttribute("flash", "You have been logged out.");
-        if (flash != null) {
-            // carry old flash if any
-            session.setAttribute("flash", flash);
-        }
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        resp.sendRedirect(req.getContextPath() + "/");
+        // when logout button is clicked, data is removed from the session
+        HttpSession session = request.getSession();
+        // remove username attribute from session
+        session.removeAttribute("username");
+        // terminate user session and remove all data associated with it
+        session.invalidate();
+        // once logged out, go back to login page
+        response.sendRedirect("login.jsp");
     }
 }

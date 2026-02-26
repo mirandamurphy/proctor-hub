@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <title>Proctor Hub - Login</title>
   <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
-</head>
+  </head>
 
 <body class="auth login">
   <nav class="navbar">
@@ -56,3 +56,4 @@
   </div>
 </body>
 </html>
+
