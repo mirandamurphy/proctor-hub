@@ -1,9 +1,5 @@
 package com.proctorhub.user;
 
-import com.proctorhub.exceptions.InvalidCredentialsException;
-import com.proctorhub.exceptions.UnverifiedAccountException;
-import com.proctorhub.model.Exam;
-
 ///**
 // * Professors can create exams and view accommodations on student profiles
 // */

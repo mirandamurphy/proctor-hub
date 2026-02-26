@@ -1,5 +1,9 @@
 package com.proctorhub.beans;
 
+/**
+ * Bean to represent Student Entity
+ * @author Miranda
+ */
 public class Student extends User {
     private String firstName;
     private String lastName;
