@@ -23,9 +23,8 @@
         <% String user = (String) session.getAttribute("currentUser");
            if (user != null) { %>
           <span class="muted">Hello, <%= user %></span>
-          <a href="<%= request.getContextPath() %>/logout" class="login-btn">
-            Logout
-          </a>
+          <a href="<%= request.getContextPath() %>/account" class="login-btn" style="margin-left:8px;">Account</a>
+          <a href="<%= request.getContextPath() %>/logout" class="login-btn" style="margin-left:8px;">Logout</a>
         <% } else { %>
           <a href="<%= request.getContextPath() %>/login" class="login-btn">
             Login

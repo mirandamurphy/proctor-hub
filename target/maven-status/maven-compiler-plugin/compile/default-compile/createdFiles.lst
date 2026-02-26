@@ -13,6 +13,7 @@ com\proctorhub\servlet\ForgotServlet.class
 com\proctorhub\user\ExamCreator.class
 com\proctorhub\model\Accommodation.class
 com\proctorhub\servlet\LoginServlet.class
+com\proctorhub\servlet\AccountsServlet.class
 com\proctorhub\servlet\ResetServlet.class
 com\proctorhub\servlet\BookExamServlet.class
 com\proctorhub\dao\UserDao.class

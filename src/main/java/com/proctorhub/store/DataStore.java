@@ -176,4 +176,27 @@ public class DataStore {
         RESET_TOKENS.remove(token);
         return null;
     }
+
+    /**
+     * Change the password for a logged-in user. Returns null on success or an
+     * error message.
+     */
+    public static synchronized String changePassword(String username, String oldPassword, String newPassword) {
+        if (username == null || oldPassword == null || newPassword == null) {
+            return "All fields are required.";
+        }
+        String u = username.trim();
+        String stored = USERS.get(u);
+        if (stored == null) {
+            return "User not found.";
+        }
+        if (!stored.equals(oldPassword)) {
+            return "Old password is incorrect.";
+        }
+        if (newPassword.isEmpty()) {
+            return "New password cannot be empty.";
+        }
+        USERS.put(u, newPassword);
+        return null;
+    }
 }
