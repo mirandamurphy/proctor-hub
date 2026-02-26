@@ -9,8 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add Student, Professor, Course tables">
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add POJO's for current DB tables">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/ExamBean.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/ExamBean.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/ExamDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/ExamDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Exam.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Exam.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -494,7 +497,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772126193046</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="Add JUnit dependency to Maven pom.xml">
+      <option name="closed" value="true" />
+      <created>1772126596916</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1772126596916</updated>
+    </task>
+    <task id="LOCAL-00031" summary="Add POJO's for current DB tables">
+      <option name="closed" value="true" />
+      <created>1772128571225</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1772128571225</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -512,8 +531,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added maven" />
-    <MESSAGE value="Created user package to begin adding user functionality. Created exception package to handle custom exceptions. Created dao package to add DAO's. Created util package to add DB connection for MySQL." />
     <MESSAGE value="Added null check for enteredPassword in verifyPassword() to prevent a NullPointerException when called" />
     <MESSAGE value="Created UserService class which will provide the logic needed to operate on the data sent to and from the UserDao and the client. Created UserRepository interface which will be used to manage User entity data." />
     <MESSAGE value="Added CRUD methods to UserRepository interface which will be called by the UserDao to complete db actions" />
@@ -537,6 +554,8 @@
     <MESSAGE value="add db connection" />
     <MESSAGE value="Add inst_id column in User table to store user institution id" />
     <MESSAGE value="Add Student, Professor, Course tables" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add Student, Professor, Course tables" />
+    <MESSAGE value="Add JUnit dependency to Maven pom.xml" />
+    <MESSAGE value="Add POJO's for current DB tables" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add POJO's for current DB tables" />
   </component>
 </project>

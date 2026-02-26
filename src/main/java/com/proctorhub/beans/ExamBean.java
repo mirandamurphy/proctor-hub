@@ -1,4 +1,7 @@
 package com.proctorhub.beans;
+import java.sql.Date;
+import java.sql.Time;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 /**
@@ -6,18 +9,27 @@ import java.time.LocalDateTime;
  * @author Miranda
  */
 public class ExamBean {
-    private String name;
+    private int examId;
+    private String title;
     private String format;
     private String duration;
     // date-time with a timezone?
     private LocalDateTime dueDate;
 
-    public String getName() {
-        return name;
+    public void setExamId(int examId) {
+        this.examId = examId;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public int getExamId() {
+        return examId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getFormat() {
@@ -36,8 +48,9 @@ public class ExamBean {
         this.duration = duration;
     }
 
-    public LocalDateTime getDueDate() {
-        return dueDate;
+    // make date compatible with MySQL data type
+    public Timestamp getDueDate() {
+        return Timestamp.valueOf(this.dueDate);
     }
 
     public void setDueDate(LocalDateTime dueDate) {

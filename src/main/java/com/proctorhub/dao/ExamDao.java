@@ -1,16 +1,13 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.model.Exam;
+import com.proctorhub.beans.ExamBean;
 import com.proctorhub.util.DBConnection;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 public class ExamDao {
 
-    public static void addExam(Exam exam) throws SQLException {
+    public static void addExam(ExamBean exam) {
         try{
             Connection connection = DBConnection.getConnectionToDatabase();
 
@@ -19,6 +16,26 @@ public class ExamDao {
             // PreparedStatement with option to get auto-generated keys
             PreparedStatement statement = connection.prepareStatement(CREATE_EXAM_QUERY, Statement.RETURN_GENERATED_KEYS);
             statement.setString(1, exam.getTitle());
-            statement.setString(2, exam.get);
+            statement.setString(2, exam.getFormat());
+            statement.setString(3, exam.getDuration());
+            statement.setTimestamp(4, exam.getDueDate());
+
+            statement.executeQuery();
+
+            // Get auto-generated keys
+            ResultSet resultSet = statement.getGeneratedKeys();
+
+            // get exam PK from Exam table
+            if(resultSet.next()){
+                exam.setExamId(resultSet.getInt(1));
+                resultSet.close();
+                statement.close();
+            }
+
+            } catch (ClassNotFoundException exception) {
+            exception.printStackTrace();
+        } catch (SQLException exception){
+            exception.printStackTrace();
+        }
     }
 }
