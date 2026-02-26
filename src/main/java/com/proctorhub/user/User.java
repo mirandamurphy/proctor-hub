@@ -4,17 +4,27 @@ import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.exceptions.UnverifiedAccountException;
 
 /**
- *
+ * @author Miranda
  */
 
-//public abstract class User {
-//
-//
-//
+public abstract class User {
+
+    private int institutionID;
+
+
+    public int getInstitutionID(){
+        return institutionID;
+    }
+
+}
+
+
+
+
 //    Credentials credentials;
-//
+
 //    boolean isVerified;
-//
+
 //    /**
 //     * Checks if user has verified their account and verifies their password
 //     *
