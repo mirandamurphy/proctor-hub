@@ -9,11 +9,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add POJO's for current DB tables">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add role_ids to allow for authorization">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AssignAccommodationServlet.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/webapp/META-INF/context.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/ExamBean.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/ExamBean.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/ExamDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/ExamDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Exam.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Exam.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/BookExamServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/BookExamServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/CancelBookingServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/CancelBookingServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ForgotServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ForgotServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/MyBookingsServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/MyBookingsServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/StudentServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,7 +127,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "configurable.group.editor",
+    "settings.editor.selected.configurable": "preferences.applicationServers",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -513,7 +519,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772128571225</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="Add Exam from ExamDao">
+      <option name="closed" value="true" />
+      <created>1772129661225</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1772129661225</updated>
+    </task>
+    <task id="LOCAL-00033" summary="Add role_ids to allow for authorization">
+      <option name="closed" value="true" />
+      <created>1772132321015</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1772132321015</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -531,8 +553,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added null check for enteredPassword in verifyPassword() to prevent a NullPointerException when called" />
-    <MESSAGE value="Created UserService class which will provide the logic needed to operate on the data sent to and from the UserDao and the client. Created UserRepository interface which will be used to manage User entity data." />
     <MESSAGE value="Added CRUD methods to UserRepository interface which will be called by the UserDao to complete db actions" />
     <MESSAGE value="Outlined CRUD method implementation in UserDao class" />
     <MESSAGE value="created register() method in UserService class so a user record will be created in the database" />
@@ -556,6 +576,8 @@
     <MESSAGE value="Add Student, Professor, Course tables" />
     <MESSAGE value="Add JUnit dependency to Maven pom.xml" />
     <MESSAGE value="Add POJO's for current DB tables" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add POJO's for current DB tables" />
+    <MESSAGE value="Add Exam from ExamDao" />
+    <MESSAGE value="Add role_ids to allow for authorization" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add role_ids to allow for authorization" />
   </component>
 </project>

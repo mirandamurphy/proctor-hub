@@ -4,12 +4,17 @@ import com.proctorhub.model.Booking;
 import com.proctorhub.store.DataStore;
 
 import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 import java.io.IOException;
 import java.util.List;
 
 @WebServlet(urlPatterns = {"/my-bookings"})
+@ServletSecurity(
+        value = @HttpConstraint(rolesAllowed = {"admin","student"})
+)
 public class MyBookingsServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

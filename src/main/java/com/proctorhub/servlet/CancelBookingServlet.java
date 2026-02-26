@@ -3,11 +3,16 @@ package com.proctorhub.servlet;
 import com.proctorhub.store.DataStore;
 
 import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 import java.io.IOException;
 
 @WebServlet(urlPatterns = {"/cancel"})
+@ServletSecurity(
+        value = @HttpConstraint(rolesAllowed = {"admin","student"})
+)
 public class CancelBookingServlet extends HttpServlet {
 
     @Override
