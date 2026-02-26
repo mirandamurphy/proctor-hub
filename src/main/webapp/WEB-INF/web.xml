@@ -5,8 +5,11 @@
   xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
                       http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
   version="4.0">
-
   <display-name>Proctor Hub</display-name>
 
-  
+  <!-- direct root requests to the home servlet -->
+  <welcome-file-list>
+    <welcome-file>home</welcome-file>
+  </welcome-file-list>
+
 </web-app>
