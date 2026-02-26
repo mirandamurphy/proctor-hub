@@ -1,8 +1,12 @@
 package com.proctorhub.beans;
 
+import com.proctorhub.dao.LoginDao;
+
 /**
  * @author Miranda
- * Bean to represent User Entity
+ * Bean to represent User Entity]
+ * Interface between login.jsp and LoginDao
+ *
  */
 
 public class User {
@@ -13,6 +17,7 @@ public class User {
     private String email;
     private String password_hash;
     private boolean verifiedStatus = false;
+    private LoginDao loginDao = new LoginDao();
 
     public int getUserId() {
         return userId;

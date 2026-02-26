@@ -22,9 +22,8 @@ public class LoginDao {
         // Get connection to db, execute login SQL query,
         //TODO: fix exceptions
         try{
-            Connection dbConnection = DBConnection.getConnectionToDatabase();
-
-            PreparedStatement statement = dbConnection.prepareStatement(loginQuery);
+            Connection connection = DBConnection.getConnectionToDatabase();
+            PreparedStatement statement = connection.prepareStatement(loginQuery);
 
             // set parameters in SQL query to what user entered
             statement.setString(1, username);
