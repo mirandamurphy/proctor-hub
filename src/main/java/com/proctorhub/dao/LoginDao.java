@@ -16,7 +16,7 @@ public class LoginDao {
     // TODO: fix password to handle password hashing
     private static final String loginQuery = "SELECT * FROM USER WHERE email = ? AND password = ?";
 
-    public boolean validateCredentials(String username, String passwordHash){
+    public boolean validateCredentials(String username, String hashedPswd){
 
 
         // Get connection to db, execute login SQL query,
@@ -27,7 +27,7 @@ public class LoginDao {
 
             // set parameters in SQL query to what user entered
             statement.setString(1, username);
-            statement.setString(2, passwordHash);
+            statement.setString(2, hashedPswd);
             // execute query
             ResultSet resultSet = statement.executeQuery();
 

@@ -1,4 +1,5 @@
 package com.proctorhub.servlet;
+import com.proctorhub.BCrypt.BCrypt;
 import com.proctorhub.beans.User;
 import com.proctorhub.dao.LoginDao;
 
@@ -22,8 +23,20 @@ public class LoginServlet extends HttpServlet {
        String username = request.getParameter("username");
        String password = request.getParameter("password");
 
+       User user = loginDao.get
+       // hash password for first time
+       String hashedPwd = BCrypt.hashpw(password, BCrypt.gensalt());
+       // check if an unencrypted password matches one that has previously been hashed
+        if(BCrypt.checkpw(password, hashedPwd)){
+            // it matches
+            if()
+            }
+        } else {
+            // it does not match
+        }
+
        // replace with what is saved in db
-        User user = loginDao.validateCredentials(username, password);
+       // User user = loginDao.validateCredentials(username, password);
 
        if(username.equals("dummy") && password.equals("dummy")){
 
