@@ -8,7 +8,7 @@ import com.proctorhub.model.Accommodation;
  */
 public interface AccommodationProvider {
 
-   void addAccommodation(Accommodation accommodation, Student student);
-   void removeAccommodation(Accommodation accommodation, Student student);
+    // void addAccommodation(Accommodation accommodation, Student student);
+  // void removeAccommodation(Accommodation accommodation, Student student);
 
 }

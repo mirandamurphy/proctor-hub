@@ -1,7 +1,5 @@
 package com.proctorhub.servlet;
-
 import java.io.IOException;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -14,7 +12,20 @@ public class LoginServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
+       String username = request.getParameter("username");
+       String password = request.getParameter("password");
+
+       if(username.equals("usernameindb") && password.equals("passwordindb")){
+
+           // set data in session; username entered at login
+           HttpSession session = request.getSession();
+           session.setAttribute("username", username);
+           // call dashboard.jsp
+           response.sendRedirect("dashboard.jsp");
+        } else {
+           // redirect back to login.jsp if credentials are not correct
+           response.sendRedirect("login.jsp");
+       }
     }
 
     @Override
