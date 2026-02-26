@@ -1,14 +1,18 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.store.DataStore;
+import java.io.IOException;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
-import java.io.IOException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
-@WebServlet(urlPatterns = {"/"})
+import com.proctorhub.store.DataStore;
+
+@WebServlet(urlPatterns = {"/home"})
 public class HomeServlet extends HttpServlet {
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setAttribute("exams", DataStore.getExams());

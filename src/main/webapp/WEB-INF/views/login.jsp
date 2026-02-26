@@ -1,48 +1,59 @@
-<%--
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
+<%@ page contentType="text/html; charset=UTF-8" %>
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="Content-Type" content="text/html">
-    <meta charset="ISO-8859-1">
-    <title>Login</title>
-</head>
-<body>
-<!--Password input type = password so you do not see password as you type it-->
-<form action="login" method="post">
-    Username:<input type="text" name="username">
-    Password:<input type="password" name="password">
-    <input type="submit" value="Login">
-</form>
+  <meta charset="UTF-8" />
+  <title>Proctor Hub - Login</title>
+  <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
+  </head>
 
+<body class="auth login">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="<%= request.getContextPath() %>/" class="logo">
+        Proctor Hub
+      </a>
+      <div class="nav-actions">
+        <% String user = (String) session.getAttribute("currentUser");
+           if (user != null) { %>
+          <span class="muted">Hello, <%= user %></span>
+          <a href="<%= request.getContextPath() %>/logout" class="login-btn">Logout</a>
+        <% } else { %>
+          <a href="<%= request.getContextPath() %>/login" class="login-btn">Login</a>
+          <a href="<%= request.getContextPath() %>/register" class="login-btn" style="margin-left:8px;">Register</a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
 
+  <div class="container">
+    <header class="header">
+      <h1>Login</h1>
+      <p class="muted-2" style="margin-top:4px;">New here? <a href="<%= request.getContextPath() %>/register" class="link">Create an account</a></p>
+    </header>
 
+    <% String flash = (String) request.getAttribute("flash");
+       if (flash != null) { %>
+      <div class="flash"><%= flash %></div>
+    <% } %>
 
+    <form method="post" action="<%= request.getContextPath() %>/login" class="card">
+      <div class="row">
+        <input type="text" name="username" placeholder="Username" required />
+      </div>
+      <div class="row">
+        <input type="password" name="password" placeholder="Password" required />
+      </div>
+      <button type="submit">Sign In</button>
+    </form>
 
+    <p><a href="<%= request.getContextPath() %>/forgot" class="link">Forgot password?</a></p>
+    <p>Don't have an account? <a href="<%= request.getContextPath() %>/register" class="link">Register</a></p>
 
-<%--<%@ page contentType="text/html;charset=UTF-8" language="java" %>--%>
+    <footer class="footer">
+      Proctor Hub (MVP base)
+    </footer>
+  </div>
+</body>
+</html>
 
-<%--<%--%>
-<%--    // Get entered username and password--%>
-<%--    String enteredUsername = request.getParameter("username");--%>
-<%--    String enteredPassword = request.getParameter("password");--%>
-
-<%--    String username = // username from db--%>
-<%--    //password from db--%>
-
-<%--    if{--%>
-
-<%--    // Validate entered username exists in database--%>
-<%--    // If username !exist, display message, prompt user to register--%>
-<%--    // If username exists, validate enteredPassword equals userPassword--%>
-
-<%--    // If authentication is successful, set username in session and redirect to dashboard.jsp--%>
-<%--    session.setAttribute("username", username);--%>
-<%--    response.sendRedirect("dashboard.jsp");--%>
-<%--    } else {--%>
-<%--    // If authentication fails, redirect back to index.jsp (jsp name to change) with an error parameter--%>
-<%--    response.sendRedirect("userloginpage.jsp?error=1");--%>
-<%--    }--%>
-<%--%>--%>
