@@ -17,9 +17,20 @@
         Proctor Hub
       </a>
       <div class="nav-actions">
-        <a href="<%= request.getContextPath() %>/login" class="login-btn">
-          Login
-        </a>
+        <% String user = (String) session.getAttribute("currentUser");
+           if (user != null) { %>
+          <span class="muted">Hello, <%= user %></span>
+          <a href="<%= request.getContextPath() %>/logout" class="login-btn">
+            Logout
+          </a>
+        <% } else { %>
+          <a href="<%= request.getContextPath() %>/login" class="login-btn">
+            Login
+          </a>
+          <a href="<%= request.getContextPath() %>/register" class="login-btn" style="margin-left:8px;">
+            Register
+          </a>
+        <% } %>
       </div>
 
     </div>

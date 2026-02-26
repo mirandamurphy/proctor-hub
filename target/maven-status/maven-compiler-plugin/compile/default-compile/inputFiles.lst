@@ -6,8 +6,13 @@ E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\pr
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\model\Exam.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\BookExamServlet.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\CancelBookingServlet.java
+E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\ForgotServlet.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\HomeServlet.java
+E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\LoginServlet.java
+E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\LogoutServlet.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\MyBookingsServlet.java
+E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\RegisterServlet.java
+E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\ResetServlet.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\store\DataStore.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\AccommodationProvider.java
 E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\Admin.java
