@@ -9,16 +9,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Import BCrypt library to secure store passwords in database">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/logout.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add ValidationUtils class to hold user input validation checks to allow easier updates in future">
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/proctor-hub.iml" beforeDir="false" afterPath="$PROJECT_DIR$/proctor-hub.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/exceptions/InvalidCredentialsException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/exceptions/UnverifiedAccountException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/model/Accommodation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/model/Booking.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/model/Exam.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/BookExamServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/CancelBookingServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/HomeServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/MyBookingsServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/VerifyServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/WelcomeServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/store/DataStore.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/AccommodationProvider.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/ClassAccommodationViewer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/Credentials.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/ExamBooker.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/ExamCreator.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/PersonalAccommodationViewer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/util/DBConnection.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +50,7 @@
         <option value="Python Script" />
         <option value="Jsp File" />
         <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
@@ -111,14 +128,21 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.audit_code.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Tomcat Server.Tomcat 9.0.115.executor": "Run",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
     "git-widget-placeholder": "feature/password-hashing",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
@@ -149,8 +173,30 @@
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test\jbcrypt" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system" />
     </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="com.proctorhub.util" />
+    </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.115">
+    <configuration name="ValidationUtilsTest.emailTestUsingRegex" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="proctor-hub" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.proctorhub.util.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
+      <option name="METHOD_NAME" value="emailTestUsingRegex" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Tomcat 9.0.115" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 9.0.115" ALTERNATIVE_JRE_ENABLED="true" ALTERNATIVE_JRE_PATH="ms-21" nameIsGenerated="true">
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
@@ -238,6 +284,15 @@
         </option>
       </method>
     </configuration>
+    <list>
+      <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+      <item itemvalue="Tomcat Server.Tomcat 9.0.115" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -547,7 +602,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772145979766</updated>
     </task>
-    <option name="localTasksCounter" value="36" />
+    <task id="LOCAL-00036" summary="Add ValidationUtils class to hold user input validation checks to allow easier updates in future">
+      <option name="closed" value="true" />
+      <created>1772149194163</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1772149194163</updated>
+    </task>
+    <option name="localTasksCounter" value="37" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -565,7 +628,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="created register() method in UserService class so a user record will be created in the database" />
     <MESSAGE value="changed createUser() to return user so that the registerUser() can return the user stored in db" />
     <MESSAGE value="Added UserServlet class to handle registration, need to decide on how roles will be assigned" />
     <MESSAGE value="Added syntax to model how user can be created and added to the db" />
@@ -590,7 +652,8 @@
     <MESSAGE value="Add role_ids to allow for authorization" />
     <MESSAGE value="Add context.xml to add DataSourceRealm meta-data so Tomcat can check user credentials against user and user_role table" />
     <MESSAGE value="Import BCrypt library to secure store passwords in database" />
-    <option name="LAST_COMMIT_MESSAGE" value="Import BCrypt library to secure store passwords in database" />
+    <MESSAGE value="Add ValidationUtils class to hold user input validation checks to allow easier updates in future" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add ValidationUtils class to hold user input validation checks to allow easier updates in future" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

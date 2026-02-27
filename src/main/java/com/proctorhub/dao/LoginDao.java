@@ -26,11 +26,7 @@ public class LoginDao {
             Connection connection = DBConnection.getConnectionToDatabase();
             PreparedStatement statement = connection.prepareStatement(loginQuery);
 
-            // hash password for first time
-            String hashedPswd = BCrypt.hashpw(password, BCrypt.gensalt());
-            // check if an unencrypted password matches one that has previously been hashed
-            if(BCrypt.checkpw(password, hashedPswd)){
-                // it matches
+
 
             // it does not match
             // set parameters in SQL query to what user entered

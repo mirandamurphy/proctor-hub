@@ -1,5 +1,8 @@
 package com.proctorhub.servlet;
 
+import com.proctorhub.BCrypt.BCrypt;
+import com.proctorhub.util.ValidationUtils;
+
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -11,6 +14,8 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
 
+
+
 //    @Override
 //    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 //        req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
@@ -21,19 +26,29 @@ public class RegisterServlet extends HttpServlet {
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
+        String flash;
 
-        boolean isPasswordInputValid(password, confirmPassword){
-            if(!password.isEmpty() && !confirmPassword.isEmpty()){
-                return true;
-            }
+        // if registration input is valid, send user email verification link, save data to db,  register user
+        if(ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)){
+            // discard extra password variable if validation passes
+            confirmPassword = null;
+            // reassign password to minimize exposure of plain text pswd in memory
+            password =  BCrypt.hashpw(password,BCrypt.gensalt());
         }
 
-        boolean arePasswordsEqual(password, confirmPassword){
-            if(!password.equals(confirmPassword)){
+        // hash password for first time
+        // reassign password variable
+        String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
-            }
+        if(BCrypt.checkpw(password, hashedPassword)){
+            // it matches
+//        ValidationUtils.isPasswordNullOrEmpty(password);
 
-        }
+
+        flash = "Passwords do not match.";
+        req.setAttribute("flash", flash);
+        req.getRequestDispatcher("register.jsp").forward(req, resp);
+
 
 
 

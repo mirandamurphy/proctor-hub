@@ -19,12 +19,11 @@
     </properties>
 
     <dependencies>
-        <!-- Servlet API (compile scope so IDE picks it up). The container still provides it at runtime. -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
             <version>4.0.1</version>
-            <!-- no scope => default is compile -->
+
         </dependency>
 
 
