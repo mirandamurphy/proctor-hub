@@ -12,7 +12,6 @@ public class ValidationUtils {
     // returns true if passwords entered at reg are !null or empty and they match
     public static boolean passwordsMatch(String password, String confirmPassword){
         return !isPasswordNullOrEmpty(password) && password.equals(confirmPassword)
-
    }
 
    // validates email contains an '@'
@@ -21,8 +20,20 @@ public class ValidationUtils {
        return Pattern.compile(regexPattern).matcher(email).matches();
    }
 
-    // returns true if passwords entered at reg are !null or empty and they match
-    public Bstatic hashIfPasswordsMatch(String password, String confirmPassword){
-        //return !isPasswordNullOrEmpty(password) && password.equals(confirmPassword);
+   // MIGHT ADD TO SEPARATE CLASS
+    public static int assignRoleById(String institutionId){
+        if(institutionId.matches("")) {
+            return 1; // admin
+        } else if (institutionId.matches("")) {
+            return 2; // disability counselor
+        } else if (institutionId.matches("")) {
+            return 3; // professor
+        } else if (institutionId.matches("")) {
+            return 4; // student
+        } else {
+            return 0; // dummy role_id do not enter in table
+        }
+
     }
+
 }

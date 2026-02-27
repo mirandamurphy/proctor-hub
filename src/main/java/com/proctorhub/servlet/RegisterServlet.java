@@ -24,9 +24,11 @@ public class RegisterServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String institutionId = req.getParameter("instId");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
+
         String flash;
 
         // if registration input is valid, send user email verification link, save data to db,  register user
