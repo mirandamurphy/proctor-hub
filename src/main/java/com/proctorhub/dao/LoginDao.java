@@ -1,7 +1,5 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.BCrypt.BCrypt;
-import com.proctorhub.user.User;
 import com.proctorhub.util.DBConnection;
 
 import java.sql.Connection;
@@ -15,7 +13,9 @@ import java.sql.SQLException;
 public class LoginDao {
 
     // TODO: fix password to handle password hashing
-    private static final String loginQuery = "SELECT * FROM USER WHERE email = ? AND password = ?";
+    private static final String LOGIN_QUERY = "SELECT * FROM USER WHERE email = ? AND password = ?";
+    private static final String ADD_REG_QUERY = "INSERT INTO USER("
+
 
     public boolean validateCredentials(String username, String enteredPswd){
 
@@ -24,7 +24,7 @@ public class LoginDao {
         //TODO: fix exceptions
         try{
             Connection connection = DBConnection.getConnectionToDatabase();
-            PreparedStatement statement = connection.prepareStatement(loginQuery);
+            PreparedStatement statement = connection.prepareStatement(LOGIN_QUERY);
 
 
 

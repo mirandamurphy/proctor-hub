@@ -36,6 +36,9 @@
 
     <form method="post" action="<%= request.getContextPath() %>/register" class="card">
       <div class="row">
+        <input type="text" name="instId" placeholder="Institution ID" required />
+      </div>
+      <div class="row">
         <input type="text" name="email" placeholder="Email" required />
       </div>
       <div class="row">

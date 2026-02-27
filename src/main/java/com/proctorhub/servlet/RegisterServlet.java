@@ -1,6 +1,7 @@
 package com.proctorhub.servlet;
 
 import com.proctorhub.BCrypt.BCrypt;
+import com.proctorhub.dao.LoginDao;
 import com.proctorhub.util.ValidationUtils;
 
 import java.io.IOException;
@@ -34,6 +35,8 @@ public class RegisterServlet extends HttpServlet {
             confirmPassword = null;
             // reassign password to minimize exposure of plain text pswd in memory
             password =  BCrypt.hashpw(password,BCrypt.gensalt());
+            LoginDao dao = new LoginDao();
+            dao.set
         }
 
         // hash password for first time
