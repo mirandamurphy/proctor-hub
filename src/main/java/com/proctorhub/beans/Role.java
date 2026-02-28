@@ -1,5 +1,7 @@
 package com.proctorhub.beans;
 
+import java.util.List;
+
 /**
  * Bean to represent Group Entity
  * @author Miranda
@@ -7,6 +9,21 @@ package com.proctorhub.beans;
 public class Role {
     private int roleId;
     private String roleName;
+
+    private List<User> users;
+
+    public List<User> getUsers() {
+        return users;
+    }
+
+    public void setUsers(List<User> users) {
+        this.users = users;
+    }
+
+    public Role(int roleId, String roleName){
+        this.roleId = roleId;
+        this.roleName = roleName;
+    }
 
     public int getRoleId() {
         return roleId;

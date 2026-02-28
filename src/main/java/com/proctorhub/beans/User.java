@@ -2,6 +2,8 @@ package com.proctorhub.beans;
 
 import com.proctorhub.dao.LoginDao;
 
+import java.util.List;
+
 /**
  * @author Miranda
  * Bean to represent User Entity]
@@ -18,6 +20,9 @@ public class User {
     private String password_hash;
     private boolean verifiedStatus = false;
     private LoginDao loginDao = new LoginDao();
+    private List<Role> roles;
+
+
 
     public int getUserId() {
         return userId;

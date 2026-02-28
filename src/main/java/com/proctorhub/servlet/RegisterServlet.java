@@ -29,30 +29,41 @@ public class RegisterServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
-        String flash;
+        // takes inst_id and returns number based on regrex pattern
+        int roleId = ValidationUtils.assignRoleById(institutionId);
 
-        // if registration input is valid, send user email verification link, save data to db,  register user
-        if(ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)){
+        /**
+         * 1. Check if inst_id entered is a valid pattern for the system
+         */
+        if(roleId == 0){
+            // display error message; not valid inst_id can't register
+        } else if(ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)){
             // discard extra password variable if validation passes
             confirmPassword = null;
             // reassign password to minimize exposure of plain text pswd in memory
             password =  BCrypt.hashpw(password,BCrypt.gensalt());
+
             LoginDao dao = new LoginDao();
             dao.set
+        } {
+
         }
+
+        // if registration input is valid, send user email verification link, save data to db,  register user
+
 
         // hash password for first time
         // reassign password variable
-        String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+        //String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
         if(BCrypt.checkpw(password, hashedPassword)){
             // it matches
 //        ValidationUtils.isPasswordNullOrEmpty(password);
+            //String flash;
 
-
-        flash = "Passwords do not match.";
-        req.setAttribute("flash", flash);
-        req.getRequestDispatcher("register.jsp").forward(req, resp);
+//        flash = "Passwords do not match.";
+//        req.setAttribute("flash", flash);
+//        req.getRequestDispatcher("register.jsp").forward(req, resp);
 
 
 
