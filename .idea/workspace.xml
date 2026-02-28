@@ -9,10 +9,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add password hashing once registration input is validated to securely store user password">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add ability to assign role based on institution id # at registration">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/RoleDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/proctor-hub.iml" beforeDir="false" afterPath="$PROJECT_DIR$/proctor-hub.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,7 +53,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="feature/password-hashing" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -118,10 +122,10 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Tomcat Server.Tomcat 9.0.115.executor": "Run",
+    "Tomcat Server.Tomcat 9.0.115.executor": "Debug",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "feature/password-hashing",
+    "git-widget-placeholder": "feature/map-institution-id-to-role",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
     "node.js.detected.package.eslint": "true",
@@ -299,6 +303,10 @@
       <workItem from="1772033742603" duration="4471000" />
       <workItem from="1772048895181" duration="11714000" />
       <workItem from="1772109320088" duration="5664000" />
+      <workItem from="1772218117365" duration="126000" />
+      <workItem from="1772218271594" duration="675000" />
+      <workItem from="1772222883721" duration="290000" />
+      <workItem from="1772227760302" duration="4496000" />
     </task>
     <task id="LOCAL-00001" summary="inital code">
       <option name="closed" value="true" />
@@ -596,7 +604,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772153311242</updated>
     </task>
-    <option name="localTasksCounter" value="38" />
+    <task id="LOCAL-00038" summary="Add instId field to finish registration requirements">
+      <option name="closed" value="true" />
+      <created>1772153591656</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1772153591656</updated>
+    </task>
+    <task id="LOCAL-00039" summary="Add ability to assign role based on institution id # at registration">
+      <option name="closed" value="true" />
+      <created>1772154027277</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1772154027277</updated>
+    </task>
+    <option name="localTasksCounter" value="40" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -614,8 +638,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added UserServlet class to handle registration, need to decide on how roles will be assigned" />
-    <MESSAGE value="Added syntax to model how user can be created and added to the db" />
     <MESSAGE value="Removed imports no longer needed" />
     <MESSAGE value="Create VerifyServlet to verify login credentials and redirect user to user welcome page" />
     <MESSAGE value="Create login, logout pages to allow user to login and logout of account" />
@@ -639,7 +661,25 @@
     <MESSAGE value="Import BCrypt library to secure store passwords in database" />
     <MESSAGE value="Add ValidationUtils class to hold user input validation checks to allow easier updates in future" />
     <MESSAGE value="Add password hashing once registration input is validated to securely store user password" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add password hashing once registration input is validated to securely store user password" />
+    <MESSAGE value="Add instId field to finish registration requirements" />
+    <MESSAGE value="Add ability to assign role based on institution id # at registration" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add ability to assign role based on institution id # at registration" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java</url>
+          <line>36</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java</url>
+          <line>39</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

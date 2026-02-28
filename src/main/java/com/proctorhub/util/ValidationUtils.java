@@ -20,6 +20,12 @@ public class ValidationUtils {
        return Pattern.compile(regexPattern).matcher(email).matches();
    }
 
+
+    /**
+     * Ad
+     * @param institutionId
+     * @return
+     */
    // MIGHT ADD TO SEPARATE CLASS
     public static int assignRoleById(String institutionId){
         if(institutionId.matches("")) {

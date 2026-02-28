@@ -12,23 +12,16 @@ import java.sql.SQLException;
  */
 public class LoginDao {
 
-    // TODO: fix password to handle password hashing
     private static final String LOGIN_QUERY = "SELECT * FROM USER WHERE email = ? AND password = ?";
-    private static final String ADD_REG_QUERY = "INSERT INTO USER("
+    //private static final String ADD_REG_QUERY = "INSERT INTO USER("
 
 
     public boolean validateCredentials(String username, String enteredPswd){
 
-
-        // Get connection to db, execute login SQL query,
-        //TODO: fix exceptions
         try{
             Connection connection = DBConnection.getConnectionToDatabase();
             PreparedStatement statement = connection.prepareStatement(LOGIN_QUERY);
 
-
-
-            // it does not match
             // set parameters in SQL query to what user entered
             statement.setString(1, username);
             statement.setString(2, enteredPswd);
