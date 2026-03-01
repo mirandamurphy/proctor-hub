@@ -9,14 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add ability to assign role based on institution id # at registration">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/RoleDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add inst_id data from CSV file to institution role table">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/InstitutionRole.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/proctor-hub.iml" beforeDir="false" afterPath="$PROJECT_DIR$/proctor-hub.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/RoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/RoleDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,8 +27,8 @@
         <option value="Interface" />
         <option value="Python Script" />
         <option value="Jsp File" />
-        <option value="Class" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -306,7 +302,7 @@
       <workItem from="1772218117365" duration="126000" />
       <workItem from="1772218271594" duration="675000" />
       <workItem from="1772222883721" duration="290000" />
-      <workItem from="1772227760302" duration="4496000" />
+      <workItem from="1772227760302" duration="15786000" />
     </task>
     <task id="LOCAL-00001" summary="inital code">
       <option name="closed" value="true" />
@@ -620,7 +616,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772154027277</updated>
     </task>
-    <option name="localTasksCounter" value="40" />
+    <task id="LOCAL-00040" summary="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration">
+      <option name="closed" value="true" />
+      <created>1772299410330</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1772299410330</updated>
+    </task>
+    <task id="LOCAL-00041" summary="Add inst_id data from CSV file to institution role table">
+      <option name="closed" value="true" />
+      <created>1772304668093</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1772304668093</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -638,8 +650,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Removed imports no longer needed" />
-    <MESSAGE value="Create VerifyServlet to verify login credentials and redirect user to user welcome page" />
     <MESSAGE value="Create login, logout pages to allow user to login and logout of account" />
     <MESSAGE value="Create LoginServlet to allow user login" />
     <MESSAGE value="Create LogoutServlet to allow user to logout" />
@@ -663,23 +673,9 @@
     <MESSAGE value="Add password hashing once registration input is validated to securely store user password" />
     <MESSAGE value="Add instId field to finish registration requirements" />
     <MESSAGE value="Add ability to assign role based on institution id # at registration" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add ability to assign role based on institution id # at registration" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java</url>
-          <line>36</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java</url>
-          <line>39</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration" />
+    <MESSAGE value="Add inst_id data from CSV file to institution role table" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add inst_id data from CSV file to institution role table" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
