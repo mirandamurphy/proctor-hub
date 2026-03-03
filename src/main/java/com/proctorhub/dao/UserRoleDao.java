@@ -13,6 +13,46 @@ import java.sql.*;
  */
 public class UserRoleDao {
 
+    /**
+     * @author Miranda
+     * Checks if the institutionId the user entered at registration is already in the database
+     * @param institutionId
+     * @return true (if there is a match) / false (if there is not a match)
+     */
+
+    public static boolean isValidInstitutionId(String institutionId){
+        try {
+            Connection connection = DBConnection.getConnectionToDatabase();
+            final String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
+            PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY);
+            statement.setString(1, institutionId);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            // if there is a match
+            if(resultSet.next()){
+                return true;
+            }
+
+        } catch (ClassNotFoundException exception){
+            exception.printStackTrace();
+        } catch (SQLException exception){
+            exception.printStackTrace();
+        }
+
+        // if there is not a match
+        return false;
+    }
+
+
+    /**
+     * @author Miranda
+     * This method takes the institutionId the user entered at registration and retrieves the
+     * role name and role id that it is associated with in the database so that the user role can
+     * automatically be assigned at registration.
+     * @param institutionId entered at user registration
+     * @return userRole saved in the database
+     */
     public UserRole addRoleToUser(String institutionId) {
         UserRole userRole = null;
         try {
@@ -37,7 +77,6 @@ public class UserRoleDao {
         } catch (SQLException exception) {
             exception.printStackTrace();
         }
-
         return userRole;
     }
 }

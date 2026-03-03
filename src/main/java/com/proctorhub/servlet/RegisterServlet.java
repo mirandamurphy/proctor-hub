@@ -29,15 +29,11 @@ public class RegisterServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
-        // takes inst_id and returns number based on regrex pattern
-        int roleId = ValidationUtils.assignRoleById(institutionId);
+//        // takes inst_id and returns number based on regrex pattern
+//        int roleId = ValidationUtils.assignRoleById(institutionId);
 
-        /**
-         * 1. Check if inst_id entered is a valid pattern for the system
-         */
-        if(roleId == 0){
-            // display error message; not valid inst_id can't register
-        } else if(ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)){
+        // display error message; not valid inst_id can't register
+        if(ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)){
             // discard extra password variable if validation passes
             confirmPassword = null;
             // reassign password to minimize exposure of plain text pswd in memory

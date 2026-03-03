@@ -21,26 +21,24 @@ public class ValidationUtils {
    }
 
 
-    /**
-     * Ad
-     * @param institutionId
-     * @return
-     */
-   // MIGHT ADD TO SEPARATE CLASS
-    public static int assignRoleById(String institutionId){
-        if(institutionId.matches("^100.*")) {
-            return 1; // admin
-        } else if (institutionId.matches("^200.*")) {
-            return 2; // disability counselor
-        } else if (institutionId.matches("^300.*")) {
-            return 3; // professor
-        } else if (institutionId.matches("^400.*")) {
-            return 4; // student
-        } else {
-            return 0; // dummy role_id do not enter in table
-        }
-    }
-
-    public static String isValidId(String )
+//    /**
+//     * Ad
+//     * @param institutionId
+//     * @return
+//     */
+//   // MIGHT ADD TO SEPARATE CLASS
+//    public static int assignRoleById(String institutionId){
+//        if(institutionId.matches("^100.*")) {
+//            return 1; // admin
+//        } else if (institutionId.matches("^200.*")) {
+//            return 2; // disability counselor
+//        } else if (institutionId.matches("^300.*")) {
+//            return 3; // professor
+//        } else if (institutionId.matches("^400.*")) {
+//            return 4; // student
+//        } else {
+//            return 0; // dummy role_id do not enter in table
+//        }
+//    }
 
 }
