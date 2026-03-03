@@ -9,9 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -303,7 +305,7 @@
       <workItem from="1772222883721" duration="290000" />
       <workItem from="1772227760302" duration="17070000" />
       <workItem from="1772543913577" duration="152000" />
-      <workItem from="1772571750335" duration="2499000" />
+      <workItem from="1772571750335" duration="4250000" />
     </task>
     <task id="LOCAL-00001" summary="inital code">
       <option name="closed" value="true" />
@@ -657,7 +659,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772573682092</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="add setUserRole() in User class to assign User's role equal to what is in the database, to be called when user registers">
+      <option name="closed" value="true" />
+      <created>1772574329257</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1772574329257</updated>
+    </task>
+    <task id="LOCAL-00046" summary="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)">
+      <option name="closed" value="true" />
+      <created>1772575458204</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1772575458204</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -675,8 +693,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add redirect back to login page once user logs out" />
-    <MESSAGE value="Change login to post request to prevent user password being exposed" />
     <MESSAGE value="Add Cache-Control headers to prevent sensitive page data from being cached" />
     <MESSAGE value="Add Cache-Control headers for HTTP 1.0 and Proxy Servers to prevent sensitive page data from being cached" />
     <MESSAGE value="Add MySQL Connection" />
@@ -700,7 +716,9 @@
     <MESSAGE value="Add InstitutionRole Bean to allow assignment of role based on institution id entered at registration" />
     <MESSAGE value="Add UserRole attribute to User class so each User object can be associated with a UserRole object which contains info about user's role" />
     <MESSAGE value="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table" />
+    <MESSAGE value="add setUserRole() in User class to assign User's role equal to what is in the database, to be called when user registers" />
+    <MESSAGE value="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

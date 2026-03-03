@@ -2,6 +2,7 @@ package com.proctorhub.servlet;
 
 import com.proctorhub.BCrypt.BCrypt;
 import com.proctorhub.dao.LoginDao;
+import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.util.ValidationUtils;
 
 import java.io.IOException;
@@ -29,32 +30,24 @@ public class RegisterServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
-//        // takes inst_id and returns number based on regrex pattern
-//        int roleId = ValidationUtils.assignRoleById(institutionId);
 
-        // display error message; not valid inst_id can't register
-        if(ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)){
-            // discard extra password variable if validation passes
-            confirmPassword = null;
-            // reassign password to minimize exposure of plain text pswd in memory
-            password =  BCrypt.hashpw(password,BCrypt.gensalt());
+        // check if the user entered a valid institutionId
+        // if true, proceed with rest of validation checks
+        if(UserRoleDao.isValidInstitutionId(institutionId)) {
 
-            LoginDao dao = new LoginDao();
-            dao.set
-        } {
+            if (ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)) {
+                // discard extra password variable if validation passes
+                confirmPassword = null;
+                // reassign password to minimize exposure of plain text pswd in memory
+                password = BCrypt.hashpw(password, BCrypt.gensalt());
 
-        }
+                // add info to database
 
-        // if registration input is valid, send user email verification link, save data to db,  register user
+            }
+        } // if all validations pass, proceed with registration, next step: send email verification
 
 
-        // hash password for first time
-        // reassign password variable
-        //String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
-        if(BCrypt.checkpw(password, hashedPassword)){
-            // it matches
-//        ValidationUtils.isPasswordNullOrEmpty(password);
             //String flash;
 
 //        flash = "Passwords do not match.";

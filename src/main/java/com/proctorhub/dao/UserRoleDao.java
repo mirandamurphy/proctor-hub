@@ -17,7 +17,7 @@ public class UserRoleDao {
      * @author Miranda
      * Checks if the institutionId the user entered at registration is already in the database
      * @param institutionId
-     * @return true (if there is a match) / false (if there is not a match)
+     * @return true (if there is a match) / false (is there is not a match)
      */
 
     public static boolean isValidInstitutionId(String institutionId){
