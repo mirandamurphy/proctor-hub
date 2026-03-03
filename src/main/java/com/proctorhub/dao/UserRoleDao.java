@@ -1,5 +1,6 @@
 package com.proctorhub.dao;
 
+import com.proctorhub.beans.User;
 import com.proctorhub.beans.UserRole;
 import com.proctorhub.util.DBConnection;
 
@@ -12,39 +13,33 @@ import java.sql.*;
  */
 public class UserRoleDao {
 
-    public static void addRoleToUser(UserRole userRole) {
-
+    public UserRole addRoleToUser(String institutionId) {
+        UserRole userRole = null;
         try {
             Connection connection = DBConnection.getConnectionToDatabase();
 
             final String ASSIGN_ROLE_QUERY = "SELECT ROLE_ID FROM user_role WHERE INSTITUTION_ID = ?";
 
             PreparedStatement statement = connection.prepareStatement(ASSIGN_ROLE_QUERY);
-            statement.setString(1, userRole.getInstitutionId());
+            statement.setString(1, institutionId);
 
             ResultSet resultSet = statement.executeQuery();
 
-            if(resultSet.next()){
-
-               int roleId = resultSet.getInt("role_id");
-               String roleName = resultSet.getString("role_name");
-
-
-                // get role_id and attach role to user (which will executed at registration)
+            // if there is a match
+            if (resultSet.next()) {
+                userRole = new UserRole();
+                userRole.setInstitutionId(resultSet.getString("institution_id"));
+                userRole.setRoleId(resultSet.getInt("role_id"));
+                userRole.setRoleName(resultSet.getString("role_name"));
             }
-
         } catch (ClassNotFoundException exception) {
             exception.printStackTrace();
         } catch (SQLException exception) {
             exception.printStackTrace();
         }
 
-}
-
-
-
-    PreparedStatement statement = n
-
-    public RoleDao() throws SQLException, ClassNotFoundException {
+        return userRole;
     }
 }
+
+
