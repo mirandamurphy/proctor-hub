@@ -20,7 +20,7 @@ public class User {
     private String password_hash;
     private boolean verifiedStatus = false;
     private LoginDao loginDao = new LoginDao();
-    private List<Role> roles;
+    private UserRole userRole;
 
 
 

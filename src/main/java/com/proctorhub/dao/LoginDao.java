@@ -22,10 +22,8 @@ public class LoginDao {
             Connection connection = DBConnection.getConnectionToDatabase();
             PreparedStatement statement = connection.prepareStatement(LOGIN_QUERY);
 
-            // set parameters in SQL query to what user entered
             statement.setString(1, username);
             statement.setString(2, enteredPswd);
-            // execute query
             ResultSet resultSet = statement.executeQuery();
 
             // if there is a match in the db, return true (valid user)
