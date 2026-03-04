@@ -58,18 +58,20 @@ public class UserRoleDao {
             statement.setString(1, institutionId);
 
             try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
 
-                return Optional.of(
-                        new UserRole(
-                            resultSet.getString("institution_id"),
-                            resultSet.getInt("role_id"),
-                            resultSet.getString("role_name")
-                ));
+                    return Optional.of(
+                            new UserRole(
+                                    resultSet.getString("institution_id"),
+                                    resultSet.getInt("role_id"),
+                                    resultSet.getString("role_name")
+                            )
+                    );
+                } return Optional.empty();
             }
         } catch (ClassNotFoundException | SQLException exception) {
             throw new DataAccessException("Error retrieving role based on institution ID", exception);
         }
-
     }
 }
 
