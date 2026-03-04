@@ -22,7 +22,7 @@ public class UserRoleDao {
 
 
 
-    public static boolean isValidInstitutionId(String institutionId) throws DataAccessException, SQLException, ClassNotFoundException {
+    public boolean isValidInstitutionId(String institutionId) throws DataAccessException {
         String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
         try (Connection connection = DBConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY);) {
@@ -34,8 +34,10 @@ public class UserRoleDao {
                     return resultSet.getInt(1) > 0;
                 }
             }
+        } catch (ClassNotFoundException | SQLException exception) {
+            throw new DataAccessException("Error validating institution ID", exception);
         }
-        throw  new DataAccessException("Cannot access institutionId in database");
+        return false;
     }
 
 
@@ -47,7 +49,7 @@ public class UserRoleDao {
      * @param institutionId entered at user registration
      * @return userRole saved in the database
      */
-    public static UserRole addRoleToUser(String institutionId) {
+    public UserRole addRoleToUser(String institutionId) {
         UserRole userRole = null;
         try {
             Connection connection = DBConnection.getConnectionToDatabase();
