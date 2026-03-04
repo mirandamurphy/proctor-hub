@@ -1,6 +1,5 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.beans.User;
 import com.proctorhub.beans.UserRole;
 import com.proctorhub.util.DBConnection;
 
@@ -16,7 +15,7 @@ public class UserRoleDao {
     /**
      * @author Miranda
      * Checks if the institutionId the user entered at registration is already in the database
-     * @param institutionId
+     * @param institutionId institution assigned id
      * @return true (if there is a match) / false (is there is not a match)
      */
 
@@ -30,7 +29,7 @@ public class UserRoleDao {
             ResultSet resultSet = statement.executeQuery();
 
             // if there is a match
-            if(resultSet.next()){
+            if(resultSet.getInt(1) > 0){
                 return true;
             }
 
@@ -58,7 +57,7 @@ public class UserRoleDao {
         try {
             Connection connection = DBConnection.getConnectionToDatabase();
 
-            final String ASSIGN_ROLE_QUERY = "SELECT ROLE_ID FROM user_role WHERE INSTITUTION_ID = ?";
+            final String ASSIGN_ROLE_QUERY = "SELECT ROLE_ID, institution_id, role_name FROM user_role WHERE INSTITUTION_ID = ?";
 
             PreparedStatement statement = connection.prepareStatement(ASSIGN_ROLE_QUERY);
             statement.setString(1, institutionId);
