@@ -1,11 +1,13 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.beans.User;
 import com.proctorhub.beans.UserRole;
 import com.proctorhub.exceptions.DataAccessException;
 import com.proctorhub.util.DBConnection;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Optional;
 
 /**
@@ -17,7 +19,6 @@ public class UserRoleDao {
     /**
      * @param institutionId institution assigned id
      * @return true (if there is a match) / false (is there is not a match)
-     * @author Miranda
      * Checks if the institutionId the user entered at registration is already in the database
      */
 
