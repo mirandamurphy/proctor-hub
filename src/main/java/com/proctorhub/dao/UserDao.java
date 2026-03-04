@@ -57,6 +57,26 @@ public class UserDao {
         return false;
     }
 
+    public static boolean verifyUserAccount(String email){
+        try{
+            Connection connection = DBConnection.getConnectionToDatabase();
+            final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
+            PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY);
+            statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
+
+            if(resultSet.next()){
+                return true;
+            }
+        } catch(ClassNotFoundException exception){
+            exception.printStackTrace();
+        } catch (SQLException exception) {
+            throw new RuntimeException(exception);
+        }
+
+        return false;
+    }
+
 
 
 

@@ -5,9 +5,11 @@ import com.proctorhub.beans.User;
 import com.proctorhub.dao.LoginDao;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
+import com.proctorhub.util.EmailVerificationCode;
 import com.proctorhub.util.ValidationUtils;
 
 import java.io.IOException;
+import java.util.Random;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -50,6 +52,17 @@ public class RegisterServlet extends HttpServlet {
 
                 // add to db
                 userDao.createUser(user);
+
+                int emailCode = EmailVerificationCode.generateEmailToken();
+                req.getSession().setAttribute("emailCode", emailCode);
+                req.getSession().setAttribute("email", email);
+                req.getRequestDispatcher("/account-verification").forward(req, resp);
+
+
+
+
+
+
 
                 // TODO:  next step: send email verification
 
