@@ -24,6 +24,12 @@ public class User {
     private UserRole userRole;
     private UserRoleDao userRoleDao;
 
+    public User (){
+        
+    }
+
+    public User(String email, String password, String institutionId) {
+    }
 
     public int getUserId() {
         return userId;

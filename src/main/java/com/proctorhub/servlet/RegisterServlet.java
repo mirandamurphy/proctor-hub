@@ -1,7 +1,9 @@
 package com.proctorhub.servlet;
 
 import com.proctorhub.BCrypt.BCrypt;
+import com.proctorhub.beans.User;
 import com.proctorhub.dao.LoginDao;
+import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.util.ValidationUtils;
 
@@ -25,6 +27,7 @@ public class RegisterServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        User user = null;
         String institutionId = req.getParameter("instId");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
@@ -41,7 +44,13 @@ public class RegisterServlet extends HttpServlet {
                 // reassign password to minimize exposure of plain text pswd in memory
                 password = BCrypt.hashpw(password, BCrypt.gensalt());
 
-                // add info to database
+                // create new user
+                user = new User(email, password, institutionId);
+
+                UserDao userDao = new UserDao();
+
+                // add to db
+                userDao.createUser(user);
 
             }
         } // if all validations pass, proceed with registration, next step: send email verification
