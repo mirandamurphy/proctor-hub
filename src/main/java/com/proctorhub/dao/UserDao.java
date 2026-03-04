@@ -36,7 +36,7 @@ public class UserDao {
             statement.setInt(3, user.getUserRole().getRoleId());
             statement.setString(4, user.getUserRole().getInstitutionId());
 
-            statement.executeQuery();
+            int rowsAffected = statement.executeUpdate();
         } catch (ClassNotFoundException | SQLException exception) {
             throw new DataInsertException("Error creating user", exception);
         }
@@ -60,7 +60,7 @@ public class UserDao {
             try (ResultSet resultSet = statement.executeQuery()) {
                 // if there is a match
                 if (resultSet.next()) {
-                    return true;
+                   return resultSet.getInt(1) > 0;
                 }
             }
             return false;
@@ -85,12 +85,12 @@ public class UserDao {
 
             statement.setString(1, email);
 
-            try (ResultSet resultSet = statement.executeQuery()) {
+            int rowsAffected = statement.executeUpdate();
 
                 if (resultSet.next()) {
                     user.setVerifiedStatus(true);
                 }
-            }
+
             return user.getVerifiedStatus();
         } catch (ClassNotFoundException | SQLException exception) {
             throw new DataInsertException("Error updating user verified status", exception);
