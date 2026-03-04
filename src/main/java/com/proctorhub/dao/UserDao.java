@@ -68,6 +68,12 @@ public class UserDao {
         }
     }
 
+    /**
+     * This method updates the verification status of a user account
+     * @param email
+     * @return
+     * @throws DataInsertException
+     */
 
     public boolean verifyUserAccount(String email) throws DataInsertException {
         User user = null;
