@@ -58,22 +58,3 @@ public class RegisterServlet extends HttpServlet {
 
 
 
-
-
-
-
-
-
-
-
-//            HttpServletRequest hreq = req;
-//            hreq.getSession().setAttribute("flash", "Account created. Please log in.");
-//            resp.sendRedirect(req.getContextPath() + "/login");
-//        } else {
-//    flash = "All fields are required.";
-//    req.setAttribute("flash", flash);
-//    req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
-//    return;
-//}
-
-
