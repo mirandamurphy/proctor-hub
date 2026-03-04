@@ -86,7 +86,6 @@ public class UserDao {
             int rowsAffected = statement.executeUpdate();
             return rowsAffected > 0;
 
-         
         } catch (ClassNotFoundException | SQLException exception) {
             throw new DataInsertException("Error updating user verified status", exception);
         }
