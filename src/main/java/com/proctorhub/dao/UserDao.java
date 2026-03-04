@@ -6,10 +6,11 @@ import com.proctorhub.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 
-public class UserDao  {
+public class UserDao {
 
 
     public void createUser(User user) {
@@ -29,6 +30,37 @@ public class UserDao  {
         } catch (Exception exception) {
             exception.printStackTrace();
         }
+    }
+
+
+    public static boolean doesEmailExist(String email){
+        try {
+            Connection connection = DBConnection.getConnectionToDatabase();
+            final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
+            PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY);
+            statement.setString(1, email);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            // if there is a match
+            if(resultSet.next()){
+                return true;
+            }
+
+        } catch (ClassNotFoundException exception){
+            exception.printStackTrace();
+        } catch (SQLException exception){
+            exception.printStackTrace();
+        }
+
+        // if there is not a match
+        return false;
+    }
+
+
+
+
+
 //    @Override
 //    public Map<String, User> readUsers() {
 //        User user = null;
@@ -63,33 +95,4 @@ public class UserDao  {
 
 
 
-
-    @Override
-    public void updateUser(User user) {
-
-        try {
-            // get connection to database
-            // write SQL query to get the user, insert new records into table
-            // prepare statement
-            // execute query
-        } // catch exceptions
-        {
-            // print exceptions
-        }
-    }
-
-    @Override
-    public void deleteLog(String id) {
-        try {
-            // get connection to database
-            // write SQL query to get specific user by id
-            // execute query, get ResultSet and return User info
-        }   // catch exceptions
-        {
-            // print exceptions
-        }
-        // return users
-
-    }
-}
 

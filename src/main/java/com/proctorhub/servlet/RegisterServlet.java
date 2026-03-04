@@ -19,7 +19,6 @@ import javax.servlet.http.HttpServletResponse;
 public class RegisterServlet extends HttpServlet {
 
 
-
 //    @Override
 //    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 //        req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
@@ -34,14 +33,14 @@ public class RegisterServlet extends HttpServlet {
         String confirmPassword = req.getParameter("confirmPassword");
 
 
-        // check if the user entered a valid institutionId
-        // if true, proceed with rest of validation checks
-        if(UserRoleDao.isValidInstitutionId(institutionId)) {
+        // check if institutionId exists with the school and email is not already associated with an account
+        if (UserRoleDao.isValidInstitutionId(institutionId) && (!UserDao.doesEmailExist(email))) {
 
             if (ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)) {
+
                 // discard extra password variable if validation passes
                 confirmPassword = null;
-                // reassign password to minimize exposure of plain text pswd in memory
+                // reassign password to minimize exposure of plain text password in memory
                 password = BCrypt.hashpw(password, BCrypt.gensalt());
 
                 // create new user
@@ -52,41 +51,48 @@ public class RegisterServlet extends HttpServlet {
                 // add to db
                 userDao.createUser(user);
 
+                // TODO:  next step: send email verification
+
+            } else {
+                // handle errors: email pattern invalid and passwords do not match
+                if (!ValidationUtils.emailPatternMatches(email)) {
+                    String emailPatternInvalidFlash = "Email is not a valid format";
+                    req.setAttribute("flash", emailPatternInvalidFlash);
+                    req.getRequestDispatcher("register.jsp").forward(req, resp);
+                } else {
+                    String passwordsDoNotMatchFlash = "Passwords do not match";
+                    req.setAttribute("flash", passwordsDoNotMatchFlash);
+                    req.getRequestDispatcher("register.jsp").forward(req, resp);
+                }
             }
-        } // if all validations pass, proceed with registration, next step: send email verification
+
+        } else {
+            // else handle errors: inst_id not in db, email already in db
+            if (!UserRoleDao.isValidInstitutionId(institutionId)) {
+                String institutionIdDoesNotExistFlash = "Institution Id does not exist";
+                req.setAttribute("flash", institutionIdDoesNotExistFlash);
+                req.getRequestDispatcher("register.jsp").forward(req, resp);
+            } else {
+                String emailAlreadyExistsFlash = "Email is already associated with an account";
+                req.setAttribute("flash", emailAlreadyExistsFlash);
+                req.getRequestDispatcher("register.jsp").forward(req, resp);
+            }
+        }
+    }
+}
 
 
 
-            //String flash;
-
-//        flash = "Passwords do not match.";
-//        req.setAttribute("flash", flash);
-//        req.getRequestDispatcher("register.jsp").forward(req, resp);
 
 
 
 
 
 
-//
-//        String flash;
-//        if (email != null && !username.trim().isEmpty()
-//                && password != null && !password.isEmpty()
-//                && confirm != null && !confirm.isEmpty()) {
-//            if (!password.equals(confirm)) {
-//                flash = "Passwords do not match.";
-//                req.setAttribute("flash", flash);
-//                req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
-//                return;
-//            }
-//
-//            String err = com.proctorhub.store.DataStore.registerUser(username, password);
-//            if (err != null) {
-//                req.setAttribute("flash", err);
-//                req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
-//                return;
-//            }
-//
+
+
+
+
 //            HttpServletRequest hreq = req;
 //            hreq.getSession().setAttribute("flash", "Account created. Please log in.");
 //            resp.sendRedirect(req.getContextPath() + "/login");
@@ -96,5 +102,5 @@ public class RegisterServlet extends HttpServlet {
 //    req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
 //    return;
 //}
-    }
-}
+
+
