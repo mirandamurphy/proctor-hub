@@ -9,11 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Remove DAO instances from User">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
-    </list>
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -315,46 +311,6 @@
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
       <workItem from="1772642814217" duration="6232000" />
-    </task>
-    <task id="LOCAL-00018" summary="Change login to post request to prevent user password being exposed">
-      <option name="closed" value="true" />
-      <created>1772049802365</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1772049802365</updated>
-    </task>
-    <task id="LOCAL-00019" summary="Add Cache-Control headers to prevent sensitive page data from being cached">
-      <option name="closed" value="true" />
-      <created>1772051665289</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1772051665289</updated>
-    </task>
-    <task id="LOCAL-00020" summary="Add Cache-Control headers for HTTP 1.0 and Proxy Servers to prevent sensitive page data from being cached">
-      <option name="closed" value="true" />
-      <created>1772052320003</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1772052320003</updated>
-    </task>
-    <task id="LOCAL-00021" summary="Add Cache-Control headers for HTTP 1.0 and Proxy Servers to prevent sensitive page data from being cached">
-      <option name="closed" value="true" />
-      <created>1772052500456</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1772052500456</updated>
-    </task>
-    <task id="LOCAL-00022" summary="Add MySQL Connection">
-      <option name="closed" value="true" />
-      <created>1772061754623</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1772061754623</updated>
     </task>
     <task id="LOCAL-00023" summary="Add MySQL Connection">
       <option name="closed" value="true" />
@@ -708,7 +664,47 @@
       <option name="project" value="LOCAL" />
       <updated>1772649804646</updated>
     </task>
-    <option name="localTasksCounter" value="67" />
+    <task id="LOCAL-00067" summary="Update UserRoleDao to use new UserRole constructor">
+      <option name="closed" value="true" />
+      <created>1772650263492</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650263492</updated>
+    </task>
+    <task id="LOCAL-00068" summary="Remove extra UserRole variable">
+      <option name="closed" value="true" />
+      <created>1772650288959</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650288959</updated>
+    </task>
+    <task id="LOCAL-00069" summary="Fix return statement">
+      <option name="closed" value="true" />
+      <created>1772650485753</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650485753</updated>
+    </task>
+    <task id="LOCAL-00070" summary="Add UserService class to remove business logic out of UserDao and UserRoleDao">
+      <option name="closed" value="true" />
+      <created>1772650654158</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650654158</updated>
+    </task>
+    <task id="LOCAL-00071" summary="Add UserService class to remove business logic out of UserDao and UserRoleDao">
+      <option name="closed" value="true" />
+      <created>1772650686219</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650686219</updated>
+    </task>
+    <option name="localTasksCounter" value="72" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,10 +722,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add ability to assign role based on institution id # at registration" />
-    <MESSAGE value="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration" />
-    <MESSAGE value="Add inst_id data from CSV file to institution role table" />
-    <MESSAGE value="Add InstitutionRole Bean to allow assignment of role based on institution id entered at registration" />
     <MESSAGE value="Add UserRole attribute to User class so each User object can be associated with a UserRole object which contains info about user's role" />
     <MESSAGE value="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table" />
     <MESSAGE value="add setUserRole() in User class to assign User's role equal to what is in the database, to be called when user registers" />
@@ -751,7 +743,11 @@
     <MESSAGE value="Update Javadoc" />
     <MESSAGE value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
     <MESSAGE value="Remove DAO instances from User" />
-    <option name="LAST_COMMIT_MESSAGE" value="Remove DAO instances from User" />
+    <MESSAGE value="Update UserRoleDao to use new UserRole constructor" />
+    <MESSAGE value="Remove extra UserRole variable" />
+    <MESSAGE value="Fix return statement" />
+    <MESSAGE value="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

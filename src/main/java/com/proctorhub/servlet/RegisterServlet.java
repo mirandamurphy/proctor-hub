@@ -5,6 +5,7 @@ import com.proctorhub.beans.User;
 import com.proctorhub.dao.LoginDao;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
+import com.proctorhub.service.UserService;
 import com.proctorhub.util.EmailVerificationCode;
 import com.proctorhub.util.ValidationUtils;
 
@@ -19,6 +20,8 @@ import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
+
+    private UserService userService;
 
 
 //    @Override
