@@ -20,9 +20,8 @@ public class User {
     private String email;
     private String password;
     private boolean verifiedStatus = false;
-    private LoginDao loginDao = new LoginDao();
     private UserRole userRole;
-    private UserRoleDao userRoleDao;
+
 
     public User (){
         

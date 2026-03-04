@@ -9,9 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix doesEmailExist() to only return true if email does exist in db, not if query executed">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-    </list>
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -123,7 +121,7 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "refactor/user-dao",
+    "git-widget-placeholder": "#47 on refactor/user-dao",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
     "node.js.detected.package.eslint": "true",
@@ -272,6 +270,8 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
       </list>
     </recent_temporary>
