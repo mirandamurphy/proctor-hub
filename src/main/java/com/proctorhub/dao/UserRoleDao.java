@@ -51,7 +51,6 @@ public class UserRoleDao {
      * @return user role
      */
     public Optional<UserRole> getRoleByInstitutionId(String institutionId) throws DataAccessException {
-        UserRole userRole = null;
         final String ASSIGN_ROLE_QUERY = "SELECT ROLE_ID, institution_id, role_name FROM user_role WHERE INSTITUTION_ID = ?";
         try (Connection connection = DBConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(ASSIGN_ROLE_QUERY)) {
