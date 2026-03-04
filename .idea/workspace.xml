@@ -9,8 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix imports">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataInsertException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,7 +50,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feature/send-verification-email-on-signup" />
+        <entry key="$PROJECT_DIR$" value="refactor/user-role-dao" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -123,7 +125,7 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "refactor/user-role-dao",
+    "git-widget-placeholder": "refactor/user-dao",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
     "node.js.detected.package.eslint": "true",
@@ -310,31 +312,7 @@
       <workItem from="1772543913577" duration="152000" />
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
-      <workItem from="1772642814217" duration="3332000" />
-    </task>
-    <task id="LOCAL-00008" summary="created register() method in UserService class so a user record will be created in the database">
-      <option name="closed" value="true" />
-      <created>1771864166916</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1771864166916</updated>
-    </task>
-    <task id="LOCAL-00009" summary="changed createUser() to return user so that the registerUser() can return the user stored in db">
-      <option name="closed" value="true" />
-      <created>1771864569584</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1771864569586</updated>
-    </task>
-    <task id="LOCAL-00010" summary="Added UserServlet class to handle registration, need to decide on how roles will be assigned">
-      <option name="closed" value="true" />
-      <created>1771867969127</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1771867969127</updated>
+      <workItem from="1772642814217" duration="5433000" />
     </task>
     <task id="LOCAL-00011" summary="Added syntax to model how user can be created and added to the db">
       <option name="closed" value="true" />
@@ -704,7 +682,31 @@
       <option name="project" value="LOCAL" />
       <updated>1772645678318</updated>
     </task>
-    <option name="localTasksCounter" value="57" />
+    <task id="LOCAL-00057" summary="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'">
+      <option name="closed" value="true" />
+      <created>1772646271370</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1772646271370</updated>
+    </task>
+    <task id="LOCAL-00058" summary="Fix imports">
+      <option name="closed" value="true" />
+      <created>1772646318257</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1772646318259</updated>
+    </task>
+    <task id="LOCAL-00059" summary="Fix imports">
+      <option name="closed" value="true" />
+      <created>1772646682466</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1772646682466</updated>
+    </task>
+    <option name="localTasksCounter" value="60" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -722,8 +724,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add Exam from ExamDao" />
-    <MESSAGE value="Add role_ids to allow for authorization" />
     <MESSAGE value="Add context.xml to add DataSourceRealm meta-data so Tomcat can check user credentials against user and user_role table" />
     <MESSAGE value="Import BCrypt library to secure store passwords in database" />
     <MESSAGE value="Add ValidationUtils class to hold user input validation checks to allow easier updates in future" />
@@ -747,7 +747,9 @@
     <MESSAGE value="Clean up resources in isValidInstitutionId() to make sure they close properly" />
     <MESSAGE value="Make methods not static to allow for easier Junit testing" />
     <MESSAGE value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
+    <MESSAGE value="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'" />
+    <MESSAGE value="Fix imports" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix imports" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

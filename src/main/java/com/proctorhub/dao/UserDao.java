@@ -1,8 +1,9 @@
 package com.proctorhub.dao;
 
 import com.proctorhub.beans.User;
+import com.proctorhub.exceptions.DataAccessException;
+import com.proctorhub.exceptions.DataInsertException;
 import com.proctorhub.util.DBConnection;
-
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,67 +11,79 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 
+/**
+ * @author Miranda
+ */
+
 public class UserDao {
 
+    /**
+     * This method creates a new user record
+     * @param user
+     * @throws DataInsertException
+     */
 
-    public void createUser(User user) {
+    public void createUser(User user) throws DataInsertException {
+        final String INSERT_USER_QUERY = "INSERT INTO USER(email, password, role_id, institution_id) values (?, ?, ?, ?)";
 
-        try {
-            Connection connection = DBConnection.getConnectionToDatabase();
-            final String INSERT_USER_QUERY = "INSERT INTO USER(email, password, role_id, institution_id) values (?, ?, ?, ?)";
-            PreparedStatement statement = connection.prepareStatement(INSERT_USER_QUERY);
+        try(Connection connection = DBConnection.getConnectionToDatabase();
+            PreparedStatement statement = connection.prepareStatement(INSERT_USER_QUERY)){
+
             statement.setString(1, user.getEmail());
             statement.setString(2, user.getPassword());
             statement.setInt(3, user.getUserRole().getRoleId());
             statement.setString(4, user.getUserRole().getInstitutionId());
 
             statement.executeQuery();
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-        } catch (Exception exception) {
-            exception.printStackTrace();
+        } catch (ClassNotFoundException | SQLException exception) {
+            throw new DataInsertException("Error creating user", exception);
+        }
+    }
+
+    /**
+     * This method checks if the email entered at registration is already associated with another account
+     * @param email
+     * @return
+     * @throws DataAccessException
+     */
+
+    public boolean doesEmailExist(String email) throws DataAccessException {
+        final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
+        try(Connection connection = DBConnection.getConnectionToDatabase();
+            PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
+
+            statement.setString(1, email);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                // if there is a match
+                if (resultSet.next()) {
+                    return true;
+                }
+            }
+
+            return false;
+
+        } catch (ClassNotFoundException | SQLException exception){
+            throw new DataAccessException("Error accessing email column in user table", exception);
         }
     }
 
 
-    public static boolean doesEmailExist(String email){
-        try {
-            Connection connection = DBConnection.getConnectionToDatabase();
-            final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
-            PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY);
+    public static boolean verifyUserAccount(String email) throws DataInsertException{
+        final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
+        try (Connection connection = DBConnection.getConnectionToDatabase();
+             PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY)) {
+
             statement.setString(1, email);
 
-            ResultSet resultSet = statement.executeQuery();
+            try (ResultSet resultSet = statement.executeQuery()) {
 
-            // if there is a match
-            if(resultSet.next()){
-                return true;
+                if (resultSet.next()) {
+                    return true;
+                }
             }
-
-        } catch (ClassNotFoundException exception){
-            exception.printStackTrace();
-        } catch (SQLException exception){
-            exception.printStackTrace();
         }
-
-        // if there is not a match
-        return false;
-    }
-
-    public static boolean verifyUserAccount(String email){
-        try{
-            Connection connection = DBConnection.getConnectionToDatabase();
-            final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
-            PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY);
-            statement.setString(1, email);
-            ResultSet resultSet = statement.executeQuery();
-
-            if(resultSet.next()){
-                return true;
-            }
-        } catch(ClassNotFoundException exception){
-            exception.printStackTrace();
-        } catch (SQLException exception) {
+        catch(ClassNotFoundException | SQLException exception) {
             throw new RuntimeException(exception);
         }
 
