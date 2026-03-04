@@ -9,7 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Remove DAO instances from User">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -24,8 +28,8 @@
         <option value="Jsp File" />
         <option value="JUnit5 Test Class" />
         <option value="JUnit3 Test Class" />
-        <option value="Class" />
         <option value="Exception" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -46,7 +50,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="refactor/user-role-dao" />
+        <entry key="$PROJECT_DIR$" value="refactor/user-dao" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -121,7 +125,7 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "#47 on refactor/user-dao",
+    "git-widget-placeholder": "refactor/user",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
     "node.js.detected.package.eslint": "true",
@@ -311,22 +315,6 @@
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
       <workItem from="1772642814217" duration="6232000" />
-    </task>
-    <task id="LOCAL-00016" summary="Create LogoutServlet to allow user to logout">
-      <option name="closed" value="true" />
-      <created>1772048346802</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1772048346802</updated>
-    </task>
-    <task id="LOCAL-00017" summary="Add redirect back to login page once user logs out">
-      <option name="closed" value="true" />
-      <created>1772048646716</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1772048646716</updated>
     </task>
     <task id="LOCAL-00018" summary="Change login to post request to prevent user password being exposed">
       <option name="closed" value="true" />
@@ -704,7 +692,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772649055286</updated>
     </task>
-    <option name="localTasksCounter" value="65" />
+    <task id="LOCAL-00065" summary="Remove DAO instances from User">
+      <option name="closed" value="true" />
+      <created>1772649494606</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1772649494606</updated>
+    </task>
+    <task id="LOCAL-00066" summary="Remove DAO instances from User">
+      <option name="closed" value="true" />
+      <created>1772649804646</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1772649804646</updated>
+    </task>
+    <option name="localTasksCounter" value="67" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -722,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add instId field to finish registration requirements" />
     <MESSAGE value="Add ability to assign role based on institution id # at registration" />
     <MESSAGE value="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration" />
     <MESSAGE value="Add inst_id data from CSV file to institution role table" />
@@ -747,7 +750,8 @@
     <MESSAGE value="Fix exception handling and update user verifiedStatus" />
     <MESSAGE value="Update Javadoc" />
     <MESSAGE value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
+    <MESSAGE value="Remove DAO instances from User" />
+    <option name="LAST_COMMIT_MESSAGE" value="Remove DAO instances from User" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
