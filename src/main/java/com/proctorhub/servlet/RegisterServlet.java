@@ -5,6 +5,7 @@ import com.proctorhub.beans.User;
 import com.proctorhub.dao.LoginDao;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
+import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.service.UserService;
 import com.proctorhub.util.EmailVerificationCode;
 import com.proctorhub.util.ValidationUtils;
@@ -21,7 +22,6 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
 
-    private UserService userService;
 
 
 //    @Override
@@ -31,72 +31,28 @@ public class RegisterServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        User user = null;
         String institutionId = req.getParameter("instId");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
 
-        // check if institutionId exists with the school and email is not already associated with an account
-        if (UserRoleDao.isValidInstitutionId(institutionId) && (!UserDao.doesEmailExist(email))) {
+        UserService userService = new UserService();
 
-            if (ValidationUtils.emailPatternMatches(email) && ValidationUtils.passwordsMatch(password, confirmPassword)) {
+        try {
+            userService.registerUser(institutionId, email, password, confirmPassword);
+            int emailCode = EmailVerificationCode.generateEmailToken();
+            req.getSession().setAttribute("emailCode", emailCode);
+            req.getSession().setAttribute("email", email);
+            req.getRequestDispatcher("/account-verification").forward(req, resp);
 
-                // discard extra password variable if validation passes
-                confirmPassword = null;
-                // reassign password to minimize exposure of plain text password in memory
-                password = BCrypt.hashpw(password, BCrypt.gensalt());
-
-                // create new user
-                user = new User(email, password, institutionId);
-
-                UserDao userDao = new UserDao();
-
-                // add to db
-                userDao.createUser(user);
-
-                int emailCode = EmailVerificationCode.generateEmailToken();
-                req.getSession().setAttribute("emailCode", emailCode);
-                req.getSession().setAttribute("email", email);
-                req.getRequestDispatcher("/account-verification").forward(req, resp);
-
-
-
-
-
-
-
-                // TODO:  next step: send email verification
-
-            } else {
-                // handle errors: email pattern invalid and passwords do not match
-                if (!ValidationUtils.emailPatternMatches(email)) {
-                    String emailPatternInvalidFlash = "Email is not a valid format";
-                    req.setAttribute("flash", emailPatternInvalidFlash);
-                    req.getRequestDispatcher("register.jsp").forward(req, resp);
-                } else {
-                    String passwordsDoNotMatchFlash = "Passwords do not match";
-                    req.setAttribute("flash", passwordsDoNotMatchFlash);
-                    req.getRequestDispatcher("register.jsp").forward(req, resp);
-                }
-            }
-
-        } else {
-            // else handle errors: inst_id not in db, email already in db
-            if (!UserRoleDao.isValidInstitutionId(institutionId)) {
-                String institutionIdDoesNotExistFlash = "Institution Id does not exist";
-                req.setAttribute("flash", institutionIdDoesNotExistFlash);
-                req.getRequestDispatcher("register.jsp").forward(req, resp);
-            } else {
-                String emailAlreadyExistsFlash = "Email is already associated with an account";
-                req.setAttribute("flash", emailAlreadyExistsFlash);
-                req.getRequestDispatcher("register.jsp").forward(req, resp);
-            }
+        } catch (InvalidCredentialsException exception) {
+            req.setAttribute("flash", exception.getMessage());
+            req.getRequestDispatcher("register.jsp").forward(req, resp);
         }
+
     }
 }
-
 
 
 

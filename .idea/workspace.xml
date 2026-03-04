@@ -9,7 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add UserService instance">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -46,7 +50,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="refactor/user-dao" />
+        <entry key="$PROJECT_DIR$" value="refactor/user" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -121,7 +125,7 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "refactor/user",
+    "git-widget-placeholder": "refactor/registerservlet",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
     "node.js.detected.package.eslint": "true",
@@ -311,14 +315,6 @@
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
       <workItem from="1772642814217" duration="6232000" />
-    </task>
-    <task id="LOCAL-00023" summary="Add MySQL Connection">
-      <option name="closed" value="true" />
-      <created>1772061762938</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1772061762938</updated>
     </task>
     <task id="LOCAL-00024" summary="Add LoginDao class to query username and password from db for login validation, update LoginServlet reflect">
       <option name="closed" value="true" />
@@ -704,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772650686219</updated>
     </task>
-    <option name="localTasksCounter" value="72" />
+    <task id="LOCAL-00072" summary="Add UserService instance">
+      <option name="closed" value="true" />
+      <created>1772650829601</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650829601</updated>
+    </task>
+    <option name="localTasksCounter" value="73" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -722,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add UserRole attribute to User class so each User object can be associated with a UserRole object which contains info about user's role" />
     <MESSAGE value="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table" />
     <MESSAGE value="add setUserRole() in User class to assign User's role equal to what is in the database, to be called when user registers" />
     <MESSAGE value="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)" />
@@ -747,7 +750,8 @@
     <MESSAGE value="Remove extra UserRole variable" />
     <MESSAGE value="Fix return statement" />
     <MESSAGE value="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
+    <MESSAGE value="Add UserService instance" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add UserService instance" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

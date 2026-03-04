@@ -1,9 +1,12 @@
 package com.proctorhub.service;
 
+import com.proctorhub.BCrypt.BCrypt;
 import com.proctorhub.beans.User;
 import com.proctorhub.beans.UserRole;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
+import com.proctorhub.exceptions.InvalidCredentialsException;
+import com.proctorhub.util.ValidationUtils;
 
 import java.util.Optional;
 
@@ -12,7 +15,33 @@ public class UserService {
     private UserDao userDao = new UserDao();
     private UserRoleDao userRoleDao = new UserRoleDao();
 
-    public void registerUser(User user){
+    public void registerUser(String institutionId, String email, String password, String confirmPassword) throws InvalidCredentialsException {
+
+        if(!userRoleDao.isValidInstitutionId(institutionId)){
+            throw new InvalidCredentialsException("Institution ID does not exist in system");
+        }
+
+        if (userDao.doesEmailExist(email)){
+            throw new InvalidCredentialsException("Email is already associated with an account");
+        }
+
+        if(!ValidationUtils.emailPatternMatches(email)){
+            throw new InvalidCredentialsException("Not a valid email format");
+        }
+
+        if(!ValidationUtils.passwordsMatch(password, confirmPassword)){
+            throw new InvalidCredentialsException("Passwords do not match");
+        }
+
+        // discard extra password variable if validation passes
+        confirmPassword = null;
+        // reassign password to minimize exposure of plain text password in memory
+        password = BCrypt.hashpw(password, BCrypt.gensalt());
+
+
+        User user = new User(email, password, institutionId);
+
+
         // assign role based on institutionId
         Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getInstitutionId());
         user.setUserRole(userRole);
