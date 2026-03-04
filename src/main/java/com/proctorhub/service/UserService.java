@@ -10,6 +10,10 @@ import com.proctorhub.util.ValidationUtils;
 
 import java.util.Optional;
 
+/**
+ * @author Miranda
+ */
+
 public class UserService {
 
     private UserDao userDao = new UserDao();
@@ -17,19 +21,19 @@ public class UserService {
 
     public void registerUser(String institutionId, String email, String password, String confirmPassword) throws InvalidCredentialsException {
 
-        if(!userRoleDao.isValidInstitutionId(institutionId)){
+        if (!userRoleDao.isValidInstitutionId(institutionId)) {
             throw new InvalidCredentialsException("Institution ID does not exist in system");
         }
 
-        if (userDao.doesEmailExist(email)){
+        if (userDao.doesEmailExist(email)) {
             throw new InvalidCredentialsException("Email is already associated with an account");
         }
 
-        if(!ValidationUtils.emailPatternMatches(email)){
+        if (!ValidationUtils.emailPatternMatches(email)) {
             throw new InvalidCredentialsException("Not a valid email format");
         }
 
-        if(!ValidationUtils.passwordsMatch(password, confirmPassword)){
+        if (!ValidationUtils.passwordsMatch(password, confirmPassword)) {
             throw new InvalidCredentialsException("Passwords do not match");
         }
 
@@ -47,6 +51,22 @@ public class UserService {
         user.setUserRole(userRole);
         userDao.createUser(user);
 
+    }
+
+    public User verifyLoginCredentials(String email, String password) throws InvalidCredentialsException {
+
+        if (!userDao.doesEmailExist(email)) {
+            throw new InvalidCredentialsException("Invalid email");
+        }
+
+        User user = userDao.getUserByEmail(email);
+
+        if (user.getVerifiedStatus()) {
+            if (!BCrypt.checkpw(password, user.getPassword())) {
+                throw new InvalidCredentialsException("Invalid password");
+            }
+        }
+        return user;
     }
 }
 

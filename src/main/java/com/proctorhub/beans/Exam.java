@@ -1,4 +1,4 @@
-package com.proctorhub.model;
+package com.proctorhub.beans;
 
 public class Exam {
     private final int id;

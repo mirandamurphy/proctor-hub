@@ -10,10 +10,8 @@ import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.service.UserService;
 import com.proctorhub.util.EmailVerificationCode;
 import com.proctorhub.util.ValidationUtils;
-
 import java.io.IOException;
 import java.util.Random;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;

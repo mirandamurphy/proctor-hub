@@ -1,4 +1,4 @@
-package com.proctorhub.model;
+package com.proctorhub.beans;
 
 public class Booking {
     private final int bookingId;

@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="java.util.*" %>
-<%@ page import="com.proctorhub.model.Exam" %>
+<%@ page import="com.proctorhub.beans.Exam" %>
 
 <!DOCTYPE html>
 <html>

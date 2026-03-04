@@ -8,8 +8,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import com.proctorhub.model.Booking;
-import com.proctorhub.model.Exam;
+import com.proctorhub.beans.Booking;
+import com.proctorhub.beans.Exam;
 
 public class DataStore {
 

@@ -91,6 +91,28 @@ public class UserDao {
         }
     }
 
+    public User getUserByEmail(String email) throws DataAccessException {
+        final String GET_USER_QUERY = "SELECT email, password , verified_status FROM user WHERE email = ? ";
+        try (Connection connection = DBConnection.getConnectionToDatabase();
+             PreparedStatement statement = connection.prepareStatement(GET_USER_QUERY)) {
+            statement.setString(1, email);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    User user = new User(
+                            resultSet.getString("email"),
+                            resultSet.getString("password"),
+                            resultSet.getInt("verified_status")
+                    );
+                    return user;
+                }
+            }
+        } catch (ClassNotFoundException | SQLException exception){
+            throw new DataAccessException("Error getting user by email", exception);
+        }
+        return null;
+    }
+
 
 }
 

@@ -2,6 +2,8 @@ package com.proctorhub.servlet;
 import com.proctorhub.BCrypt.BCrypt;
 import com.proctorhub.beans.User;
 import com.proctorhub.dao.LoginDao;
+import com.proctorhub.exceptions.InvalidCredentialsException;
+import com.proctorhub.service.UserService;
 
 import java.io.IOException;
 import javax.servlet.ServletException;
@@ -15,31 +17,27 @@ import javax.servlet.http.HttpSession;
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-    private LoginDao loginDao;
 
-    // not keeping getting user credentials as doGet, testing if it works right now
+
+
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-       String username = request.getParameter("username");
-       String password = request.getParameter("password");
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+       String email = req.getParameter("email");
+       String password = req.getParameter("password");
 
-       User user = loginDao.validateCredentials(username,password)
+        UserService userService = new UserService();
 
-        }
+       try{
+           User user = userService.verifyLoginCredentials(email, password);
 
-       // replace with what is saved in db
-       // User user = loginDao.validateCredentials(username, password);
-
-       if(username.equals("dummy") && password.equals("dummy")){
-
-           // set data in session; username entered at login
-           HttpSession session = request.getSession();
-           session.setAttribute("username", username);
+           HttpSession session = req.getSession();
+           session.setAttribute("user", user);
            // call dashboard.jsp
-           response.sendRedirect("dashboard.jsp");
-        } else {
-           // redirect back to login.jsp if credentials are not correct
-           response.sendRedirect("login.jsp");
+           resp.sendRedirect(req.getContextPath() + "/dashboard.jsp");
+        } catch (InvalidCredentialsException exception) {
+           req.getSession().setAttribute("flash", exception.getMessage());
+           req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
+       }
        }
     }
-}
+

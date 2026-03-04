@@ -2,6 +2,9 @@ package com.proctorhub.util;
 
 import java.util.regex.Pattern;
 
+/**
+ * @author Miranda
+ */
 public class ValidationUtils {
 
     // returns true if password is null or empty

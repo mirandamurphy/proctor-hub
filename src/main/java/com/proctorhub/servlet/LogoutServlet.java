@@ -18,7 +18,7 @@ import javax.servlet.http.HttpSession;
  * Once logged out, it redirects back to the login page
  */
 @WebServlet(urlPatterns = "/logout")
-public class git LogoutServlet extends HttpServlet {
+public class LogoutServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -26,7 +26,7 @@ public class git LogoutServlet extends HttpServlet {
         // when logout button is clicked, data is removed from the session
         HttpSession session = request.getSession();
         // remove username attribute from session
-        session.removeAttribute("username");
+        session.removeAttribute("email");
         // terminate user session and remove all data associated with it
         session.invalidate();
         // once logged out, go back to login page

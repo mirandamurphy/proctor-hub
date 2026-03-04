@@ -1,6 +1,6 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.model.Booking;
+import com.proctorhub.beans.Booking;
 import com.proctorhub.store.DataStore;
 
 import javax.servlet.ServletException;

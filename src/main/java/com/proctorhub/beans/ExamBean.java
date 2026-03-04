@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
  * Bean to represent Exam Entity
  * @author Miranda
  */
-@ManagedBean
+
 public class ExamBean {
     private int examId;
     private String title;

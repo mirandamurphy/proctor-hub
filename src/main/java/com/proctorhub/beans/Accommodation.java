@@ -1,4 +1,4 @@
-package com.proctorhub.model;
+package com.proctorhub.beans;
 
 /**
  * Student accommodations
