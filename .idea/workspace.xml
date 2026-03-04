@@ -9,7 +9,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Print code to console to verify account">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Make addRoleToUser static for consistency">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataAccessException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
     </list>
@@ -22,13 +23,13 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="Exception" />
         <option value="Interface" />
         <option value="Python Script" />
         <option value="Jsp File" />
         <option value="JUnit5 Test Class" />
         <option value="JUnit3 Test Class" />
         <option value="Class" />
+        <option value="Exception" />
       </list>
     </option>
   </component>
@@ -311,23 +312,7 @@
       <workItem from="1772543913577" duration="152000" />
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
-      <workItem from="1772642814217" duration="860000" />
-    </task>
-    <task id="LOCAL-00003" summary="Created user package to begin adding user functionality. Created exception package to handle custom exceptions. Created dao package to add DAO's. Created util package to add DB connection for MySQL.">
-      <option name="closed" value="true" />
-      <created>1771642169972</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1771642169972</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Added null check for enteredPassword in verifyPassword() to prevent a NullPointerException when called">
-      <option name="closed" value="true" />
-      <created>1771858288089</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1771858288089</updated>
+      <workItem from="1772642814217" duration="2095000" />
     </task>
     <task id="LOCAL-00005" summary="Created UserService class which will provide the logic needed to operate on the data sent to and from the UserDao and the client. Created UserRepository interface which will be used to manage User entity data.">
       <option name="closed" value="true" />
@@ -705,7 +690,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772640661964</updated>
     </task>
-    <option name="localTasksCounter" value="52" />
+    <task id="LOCAL-00052" summary="Updated addRoleToUser() SELECT statement to include all column names, updated isValidInstitutionId() resultSet to check count value">
+      <option name="closed" value="true" />
+      <created>1772643758031</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1772643758032</updated>
+    </task>
+    <task id="LOCAL-00053" summary="Make addRoleToUser static for consistency">
+      <option name="closed" value="true" />
+      <created>1772643796907</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1772643796907</updated>
+    </task>
+    <option name="localTasksCounter" value="54" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -723,8 +724,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add db connection" />
-    <MESSAGE value="Add inst_id column in User table to store user institution id" />
     <MESSAGE value="Add Student, Professor, Course tables" />
     <MESSAGE value="Add JUnit dependency to Maven pom.xml" />
     <MESSAGE value="Add POJO's for current DB tables" />
@@ -748,7 +747,19 @@
     <MESSAGE value="add new user to db after registration" />
     <MESSAGE value="Basic handling of reg errors" />
     <MESSAGE value="Print code to console to verify account" />
-    <option name="LAST_COMMIT_MESSAGE" value="Print code to console to verify account" />
+    <MESSAGE value="Updated addRoleToUser() SELECT statement to include all column names, updated isValidInstitutionId() resultSet to check count value" />
+    <MESSAGE value="Make addRoleToUser static for consistency" />
+    <option name="LAST_COMMIT_MESSAGE" value="Make addRoleToUser static for consistency" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint type="java-exception">
+          <properties class="com.proctorhub.exceptions.DataAccessException" package="com.proctorhub.exceptions" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

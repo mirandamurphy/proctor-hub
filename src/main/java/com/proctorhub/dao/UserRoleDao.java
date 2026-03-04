@@ -1,6 +1,7 @@
 package com.proctorhub.dao;
 
 import com.proctorhub.beans.UserRole;
+import com.proctorhub.exceptions.DataAccessException;
 import com.proctorhub.util.DBConnection;
 
 import java.sql.*;
@@ -19,28 +20,22 @@ public class UserRoleDao {
      * @return true (if there is a match) / false (is there is not a match)
      */
 
-    public static boolean isValidInstitutionId(String institutionId){
-        try {
-            Connection connection = DBConnection.getConnectionToDatabase();
-            final String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
-            PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY);
+
+
+    public static boolean isValidInstitutionId(String institutionId) throws DataAccessException, SQLException, ClassNotFoundException {
+        String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
+        try (Connection connection = DBConnection.getConnectionToDatabase();
+             PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY);) {
+
             statement.setString(1, institutionId);
 
-            ResultSet resultSet = statement.executeQuery();
-
-            // if there is a match
-            if(resultSet.getInt(1) > 0){
-                return true;
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt(1) > 0;
+                }
             }
-
-        } catch (ClassNotFoundException exception){
-            exception.printStackTrace();
-        } catch (SQLException exception){
-            exception.printStackTrace();
         }
-
-        // if there is not a match
-        return false;
+        throw  new DataAccessException("Cannot access institutionId in database");
     }
 
 
