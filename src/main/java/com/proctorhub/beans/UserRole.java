@@ -25,6 +25,14 @@ public class UserRole {
         return institutionId;
     }
 
+    public int getRoleId() {
+        return roleId;
+    }
+
+    public String getRoleName() {
+        return roleName;
+    }
+
     public void setInstitutionId(String institutionId) {
         this.institutionId = institutionId;
     }

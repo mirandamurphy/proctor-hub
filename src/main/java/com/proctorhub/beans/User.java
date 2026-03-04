@@ -3,7 +3,7 @@ package com.proctorhub.beans;
 import com.proctorhub.dao.LoginDao;
 import com.proctorhub.dao.UserRoleDao;
 
-import java.util.List;
+
 
 /**
  * @author Miranda
@@ -18,7 +18,7 @@ public class User {
     // Institution id: Student #, Professor #, etc.
     private String institutionId;
     private String email;
-    private String password_hash;
+    private String password;
     private boolean verifiedStatus = false;
     private LoginDao loginDao = new LoginDao();
     private UserRole userRole;
@@ -41,12 +41,12 @@ public class User {
         this.email = email;
     }
 
-    public void setPassword_hash(String password_hash) {
-        this.password_hash = password_hash;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
-    public String getPassword_hash() {
-        return password_hash;
+    public String getPassword() {
+        return password;
     }
 
     public boolean getVerifiedStatus() {
@@ -61,6 +61,10 @@ public class User {
         // assigns user role to what is saved in the database
         // to be called at registration
         this.userRole = userRoleDao.addRoleToUser(institutionId);
-
     }
+
+    public UserRole getUserRole(){
+        return userRole;
+    }
+
 }
