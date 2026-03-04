@@ -58,7 +58,6 @@ public class UserDao {
             statement.setString(1, email);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-                // if there is a match
                 if (resultSet.next()) {
                    return resultSet.getInt(1) > 0;
                 }
@@ -78,7 +77,6 @@ public class UserDao {
      */
 
     public boolean verifyUserAccount(String email) throws DataInsertException {
-        User user = null;
         final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
         try (Connection connection = DBConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY)) {
@@ -86,12 +84,9 @@ public class UserDao {
             statement.setString(1, email);
 
             int rowsAffected = statement.executeUpdate();
+            return rowsAffected > 0;
 
-                if (resultSet.next()) {
-                    user.setVerifiedStatus(true);
-                }
-
-            return user.getVerifiedStatus();
+         
         } catch (ClassNotFoundException | SQLException exception) {
             throw new DataInsertException("Error updating user verified status", exception);
         }

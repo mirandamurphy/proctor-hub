@@ -9,7 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix exception handling and update user verifiedStatus">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix doesEmailExist() to only return true if email does exist in db, not if query executed">
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -310,23 +310,7 @@
       <workItem from="1772543913577" duration="152000" />
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
-      <workItem from="1772642814217" duration="5815000" />
-    </task>
-    <task id="LOCAL-00014" summary="Create login, logout pages to allow user to login and logout of account">
-      <option name="closed" value="true" />
-      <created>1771980748017</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1771980748017</updated>
-    </task>
-    <task id="LOCAL-00015" summary="Create LoginServlet to allow user login">
-      <option name="closed" value="true" />
-      <created>1771981724215</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1771981724215</updated>
+      <workItem from="1772642814217" duration="6232000" />
     </task>
     <task id="LOCAL-00016" summary="Create LogoutServlet to allow user to logout">
       <option name="closed" value="true" />
@@ -704,7 +688,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772648677323</updated>
     </task>
-    <option name="localTasksCounter" value="63" />
+    <task id="LOCAL-00063" summary="Update Javadoc">
+      <option name="closed" value="true" />
+      <created>1772648765588</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648765588</updated>
+    </task>
+    <task id="LOCAL-00064" summary="Fix doesEmailExist() to only return true if email does exist in db, not if query executed">
+      <option name="closed" value="true" />
+      <created>1772649055286</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1772649055286</updated>
+    </task>
+    <option name="localTasksCounter" value="65" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -722,8 +722,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add ValidationUtils class to hold user input validation checks to allow easier updates in future" />
-    <MESSAGE value="Add password hashing once registration input is validated to securely store user password" />
     <MESSAGE value="Add instId field to finish registration requirements" />
     <MESSAGE value="Add ability to assign role based on institution id # at registration" />
     <MESSAGE value="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration" />
@@ -747,7 +745,9 @@
     <MESSAGE value="Fix imports" />
     <MESSAGE value="Fix exception handling" />
     <MESSAGE value="Fix exception handling and update user verifiedStatus" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix exception handling and update user verifiedStatus" />
+    <MESSAGE value="Update Javadoc" />
+    <MESSAGE value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
