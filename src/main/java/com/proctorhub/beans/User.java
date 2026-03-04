@@ -66,7 +66,7 @@ public class User {
     public void setUserRole(UserRole userRole){
         // assigns user role to what is saved in the database
         // to be called at registration
-        this.userRole = userRoleDao.addRoleToUser(institutionId);
+        this.userRole = userRoleDao.getRoleByInstitutionId(institutionId);
     }
 
     public UserRole getUserRole(){

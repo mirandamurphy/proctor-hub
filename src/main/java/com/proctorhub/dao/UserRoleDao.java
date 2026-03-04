@@ -49,7 +49,7 @@ public class UserRoleDao {
      * @param institutionId entered at user registration
      * @return userRole saved in the database
      */
-    public UserRole addRoleToUser(String institutionId) {
+    public UserRole getRoleByInstitutionId(String institutionId) {
         UserRole userRole = null;
         try {
             Connection connection = DBConnection.getConnectionToDatabase();
