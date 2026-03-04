@@ -19,6 +19,7 @@ public class UserDao {
 
     /**
      * This method creates a new user record
+     *
      * @param user
      * @throws DataInsertException
      */
@@ -26,8 +27,8 @@ public class UserDao {
     public void createUser(User user) throws DataInsertException {
         final String INSERT_USER_QUERY = "INSERT INTO USER(email, password, role_id, institution_id) values (?, ?, ?, ?)";
 
-        try(Connection connection = DBConnection.getConnectionToDatabase();
-            PreparedStatement statement = connection.prepareStatement(INSERT_USER_QUERY)){
+        try (Connection connection = DBConnection.getConnectionToDatabase();
+             PreparedStatement statement = connection.prepareStatement(INSERT_USER_QUERY)) {
 
             statement.setString(1, user.getEmail());
             statement.setString(2, user.getPassword());
@@ -42,6 +43,7 @@ public class UserDao {
 
     /**
      * This method checks if the email entered at registration is already associated with another account
+     *
      * @param email
      * @return
      * @throws DataAccessException
@@ -49,27 +51,26 @@ public class UserDao {
 
     public boolean doesEmailExist(String email) throws DataAccessException {
         final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
-        try(Connection connection = DBConnection.getConnectionToDatabase();
-            PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
+        try (Connection connection = DBConnection.getConnectionToDatabase();
+             PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
 
             statement.setString(1, email);
 
-            try(ResultSet resultSet = statement.executeQuery()) {
+            try (ResultSet resultSet = statement.executeQuery()) {
                 // if there is a match
                 if (resultSet.next()) {
                     return true;
                 }
             }
-
             return false;
-
-        } catch (ClassNotFoundException | SQLException exception){
+        } catch (ClassNotFoundException | SQLException exception) {
             throw new DataAccessException("Error accessing email column in user table", exception);
         }
     }
 
 
-    public static boolean verifyUserAccount(String email) throws DataInsertException{
+    public boolean verifyUserAccount(String email) throws DataInsertException {
+        User user = null;
         final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
         try (Connection connection = DBConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY)) {
@@ -79,19 +80,14 @@ public class UserDao {
             try (ResultSet resultSet = statement.executeQuery()) {
 
                 if (resultSet.next()) {
-                    return true;
+                    user.setVerifiedStatus(true);
                 }
             }
+            return user.getVerifiedStatus();
+        } catch (ClassNotFoundException | SQLException exception) {
+            throw new DataInsertException("Error updating user verified status", exception);
         }
-        catch(ClassNotFoundException | SQLException exception) {
-            throw new RuntimeException(exception);
-        }
-
-        return false;
     }
-
-
-
 
 
 //    @Override
@@ -123,7 +119,7 @@ public class UserDao {
 //            // print exceptions
 //        }
 //        // return users
-    }
+}
 
 
 
