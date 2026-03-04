@@ -14,6 +14,9 @@ public class UserService {
 
     public void registerUser(User user){
         Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getInstitutionId());
+        user.setUserRole(userRole);
+        userDao.createUser(user);
+
     }
 }
 
