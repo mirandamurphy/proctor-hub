@@ -1,75 +1,58 @@
 package com.proctorhub.beans;
 
-import com.proctorhub.dao.LoginDao;
-import com.proctorhub.dao.UserRoleDao;
-
-
-
 /**
+ * User POJO
  * @author Miranda
- * Bean to represent User Entity]
- * Interface between login.jsp and LoginDao
- *
  */
 
 public class User {
-    // PK in database
+
     private int userId;
-    // Institution id: Student #, Professor #, etc.
-    private String institutionId;
     private String email;
     private String password;
-    private boolean verifiedStatus = false;
+    private String institutionId;
+    private boolean verifiedStatus;
     private UserRole userRole;
 
 
-    public User (){
-        
-    }
+    public User (){}
 
+    // User registered but email verification not completed
     public User(String email, String password, String institutionId) {
+        this.email = email;
+        this.password = password;
+        this.institutionId = institutionId;
+        this.verifiedStatus = false;
     }
 
     public int getUserId() {
         return userId;
     }
-
     public String getInstitutionId() {
         return institutionId;
     }
-
     public String getEmail() {
         return email;
     }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
     public String getPassword() {
         return password;
     }
-
     public boolean getVerifiedStatus() {
         return verifiedStatus;
     }
+    public UserRole getUserRole(){
+        return userRole;
+    }
 
+    public void setEmail(String email) {this.email = email; }
+    public void setPassword(String password) {
+        this.password = password;
+    }
     public void setVerifiedStatus(boolean verifiedStatus) {
         this.verifiedStatus = verifiedStatus;
     }
-
     public void setUserRole(UserRole userRole){
-        // assigns user role to what is saved in the database
-        // to be called at registration
-        this.userRole = userRoleDao.getRoleByInstitutionId(institutionId);
-    }
-
-    public UserRole getUserRole(){
-        return userRole;
+        this.userRole = userRole;
     }
 
 }
