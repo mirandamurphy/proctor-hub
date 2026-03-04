@@ -13,6 +13,7 @@ import java.sql.SQLException;
 
 /**
  * @author Miranda
+ * TODO: Read all Users, Read 1 user
  */
 
 public class UserDao {
@@ -70,6 +71,7 @@ public class UserDao {
 
     /**
      * This method updates the verification status of a user account
+     *
      * @param email
      * @return
      * @throws DataInsertException
@@ -96,35 +98,6 @@ public class UserDao {
     }
 
 
-//    @Override
-//    public Map<String, User> readUsers() {
-//        User user = null;
-//
-//        try {
-//            // get connection to database
-//            // write SQL query to get all from users
-//            // execute query, get ResultSet and return User info
-//        } // catch exceptions
-//        {
-//            // print exceptions
-//        }
-//        // return users
-//    }
-//
-//    @Override
-//    public User readUser(String id) {
-//        User user = null;
-//
-//        try {
-//            // get connection to database
-//            // write SQL query to get specific user by id
-//            // execute query, get ResultSet and return User info
-//        }
-//        // catch exceptions
-//        {
-//            // print exceptions
-//        }
-//        // return users
 }
 
 

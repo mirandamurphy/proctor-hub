@@ -9,9 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix imports">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataInsertException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix exception handling and update user verifiedStatus">
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -312,31 +310,7 @@
       <workItem from="1772543913577" duration="152000" />
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
-      <workItem from="1772642814217" duration="5433000" />
-    </task>
-    <task id="LOCAL-00011" summary="Added syntax to model how user can be created and added to the db">
-      <option name="closed" value="true" />
-      <created>1771868265376</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1771868265376</updated>
-    </task>
-    <task id="LOCAL-00012" summary="Removed imports no longer needed">
-      <option name="closed" value="true" />
-      <created>1771883542781</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1771883542781</updated>
-    </task>
-    <task id="LOCAL-00013" summary="Create VerifyServlet to verify login credentials and redirect user to user welcome page">
-      <option name="closed" value="true" />
-      <created>1771973767881</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1771973767881</updated>
+      <workItem from="1772642814217" duration="5815000" />
     </task>
     <task id="LOCAL-00014" summary="Create login, logout pages to allow user to login and logout of account">
       <option name="closed" value="true" />
@@ -706,7 +680,31 @@
       <option name="project" value="LOCAL" />
       <updated>1772646682466</updated>
     </task>
-    <option name="localTasksCounter" value="60" />
+    <task id="LOCAL-00060" summary="Fix exception handling">
+      <option name="closed" value="true" />
+      <created>1772648336665</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648336666</updated>
+    </task>
+    <task id="LOCAL-00061" summary="Fix exception handling and update user verifiedStatus">
+      <option name="closed" value="true" />
+      <created>1772648632939</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648632939</updated>
+    </task>
+    <task id="LOCAL-00062" summary="Fix exception handling and update user verifiedStatus">
+      <option name="closed" value="true" />
+      <created>1772648677323</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648677323</updated>
+    </task>
+    <option name="localTasksCounter" value="63" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -724,8 +722,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add context.xml to add DataSourceRealm meta-data so Tomcat can check user credentials against user and user_role table" />
-    <MESSAGE value="Import BCrypt library to secure store passwords in database" />
     <MESSAGE value="Add ValidationUtils class to hold user input validation checks to allow easier updates in future" />
     <MESSAGE value="Add password hashing once registration input is validated to securely store user password" />
     <MESSAGE value="Add instId field to finish registration requirements" />
@@ -749,7 +745,9 @@
     <MESSAGE value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
     <MESSAGE value="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'" />
     <MESSAGE value="Fix imports" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix imports" />
+    <MESSAGE value="Fix exception handling" />
+    <MESSAGE value="Fix exception handling and update user verifiedStatus" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix exception handling and update user verifiedStatus" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
