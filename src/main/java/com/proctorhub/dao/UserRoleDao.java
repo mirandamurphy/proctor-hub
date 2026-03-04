@@ -11,17 +11,19 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 /**
+ * Allows access to the user_role MySQL table
+ *
  * @author Miranda
- * This will allow for retrieval of role based on institution id pattern upon registration
+ *
  */
 public class UserRoleDao {
 
     /**
-     * @param institutionId institution assigned id
-     * @return true (if there is a match) / false (is there is not a match)
-     * Checks if the institutionId the user entered at registration is already in the database
+     * Method to determine if the user entered institutionId at registration is in the database
+     *
+     * @param institutionId institutionId user entered at registration
+     * @return true if valid institutionId was entered
      */
-
 
     public boolean isValidInstitutionId(String institutionId) throws DataAccessException {
         final String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
@@ -43,11 +45,10 @@ public class UserRoleDao {
 
 
     /**
-     * @param institutionId entered at user registration
-     * @return userRole saved in the database
-     * This method takes the institutionId the user entered at registration and retrieves the
-     * role name and role id that it is associated with in the database so that the user role can
-     * automatically be assigned at registration.
+     * Method to get institution assigned user role based on institution id
+     *
+     * @param institutionId institutionId user entered at registration
+     * @return user role
      */
     public Optional<UserRole> getRoleByInstitutionId(String institutionId) throws DataAccessException {
         UserRole userRole = null;
