@@ -9,8 +9,51 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add db connection">
-      <change beforePath="$PROJECT_DIR$/.ai/mcp/mcp.json" beforeDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix Optional error in UserService">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Course.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Course.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Professor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Professor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Student.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Student.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/ExamDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/ExamDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/EmailServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/EmailServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/UserServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/store/DataStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/store/DataStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/Student.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/dao/LoginDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/dao/LoginDao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/DashboardServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/DashboardServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/ForgotServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/ForgotServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/LoginServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/LoginServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/LogoutServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/LogoutServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/RegisterServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/RegisterServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/store/DataStore.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/store/DataStore.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/util/DBConnection.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/util/DBConnection.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/LoginDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/LoginDao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/model/Accommodation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/model/Booking.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/model/Exam.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/BookExamServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/BookExamServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/CancelBookingServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/CancelBookingServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/DashboardServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/DashboardServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/ForgotServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/ForgotServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LoginServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LoginServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LogoutServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LogoutServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/MyBookingsServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/MyBookingsServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/RegisterServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/RegisterServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/VerifyServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/store/DataStore.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/store/DataStore.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/AccommodationProvider.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/ClassAccommodationViewer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/Credentials.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/ExamBooker.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/ExamCreator.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/PersonalAccommodationViewer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/DBConnection.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/DBConnection.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/bookings.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/bookings.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/home.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/home.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/web.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,10 +64,13 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="Exception" />
         <option value="Interface" />
-        <option value="Class" />
+        <option value="Python Script" />
         <option value="Jsp File" />
+        <option value="JUnit5 Test Class" />
+        <option value="JUnit3 Test Class" />
+        <option value="Exception" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -45,7 +91,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feature/database-connection" />
+        <entry key="$PROJECT_DIR$" value="refactor/loginservlet" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -73,6 +119,7 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar!/javax/servlet/http/HttpSession.class" root0="SKIP_INSPECTION" />
   </component>
   <component name="LogFilters">
@@ -88,6 +135,7 @@
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
+    <option name="showPreview" value="true" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -100,36 +148,61 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Tomcat Server.Tomcat 9.0.115.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/gator/IdeaProjects/exam-booking-system&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.editor&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.audit_code.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Tomcat Server.Tomcat 9.0.115.executor": "Debug",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "fix/meeting",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/gator/IdeaProjects/exam-booking-system/src/main/java/com/proctorhub/BCrypt",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\BCrypt" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\.idea" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test" />
+      <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test\jbcrypt" />
+      <recent name="C:\Users\gator\IdeaProjects\exam-booking-system" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="junit.framework.TestCase" />
+      <recent name="" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="com.proctorhub.dao" />
+      <recent name="com.proctorhub.util" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -145,7 +218,23 @@
       </map>
     </option>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.115">
+    <configuration name="ValidationUtilsTest.emailTestUsingRegex" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="proctor-hub" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.proctorhub.util.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
+      <option name="METHOD_NAME" value="emailTestUsingRegex" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Tomcat 9.0.115" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 9.0.115" ALTERNATIVE_JRE_ENABLED="true" ALTERNATIVE_JRE_PATH="ms-21" nameIsGenerated="true">
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
@@ -233,6 +322,17 @@
         </option>
       </method>
     </configuration>
+    <list>
+      <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+      <item itemvalue="Tomcat Server.Tomcat 9.0.115" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -261,224 +361,409 @@
       <workItem from="1772033742603" duration="4471000" />
       <workItem from="1772048895181" duration="11714000" />
       <workItem from="1772109320088" duration="5664000" />
+      <workItem from="1772218117365" duration="126000" />
+      <workItem from="1772218271594" duration="675000" />
+      <workItem from="1772222883721" duration="290000" />
+      <workItem from="1772227760302" duration="17070000" />
+      <workItem from="1772543913577" duration="152000" />
+      <workItem from="1772571750335" duration="13594000" />
+      <workItem from="1772636799803" duration="3988000" />
+      <workItem from="1772642814217" duration="6232000" />
+      <workItem from="1772715130745" duration="5774000" />
     </task>
-    <task id="LOCAL-00001" summary="inital code">
+    <task id="LOCAL-00031" summary="Add POJO's for current DB tables">
       <option name="closed" value="true" />
-      <created>1771632615598</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
+      <created>1772128571225</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
       <option name="project" value="LOCAL" />
-      <updated>1771632615598</updated>
+      <updated>1772128571225</updated>
     </task>
-    <task id="LOCAL-00002" summary="added maven">
+    <task id="LOCAL-00032" summary="Add Exam from ExamDao">
       <option name="closed" value="true" />
-      <created>1771632782004</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
+      <created>1772129661225</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
       <option name="project" value="LOCAL" />
-      <updated>1771632782004</updated>
+      <updated>1772129661225</updated>
     </task>
-    <task id="LOCAL-00003" summary="Created user package to begin adding user functionality. Created exception package to handle custom exceptions. Created dao package to add DAO's. Created util package to add DB connection for MySQL.">
+    <task id="LOCAL-00033" summary="Add role_ids to allow for authorization">
       <option name="closed" value="true" />
-      <created>1771642169972</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
+      <created>1772132321015</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
       <option name="project" value="LOCAL" />
-      <updated>1771642169972</updated>
+      <updated>1772132321015</updated>
     </task>
-    <task id="LOCAL-00004" summary="Added null check for enteredPassword in verifyPassword() to prevent a NullPointerException when called">
+    <task id="LOCAL-00034" summary="Add context.xml to add DataSourceRealm meta-data so Tomcat can check user credentials against user and user_role table">
       <option name="closed" value="true" />
-      <created>1771858288089</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
+      <created>1772134852646</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
       <option name="project" value="LOCAL" />
-      <updated>1771858288089</updated>
+      <updated>1772134852646</updated>
     </task>
-    <task id="LOCAL-00005" summary="Created UserService class which will provide the logic needed to operate on the data sent to and from the UserDao and the client. Created UserRepository interface which will be used to manage User entity data.">
+    <task id="LOCAL-00035" summary="Import BCrypt library to secure store passwords in database">
       <option name="closed" value="true" />
-      <created>1771861755245</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
+      <created>1772145979766</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
       <option name="project" value="LOCAL" />
-      <updated>1771861755245</updated>
+      <updated>1772145979766</updated>
     </task>
-    <task id="LOCAL-00006" summary="Added CRUD methods to UserRepository interface which will be called by the UserDao to complete db actions">
+    <task id="LOCAL-00036" summary="Add ValidationUtils class to hold user input validation checks to allow easier updates in future">
       <option name="closed" value="true" />
-      <created>1771862815800</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
+      <created>1772149194163</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
       <option name="project" value="LOCAL" />
-      <updated>1771862815800</updated>
+      <updated>1772149194163</updated>
     </task>
-    <task id="LOCAL-00007" summary="Outlined CRUD method implementation in UserDao class">
+    <task id="LOCAL-00037" summary="Add password hashing once registration input is validated to securely store user password">
       <option name="closed" value="true" />
-      <created>1771863531251</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
+      <created>1772153311242</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
       <option name="project" value="LOCAL" />
-      <updated>1771863531251</updated>
+      <updated>1772153311242</updated>
     </task>
-    <task id="LOCAL-00008" summary="created register() method in UserService class so a user record will be created in the database">
+    <task id="LOCAL-00038" summary="Add instId field to finish registration requirements">
       <option name="closed" value="true" />
-      <created>1771864166916</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
+      <created>1772153591656</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
       <option name="project" value="LOCAL" />
-      <updated>1771864166916</updated>
+      <updated>1772153591656</updated>
     </task>
-    <task id="LOCAL-00009" summary="changed createUser() to return user so that the registerUser() can return the user stored in db">
+    <task id="LOCAL-00039" summary="Add ability to assign role based on institution id # at registration">
       <option name="closed" value="true" />
-      <created>1771864569584</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
+      <created>1772154027277</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
       <option name="project" value="LOCAL" />
-      <updated>1771864569586</updated>
+      <updated>1772154027277</updated>
     </task>
-    <task id="LOCAL-00010" summary="Added UserServlet class to handle registration, need to decide on how roles will be assigned">
+    <task id="LOCAL-00040" summary="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration">
       <option name="closed" value="true" />
-      <created>1771867969127</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
+      <created>1772299410330</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
       <option name="project" value="LOCAL" />
-      <updated>1771867969127</updated>
+      <updated>1772299410330</updated>
     </task>
-    <task id="LOCAL-00011" summary="Added syntax to model how user can be created and added to the db">
+    <task id="LOCAL-00041" summary="Add inst_id data from CSV file to institution role table">
       <option name="closed" value="true" />
-      <created>1771868265376</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
+      <created>1772304668093</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
       <option name="project" value="LOCAL" />
-      <updated>1771868265376</updated>
+      <updated>1772304668093</updated>
     </task>
-    <task id="LOCAL-00012" summary="Removed imports no longer needed">
+    <task id="LOCAL-00042" summary="Add InstitutionRole Bean to allow assignment of role based on institution id entered at registration">
       <option name="closed" value="true" />
-      <created>1771883542781</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
+      <created>1772326399311</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
       <option name="project" value="LOCAL" />
-      <updated>1771883542781</updated>
+      <updated>1772326399311</updated>
     </task>
-    <task id="LOCAL-00013" summary="Create VerifyServlet to verify login credentials and redirect user to user welcome page">
+    <task id="LOCAL-00043" summary="Add UserRole attribute to User class so each User object can be associated with a UserRole object which contains info about user's role">
       <option name="closed" value="true" />
-      <created>1771973767881</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
+      <created>1772572724407</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
       <option name="project" value="LOCAL" />
-      <updated>1771973767881</updated>
+      <updated>1772572724407</updated>
     </task>
-    <task id="LOCAL-00014" summary="Create login, logout pages to allow user to login and logout of account">
+    <task id="LOCAL-00044" summary="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table">
       <option name="closed" value="true" />
-      <created>1771980748017</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
+      <created>1772573682092</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
       <option name="project" value="LOCAL" />
-      <updated>1771980748017</updated>
+      <updated>1772573682092</updated>
     </task>
-    <task id="LOCAL-00015" summary="Create LoginServlet to allow user login">
+    <task id="LOCAL-00045" summary="add setUserRole() in User class to assign User's role equal to what is in the database, to be called when user registers">
       <option name="closed" value="true" />
-      <created>1771981724215</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
+      <created>1772574329257</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
       <option name="project" value="LOCAL" />
-      <updated>1771981724215</updated>
+      <updated>1772574329257</updated>
     </task>
-    <task id="LOCAL-00016" summary="Create LogoutServlet to allow user to logout">
+    <task id="LOCAL-00046" summary="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)">
       <option name="closed" value="true" />
-      <created>1772048346802</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
+      <created>1772575458204</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
       <option name="project" value="LOCAL" />
-      <updated>1772048346802</updated>
+      <updated>1772575458204</updated>
     </task>
-    <task id="LOCAL-00017" summary="Add redirect back to login page once user logs out">
+    <task id="LOCAL-00047" summary="Verify if user has entered a valid institutionId at registration">
       <option name="closed" value="true" />
-      <created>1772048646716</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
+      <created>1772576080955</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
       <option name="project" value="LOCAL" />
-      <updated>1772048646716</updated>
+      <updated>1772576080955</updated>
     </task>
-    <task id="LOCAL-00018" summary="Change login to post request to prevent user password being exposed">
+    <task id="LOCAL-00048" summary="add createUser() to UserDao to add User to db upon registration">
       <option name="closed" value="true" />
-      <created>1772049802365</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
+      <created>1772582459453</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
       <option name="project" value="LOCAL" />
-      <updated>1772049802365</updated>
+      <updated>1772582459453</updated>
     </task>
-    <task id="LOCAL-00019" summary="Add Cache-Control headers to prevent sensitive page data from being cached">
+    <task id="LOCAL-00049" summary="add new user to db after registration">
       <option name="closed" value="true" />
-      <created>1772051665289</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
+      <created>1772583184829</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
       <option name="project" value="LOCAL" />
-      <updated>1772051665289</updated>
+      <updated>1772583184829</updated>
     </task>
-    <task id="LOCAL-00020" summary="Add Cache-Control headers for HTTP 1.0 and Proxy Servers to prevent sensitive page data from being cached">
+    <task id="LOCAL-00050" summary="Basic handling of reg errors">
       <option name="closed" value="true" />
-      <created>1772052320003</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
+      <created>1772585296146</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
       <option name="project" value="LOCAL" />
-      <updated>1772052320003</updated>
+      <updated>1772585296147</updated>
     </task>
-    <task id="LOCAL-00021" summary="Add Cache-Control headers for HTTP 1.0 and Proxy Servers to prevent sensitive page data from being cached">
+    <task id="LOCAL-00051" summary="Print code to console to verify account">
       <option name="closed" value="true" />
-      <created>1772052500456</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
+      <created>1772640661963</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
       <option name="project" value="LOCAL" />
-      <updated>1772052500456</updated>
+      <updated>1772640661964</updated>
     </task>
-    <task id="LOCAL-00022" summary="Add MySQL Connection">
+    <task id="LOCAL-00052" summary="Updated addRoleToUser() SELECT statement to include all column names, updated isValidInstitutionId() resultSet to check count value">
       <option name="closed" value="true" />
-      <created>1772061754623</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
+      <created>1772643758031</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
       <option name="project" value="LOCAL" />
-      <updated>1772061754623</updated>
+      <updated>1772643758032</updated>
     </task>
-    <task id="LOCAL-00023" summary="Add MySQL Connection">
+    <task id="LOCAL-00053" summary="Make addRoleToUser static for consistency">
       <option name="closed" value="true" />
-      <created>1772061762938</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
+      <created>1772643796907</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
       <option name="project" value="LOCAL" />
-      <updated>1772061762938</updated>
+      <updated>1772643796907</updated>
     </task>
-    <task id="LOCAL-00024" summary="Add LoginDao class to query username and password from db for login validation, update LoginServlet reflect">
+    <task id="LOCAL-00054" summary="Clean up resources in isValidInstitutionId() to make sure they close properly">
       <option name="closed" value="true" />
-      <created>1772063368186</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
+      <created>1772645260787</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
       <option name="project" value="LOCAL" />
-      <updated>1772063368186</updated>
+      <updated>1772645260787</updated>
     </task>
-    <task id="LOCAL-00025" summary="Add LoginDao class to query username and password from db for login validation, update LoginServlet reflect">
+    <task id="LOCAL-00055" summary="Make methods not static to allow for easier Junit testing">
       <option name="closed" value="true" />
-      <created>1772064318763</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
+      <created>1772645595664</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
       <option name="project" value="LOCAL" />
-      <updated>1772064318763</updated>
+      <updated>1772645595664</updated>
     </task>
-    <task id="LOCAL-00026" summary="add back">
+    <task id="LOCAL-00056" summary="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()">
       <option name="closed" value="true" />
-      <created>1772114959188</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
+      <created>1772645678318</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
       <option name="project" value="LOCAL" />
-      <updated>1772114959188</updated>
+      <updated>1772645678318</updated>
     </task>
-    <task id="LOCAL-00027" summary="add db connection">
+    <task id="LOCAL-00057" summary="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'">
       <option name="closed" value="true" />
-      <created>1772116288813</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
+      <created>1772646271370</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
       <option name="project" value="LOCAL" />
-      <updated>1772116288814</updated>
+      <updated>1772646271370</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00058" summary="Fix imports">
+      <option name="closed" value="true" />
+      <created>1772646318257</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1772646318259</updated>
+    </task>
+    <task id="LOCAL-00059" summary="Fix imports">
+      <option name="closed" value="true" />
+      <created>1772646682466</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1772646682466</updated>
+    </task>
+    <task id="LOCAL-00060" summary="Fix exception handling">
+      <option name="closed" value="true" />
+      <created>1772648336665</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648336666</updated>
+    </task>
+    <task id="LOCAL-00061" summary="Fix exception handling and update user verifiedStatus">
+      <option name="closed" value="true" />
+      <created>1772648632939</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648632939</updated>
+    </task>
+    <task id="LOCAL-00062" summary="Fix exception handling and update user verifiedStatus">
+      <option name="closed" value="true" />
+      <created>1772648677323</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648677323</updated>
+    </task>
+    <task id="LOCAL-00063" summary="Update Javadoc">
+      <option name="closed" value="true" />
+      <created>1772648765588</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1772648765588</updated>
+    </task>
+    <task id="LOCAL-00064" summary="Fix doesEmailExist() to only return true if email does exist in db, not if query executed">
+      <option name="closed" value="true" />
+      <created>1772649055286</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1772649055286</updated>
+    </task>
+    <task id="LOCAL-00065" summary="Remove DAO instances from User">
+      <option name="closed" value="true" />
+      <created>1772649494606</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1772649494606</updated>
+    </task>
+    <task id="LOCAL-00066" summary="Remove DAO instances from User">
+      <option name="closed" value="true" />
+      <created>1772649804646</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1772649804646</updated>
+    </task>
+    <task id="LOCAL-00067" summary="Update UserRoleDao to use new UserRole constructor">
+      <option name="closed" value="true" />
+      <created>1772650263492</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650263492</updated>
+    </task>
+    <task id="LOCAL-00068" summary="Remove extra UserRole variable">
+      <option name="closed" value="true" />
+      <created>1772650288959</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650288959</updated>
+    </task>
+    <task id="LOCAL-00069" summary="Fix return statement">
+      <option name="closed" value="true" />
+      <created>1772650485753</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650485753</updated>
+    </task>
+    <task id="LOCAL-00070" summary="Add UserService class to remove business logic out of UserDao and UserRoleDao">
+      <option name="closed" value="true" />
+      <created>1772650654158</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650654158</updated>
+    </task>
+    <task id="LOCAL-00071" summary="Add UserService class to remove business logic out of UserDao and UserRoleDao">
+      <option name="closed" value="true" />
+      <created>1772650686219</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650686219</updated>
+    </task>
+    <task id="LOCAL-00072" summary="Add UserService instance">
+      <option name="closed" value="true" />
+      <created>1772650829601</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1772650829601</updated>
+    </task>
+    <task id="LOCAL-00073" summary="Clean up registration login in RegisterServlet and move to UserService class. Made flash messages more streamlined by retrieving messages">
+      <option name="closed" value="true" />
+      <created>1772652270342</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
+      <option name="project" value="LOCAL" />
+      <updated>1772652270342</updated>
+    </task>
+    <task id="LOCAL-00074" summary="Add /WEB-INF/ to beginning to register.jsp servlet">
+      <option name="closed" value="true" />
+      <created>1772652981893</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1772652981893</updated>
+    </task>
+    <task id="LOCAL-00075" summary="Add /WEB-INF/ to beginning to register.jsp servlet">
+      <option name="closed" value="true" />
+      <created>1772653002910</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1772653002910</updated>
+    </task>
+    <task id="LOCAL-00076" summary="Fix LoginServlet to work with UserService class">
+      <option name="closed" value="true" />
+      <created>1772656890828</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
+      <option name="project" value="LOCAL" />
+      <updated>1772656890828</updated>
+    </task>
+    <task id="LOCAL-00077" summary="Fix Optional error in UserService">
+      <option name="closed" value="true" />
+      <created>1772715364220</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1772715364222</updated>
+    </task>
+    <task id="LOCAL-00078" summary="Fix Optional error in UserService">
+      <option name="closed" value="true" />
+      <created>1772715640998</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1772715640998</updated>
+    </task>
+    <task id="LOCAL-00079" summary="Fix Optional error in UserService">
+      <option name="closed" value="true" />
+      <created>1772718398513</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1772718398513</updated>
+    </task>
+    <option name="localTasksCounter" value="80" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -496,30 +781,55 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="inital code" />
-    <MESSAGE value="added maven" />
-    <MESSAGE value="Created user package to begin adding user functionality. Created exception package to handle custom exceptions. Created dao package to add DAO's. Created util package to add DB connection for MySQL." />
-    <MESSAGE value="Added null check for enteredPassword in verifyPassword() to prevent a NullPointerException when called" />
-    <MESSAGE value="Created UserService class which will provide the logic needed to operate on the data sent to and from the UserDao and the client. Created UserRepository interface which will be used to manage User entity data." />
-    <MESSAGE value="Added CRUD methods to UserRepository interface which will be called by the UserDao to complete db actions" />
-    <MESSAGE value="Outlined CRUD method implementation in UserDao class" />
-    <MESSAGE value="created register() method in UserService class so a user record will be created in the database" />
-    <MESSAGE value="changed createUser() to return user so that the registerUser() can return the user stored in db" />
-    <MESSAGE value="Added UserServlet class to handle registration, need to decide on how roles will be assigned" />
-    <MESSAGE value="Added syntax to model how user can be created and added to the db" />
-    <MESSAGE value="Removed imports no longer needed" />
-    <MESSAGE value="Create VerifyServlet to verify login credentials and redirect user to user welcome page" />
-    <MESSAGE value="Create login, logout pages to allow user to login and logout of account" />
-    <MESSAGE value="Create LoginServlet to allow user login" />
-    <MESSAGE value="Create LogoutServlet to allow user to logout" />
-    <MESSAGE value="Add redirect back to login page once user logs out" />
-    <MESSAGE value="Change login to post request to prevent user password being exposed" />
-    <MESSAGE value="Add Cache-Control headers to prevent sensitive page data from being cached" />
-    <MESSAGE value="Add Cache-Control headers for HTTP 1.0 and Proxy Servers to prevent sensitive page data from being cached" />
-    <MESSAGE value="Add MySQL Connection" />
-    <MESSAGE value="Add LoginDao class to query username and password from db for login validation, update LoginServlet reflect" />
-    <MESSAGE value="add back" />
-    <MESSAGE value="add db connection" />
-    <option name="LAST_COMMIT_MESSAGE" value="add db connection" />
+    <MESSAGE value="add createUser() to UserDao to add User to db upon registration" />
+    <MESSAGE value="add new user to db after registration" />
+    <MESSAGE value="Basic handling of reg errors" />
+    <MESSAGE value="Print code to console to verify account" />
+    <MESSAGE value="Updated addRoleToUser() SELECT statement to include all column names, updated isValidInstitutionId() resultSet to check count value" />
+    <MESSAGE value="Make addRoleToUser static for consistency" />
+    <MESSAGE value="Clean up resources in isValidInstitutionId() to make sure they close properly" />
+    <MESSAGE value="Make methods not static to allow for easier Junit testing" />
+    <MESSAGE value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
+    <MESSAGE value="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'" />
+    <MESSAGE value="Fix imports" />
+    <MESSAGE value="Fix exception handling" />
+    <MESSAGE value="Fix exception handling and update user verifiedStatus" />
+    <MESSAGE value="Update Javadoc" />
+    <MESSAGE value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
+    <MESSAGE value="Remove DAO instances from User" />
+    <MESSAGE value="Update UserRoleDao to use new UserRole constructor" />
+    <MESSAGE value="Remove extra UserRole variable" />
+    <MESSAGE value="Fix return statement" />
+    <MESSAGE value="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
+    <MESSAGE value="Add UserService instance" />
+    <MESSAGE value="Clean up registration login in RegisterServlet and move to UserService class. Made flash messages more streamlined by retrieving messages" />
+    <MESSAGE value="Add /WEB-INF/ to beginning to register.jsp servlet" />
+    <MESSAGE value="Fix LoginServlet to work with UserService class" />
+    <MESSAGE value="Fix Optional error in UserService" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix Optional error in UserService" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint type="java-exception">
+          <properties class="com.proctorhub.exceptions.DataAccessException" package="com.proctorhub.exceptions" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java</url>
+          <line>36</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java</url>
+          <line>34</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

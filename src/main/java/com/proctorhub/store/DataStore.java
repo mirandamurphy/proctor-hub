@@ -1,5 +1,10 @@
 package com.proctorhub.store;
 
+import com.proctorhub.beans.Accommodation;
+import com.proctorhub.beans.Booking;
+import com.proctorhub.beans.Exam;
+//import com.proctorhub.beans.Student;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -8,10 +13,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import com.proctorhub.model.Accommodation;
-import com.proctorhub.model.Booking;
-import com.proctorhub.model.Exam;
-import com.proctorhub.user.Student;
+
 
 public class DataStore {
 
@@ -130,9 +132,9 @@ public class DataStore {
         return null;
     }
 
-    public static synchronized String registerUser(Student student) {
-        return registerUser(student.getUsername(), student.getPassword());
-    }
+//    public static synchronized String registerUser(Student student) {
+//        return registerUser(student.getUsername(), student.getPassword());
+//    }
 
     public static boolean validateLogin(String username, String password) {
         if (username == null || password == null) {

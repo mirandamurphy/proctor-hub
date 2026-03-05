@@ -26,7 +26,7 @@ public class LogoutServlet extends HttpServlet {
         // when logout button is clicked, data is removed from the session
         HttpSession session = request.getSession();
         // remove username attribute from session
-        session.removeAttribute("username");
+        session.removeAttribute("email");
         // terminate user session and remove all data associated with it
         session.invalidate();
         // once logged out, go back to login page

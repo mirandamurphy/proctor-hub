@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="68121de2-fb85-4c96-9517-8479c51b4365" name="proctor_hub@localhost Mapping">
+      <data-sources db="f27272e5-8815-4777-b086-5cceaf970879" ddl="59e62676-41ce-4fa5-9d0b-937208eddeec" />
+      <scope>
+        <node negative="1">
+          <node kind="schema" qname="proctor_hub" />
+          <node kind="database" qname="@" />
+        </node>
+      </scope>
+    </mapping>
+  </component>
+  <component name="SqlDataSourceStorage">
+    <option name="dataSources">
+      <list>
+        <State>
+          <option name="id" value="59e62676-41ce-4fa5-9d0b-937208eddeec" />
+          <option name="name" value="proctor_hub@localhost (DDL)" />
+          <option name="dbmsName" value="MYSQL" />
+          <option name="urls">
+            <array />
+          </option>
+          <option name="outLayout" value="File per object by schema.groovy" />
+        </State>
+      </list>
+    </option>
+  </component>
+</project>
