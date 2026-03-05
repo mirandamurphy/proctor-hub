@@ -10,6 +10,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
+import static java.nio.file.Files.exists;
+
 /**
  * Allows access to the user_role MySQL table
  *
@@ -26,15 +28,16 @@ public class UserRoleDao {
      */
 
     public boolean isValidInstitutionId(String institutionId) throws DataAccessException {
-        final String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
+        final String VALIDATE_INST_ID_QUERY = "SELECT * FROM user_role WHERE institution_id = ?";
+//        final String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
         try (Connection connection = DBConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY)) {
 
             statement.setString(1, institutionId);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.next()) {
-                    return resultSet.getInt(1) > 0;
+                if (!resultSet.isBeforeFirst()) {
+                    return true;
                 }
             }
         } catch (ClassNotFoundException | SQLException exception) {
