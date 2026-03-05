@@ -36,13 +36,16 @@
 
     <form method="post" action="<%= request.getContextPath() %>/register" class="card">
       <div class="row">
-        <input type="text" name="username" placeholder="Username" required />
+        <input type="text" name="instId" placeholder="Institution ID" required />
+      </div>
+      <div class="row">
+        <input type="text" name="email" placeholder="Email" required />
       </div>
       <div class="row">
         <input type="password" name="password" placeholder="Password" required />
       </div>
       <div class="row">
-        <input type="password" name="confirm" placeholder="Confirm Password" required />
+        <input type="password" name="confirmPassword" placeholder="Confirm Password" required />
       </div>
       <button type="submit">Register</button>
     </form>

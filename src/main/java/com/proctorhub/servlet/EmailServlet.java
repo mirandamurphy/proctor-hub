@@ -1,5 +1,6 @@
 package com.proctorhub.servlet;
 
+import com.proctorhub.beans.User;
 import com.proctorhub.dao.UserDao;
 
 import javax.servlet.ServletException;
@@ -18,11 +19,13 @@ public class EmailServlet extends HttpServlet {
         int userRegCode = Integer.parseInt(req.getParameter("userRegCode"));
         String email = req.getParameter("email");
 
+        UserDao userDao = new UserDao();
+
         // get email code form RegisterServlet
         int emailCode = (int) req.getSession().getAttribute("emailCode");
 
         if(userRegCode == emailCode){
-            UserDao.verifyUserAccount(email);
+            userDao.verifyUserAccount(email);
 
         }
     }

@@ -12,4 +12,5 @@
     <welcome-file>home</welcome-file>
   </welcome-file-list>
 
+  <!--Security Constraints-->
 </web-app>

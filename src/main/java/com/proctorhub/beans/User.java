@@ -29,6 +29,9 @@ public class User {
 
     }
 
+    public User(String email, String password) {
+    }
+
     public int getUserId() {
         return userId;
     }
