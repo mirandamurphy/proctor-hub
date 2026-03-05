@@ -9,43 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add /WEB-INF/ to beginning to register.jsp servlet">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/DisabilityCounselor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/DisabilityCounselor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/ExamBean.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/ExamBean.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Student.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Student.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/email/EmailSessionBean.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/email/EmailSessionBean.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Accommodation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Accommodation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Booking.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Booking.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Exam.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Exam.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/MyBookingsServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/MyBookingsServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/store/DataStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/store/DataStore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/AccommodationProvider.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/Admin.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/ClassAccommodationViewer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/Credentials.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/DisabilityCounselor.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/ExamBooker.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/ExamCreator.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/PersonalAccommodationViewer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/Professor.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/Registration.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/Student.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/user/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/bookings.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/bookings.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/home.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/home.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/dao/UserRoleDaoTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/views/bookings.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/webapp/WEB-INF/views/bookings.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/views/home.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/webapp/WEB-INF/views/home.jsp" afterDir="false" />
-    </list>
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fix LoginServlet to work with UserService class" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -347,14 +311,6 @@
       <workItem from="1772571750335" duration="13594000" />
       <workItem from="1772636799803" duration="3988000" />
       <workItem from="1772642814217" duration="6232000" />
-    </task>
-    <task id="LOCAL-00027" summary="add db connection">
-      <option name="closed" value="true" />
-      <created>1772116288813</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1772116288814</updated>
     </task>
     <task id="LOCAL-00028" summary="Add inst_id column in User table to store user institution id">
       <option name="closed" value="true" />
@@ -740,7 +696,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772653002910</updated>
     </task>
-    <option name="localTasksCounter" value="76" />
+    <task id="LOCAL-00076" summary="Fix LoginServlet to work with UserService class">
+      <option name="closed" value="true" />
+      <created>1772656890828</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
+      <option name="project" value="LOCAL" />
+      <updated>1772656890828</updated>
+    </task>
+    <option name="localTasksCounter" value="77" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -758,7 +722,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)" />
     <MESSAGE value="Verify if user has entered a valid institutionId at registration" />
     <MESSAGE value="add createUser() to UserDao to add User to db upon registration" />
     <MESSAGE value="add new user to db after registration" />
@@ -783,7 +746,8 @@
     <MESSAGE value="Add UserService instance" />
     <MESSAGE value="Clean up registration login in RegisterServlet and move to UserService class. Made flash messages more streamlined by retrieving messages" />
     <MESSAGE value="Add /WEB-INF/ to beginning to register.jsp servlet" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add /WEB-INF/ to beginning to register.jsp servlet" />
+    <MESSAGE value="Fix LoginServlet to work with UserService class" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix LoginServlet to work with UserService class" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

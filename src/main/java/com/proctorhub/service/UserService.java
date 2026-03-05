@@ -48,7 +48,7 @@ public class UserService {
 
         // assign role based on institutionId
         Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getInstitutionId());
-        user.setUserRole(userRole);
+        user.setUserRole(userRole.orElse(null));
         userDao.createUser(user);
 
     }

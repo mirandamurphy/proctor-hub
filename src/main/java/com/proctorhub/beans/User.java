@@ -1,7 +1,5 @@
 package com.proctorhub.beans;
 
-import java.util.Optional;
-
 /**
  * User POJO
  * @author Miranda
@@ -57,7 +55,7 @@ public class User {
     public void setVerifiedStatus(boolean verifiedStatus) {
         this.verifiedStatus = verifiedStatus;
     }
-    public void setUserRole(Optional<UserRole> userRole){
+    public void setUserRole(UserRole userRole){
         this.userRole = userRole;
     }
 
