@@ -1,6 +1,5 @@
 package com.proctorhub.servlet;
 
-
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -9,12 +8,13 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
 /**
  * @author Miranda
  *
- * Called when logout button is clicked on Dashboard
- * Removes username attribute from session (to prevent hitting backspace and accessing secure page when logged out)
- * And invalidates session by removing all data associated with it
+ * Called when logout button is clicked on Dashboard Removes username attribute
+ * from session (to prevent hitting backspace and accessing secure page when
+ * logged out) And invalidates session by removing all data associated with it
  * Once logged out, it redirects back to the login page
  */
 @WebServlet(urlPatterns = "/logout")
