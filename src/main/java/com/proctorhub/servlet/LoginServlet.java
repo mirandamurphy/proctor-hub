@@ -19,6 +19,11 @@ public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
 
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
+    }
+
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -36,7 +41,7 @@ public class LoginServlet extends HttpServlet {
            resp.sendRedirect(req.getContextPath() + "/dashboard.jsp");
         } catch (InvalidCredentialsException exception) {
            req.getSession().setAttribute("flash", exception.getMessage());
-           req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
+           req.getRequestDispatcher("/WEB-INF/views/bookings.jsp").forward(req, resp);
        }
        }
     }

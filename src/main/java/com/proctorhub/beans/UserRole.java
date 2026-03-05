@@ -5,10 +5,9 @@ package com.proctorhub.beans;
  */
 public class UserRole {
     private String institutionId;
+    private int roleId;
+    private String roleName;
     Role role;
-
-    private int roleId = role.getRoleId();
-    private String roleName = role.getRoleName();
 
     public UserRole(String institutionId, int roleId, String roleName){
         this.institutionId = institutionId;
