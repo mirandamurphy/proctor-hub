@@ -8,8 +8,10 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import com.proctorhub.model.Accommodation;
 import com.proctorhub.model.Booking;
 import com.proctorhub.model.Exam;
+import com.proctorhub.user.Student;
 
 public class DataStore {
 
@@ -128,6 +130,10 @@ public class DataStore {
         return null;
     }
 
+    public static synchronized String registerUser(Student student) {
+        return registerUser(student.getUsername(), student.getPassword());
+    }
+
     public static boolean validateLogin(String username, String password) {
         if (username == null || password == null) {
             return false;
@@ -198,5 +204,10 @@ public class DataStore {
         }
         USERS.put(u, newPassword);
         return null;
+    }
+
+    public static List<Accommodation> getAccommodationsForStudent(String username) {
+        // TODO: Implement accommodation storage and retrieval
+        return new ArrayList<>();
     }
 }
