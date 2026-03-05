@@ -9,13 +9,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Fixes during meeting">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update SQL statement in isValidInstitutionId()">
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/UserRole.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/UserRole.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/DashboardServlet.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/user/User.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/DashboardServlet.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/user/User.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/EmailServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/EmailServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/DBConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/DBConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/beans/UserRole.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/beans/UserRole.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/dao/UserRoleDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/dao/UserRoleDao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/EmailServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/servlet/EmailServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/proctorhub/util/DBConnection.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/proctorhub/util/DBConnection.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/beans/UserRole.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/beans/UserRole.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserRoleDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserRoleDao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/EmailServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/EmailServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/DBConnection.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/DBConnection.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,11 +38,11 @@
         <option value="Enum" />
         <option value="Interface" />
         <option value="Python Script" />
-        <option value="Jsp File" />
         <option value="JUnit5 Test Class" />
         <option value="JUnit3 Test Class" />
         <option value="Exception" />
         <option value="Class" />
+        <option value="Jsp File" />
       </list>
     </option>
   </component>
@@ -333,14 +343,6 @@
       <workItem from="1772636799803" duration="3988000" />
       <workItem from="1772642814217" duration="6232000" />
       <workItem from="1772715130745" duration="6106000" />
-    </task>
-    <task id="LOCAL-00033" summary="Add role_ids to allow for authorization">
-      <option name="closed" value="true" />
-      <created>1772132321015</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1772132321015</updated>
     </task>
     <task id="LOCAL-00034" summary="Add context.xml to add DataSourceRealm meta-data so Tomcat can check user credentials against user and user_role table">
       <option name="closed" value="true" />
@@ -726,7 +728,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772721197696</updated>
     </task>
-    <option name="localTasksCounter" value="82" />
+    <task id="LOCAL-00082" summary="Update SQL statement in isValidInstitutionId()">
+      <option name="closed" value="true" />
+      <created>1772723321687</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1772723321687</updated>
+    </task>
+    <option name="localTasksCounter" value="83" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -744,7 +754,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add new user to db after registration" />
     <MESSAGE value="Basic handling of reg errors" />
     <MESSAGE value="Print code to console to verify account" />
     <MESSAGE value="Updated addRoleToUser() SELECT statement to include all column names, updated isValidInstitutionId() resultSet to check count value" />
@@ -769,7 +778,8 @@
     <MESSAGE value="Fix LoginServlet to work with UserService class" />
     <MESSAGE value="Fix Optional error in UserService" />
     <MESSAGE value="Fixes during meeting" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixes during meeting" />
+    <MESSAGE value="Update SQL statement in isValidInstitutionId()" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update SQL statement in isValidInstitutionId()" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -778,15 +788,25 @@
           <properties class="com.proctorhub.exceptions.DataAccessException" package="com.proctorhub.exceptions" />
           <option name="timeStamp" value="1" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint enabled="true" log-message="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java</url>
-          <line>39</line>
+          <line>40</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
+        <line-breakpoint enabled="true" log-message="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java</url>
           <line>37</line>
           <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" log-message="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java</url>
+          <line>32</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" log-message="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java</url>
+          <line>35</line>
+          <option name="timeStamp" value="5" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

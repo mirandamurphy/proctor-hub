@@ -28,7 +28,7 @@ public class UserRoleDao {
      */
 
     public boolean isValidInstitutionId(String institutionId) throws DataAccessException {
-        final String VALIDATE_INST_ID_QUERY = "SELECT * FROM user_role WHERE institution_id = ?";
+        final String VALIDATE_INST_ID_QUERY = "SELECT 1 FROM user_role WHERE institution_id = ?";
 //        final String VALIDATE_INST_ID_QUERY = "SELECT COUNT(*) FROM user_role WHERE INSTITUTION_ID = ?";
         try (Connection connection = DBConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY)) {
@@ -36,12 +36,14 @@ public class UserRoleDao {
             statement.setString(1, institutionId);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-                if (!resultSet.isBeforeFirst()) {
+                if (resultSet.isBeforeFirst()) {
+                    System.out.println("Result set is empty");
                     return true;
                 }
             }
         } catch (ClassNotFoundException | SQLException exception) {
-            throw new DataAccessException("Error validating institution ID", exception);
+            //throw new DataAccessException("Error validating institution ID" z, exception);
+            exception.printStackTrace();
         }
         return false;
     }
