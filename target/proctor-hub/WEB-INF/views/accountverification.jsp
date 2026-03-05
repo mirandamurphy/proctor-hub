@@ -37,6 +37,7 @@
     <form method="post" action="<%= request.getContextPath() %>/account-verification" class="card">
         <div class="row">
             <input type="text" name="userRegCode" placeholder="Verification Code" required />
+            <input type="hidden" name="email" value="<%= session.getAttribute("registeredEmail") %>" />
         </div>
 
         <button type="submit">Register</button>
