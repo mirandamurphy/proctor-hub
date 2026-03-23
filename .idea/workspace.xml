@@ -9,8 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add double-check locking so it only locks 1x during creation instead of every time it is called">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add shutdownDataSource() to be called to close entire connection pool">
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -344,15 +343,7 @@
       <workItem from="1772813321624" duration="2064000" />
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
-      <workItem from="1774292046063" duration="6706000" />
-    </task>
-    <task id="LOCAL-00037" summary="Add password hashing once registration input is validated to securely store user password">
-      <option name="closed" value="true" />
-      <created>1772153311242</created>
-      <option name="number" value="00037" />
-      <option name="presentableId" value="LOCAL-00037" />
-      <option name="project" value="LOCAL" />
-      <updated>1772153311242</updated>
+      <workItem from="1774292046063" duration="7062000" />
     </task>
     <task id="LOCAL-00038" summary="Add instId field to finish registration requirements">
       <option name="closed" value="true" />
@@ -738,7 +729,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774298552176</updated>
     </task>
-    <option name="localTasksCounter" value="86" />
+    <task id="LOCAL-00086" summary="Add shutdownDataSource() to be called to close entire connection pool">
+      <option name="closed" value="true" />
+      <created>1774299029237</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1774299029238</updated>
+    </task>
+    <option name="localTasksCounter" value="87" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -756,7 +755,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Make addRoleToUser static for consistency" />
     <MESSAGE value="Clean up resources in isValidInstitutionId() to make sure they close properly" />
     <MESSAGE value="Make methods not static to allow for easier Junit testing" />
     <MESSAGE value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
@@ -781,7 +779,8 @@
     <MESSAGE value="Add hidden email field to allow verification status to update" />
     <MESSAGE value="Add HikariCP Maven dependency" />
     <MESSAGE value="Add double-check locking so it only locks 1x during creation instead of every time it is called" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add double-check locking so it only locks 1x during creation instead of every time it is called" />
+    <MESSAGE value="Add shutdownDataSource() to be called to close entire connection pool" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add shutdownDataSource() to be called to close entire connection pool" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
