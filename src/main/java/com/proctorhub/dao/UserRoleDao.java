@@ -2,15 +2,13 @@ package com.proctorhub.dao;
 
 import com.proctorhub.beans.UserRole;
 import com.proctorhub.exceptions.DataAccessException;
-import com.proctorhub.util.DBConnection;
+import com.proctorhub.data.MySQLConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
-
-import static java.nio.file.Files.exists;
 
 /**
  * Allows access to the user_role MySQL table
@@ -29,7 +27,7 @@ public class UserRoleDao {
 
     public boolean isValidInstitutionId(String institutionId) throws DataAccessException {
         final String VALIDATE_INST_ID_QUERY = "SELECT 1 FROM user_role WHERE institution_id = ?";
-        try (Connection connection = DBConnection.getConnectionToDatabase();
+        try (Connection connection = MySQLConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY)) {
 
             statement.setString(1, institutionId);
@@ -54,7 +52,7 @@ public class UserRoleDao {
      */
     public Optional<UserRole> getRoleByInstitutionId(String institutionId) throws DataAccessException {
         final String ASSIGN_ROLE_QUERY = "SELECT ROLE_ID, institution_id, role_name FROM user_role WHERE INSTITUTION_ID = ?";
-        try (Connection connection = DBConnection.getConnectionToDatabase();
+        try (Connection connection = MySQLConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(ASSIGN_ROLE_QUERY)) {
 
             statement.setString(1, institutionId);

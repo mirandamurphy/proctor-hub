@@ -1,6 +1,6 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.util.DBConnection;
+import com.proctorhub.data.MySQLConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,7 +19,7 @@ public class LoginDao {
     public boolean validateCredentials(String username, String enteredPswd){
 
         try{
-            Connection connection = DBConnection.getConnectionToDatabase();
+            Connection connection = MySQLConnection.getConnectionToDatabase();
             PreparedStatement statement = connection.prepareStatement(LOGIN_QUERY);
 
             statement.setString(1, username);

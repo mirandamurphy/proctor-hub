@@ -3,7 +3,7 @@ package com.proctorhub.dao;
 import com.proctorhub.beans.User;
 import com.proctorhub.exceptions.DataAccessException;
 import com.proctorhub.exceptions.DataInsertException;
-import com.proctorhub.util.DBConnection;
+import com.proctorhub.data.MySQLConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -28,7 +28,7 @@ public class UserDao {
     public void createUser(User user) throws DataInsertException {
         final String INSERT_USER_QUERY = "INSERT INTO USER(email, password, role_id, institution_id) values (?, ?, ?, ?)";
 
-        try (Connection connection = DBConnection.getConnectionToDatabase();
+        try (Connection connection = MySQLConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(INSERT_USER_QUERY)) {
 
             statement.setString(1, user.getEmail());
@@ -52,7 +52,7 @@ public class UserDao {
 
     public boolean doesEmailExist(String email) throws DataAccessException {
         final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
-        try (Connection connection = DBConnection.getConnectionToDatabase();
+        try (Connection connection = MySQLConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
 
             statement.setString(1, email);
@@ -78,7 +78,7 @@ public class UserDao {
 
     public boolean verifyUserAccount(String email) throws DataInsertException {
         final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
-        try (Connection connection = DBConnection.getConnectionToDatabase();
+        try (Connection connection = MySQLConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY)) {
 
             statement.setString(1, email);
@@ -93,7 +93,7 @@ public class UserDao {
 
     public User getUserByEmail(String email) throws DataAccessException {
         final String GET_USER_QUERY = "SELECT email, password , verified_status FROM user WHERE email = ? ";
-        try (Connection connection = DBConnection.getConnectionToDatabase();
+        try (Connection connection = MySQLConnection.getConnectionToDatabase();
              PreparedStatement statement = connection.prepareStatement(GET_USER_QUERY)) {
             statement.setString(1, email);
 
