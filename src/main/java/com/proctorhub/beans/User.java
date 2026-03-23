@@ -1,7 +1,7 @@
 package com.proctorhub.beans;
 
 /**
- * User POJO
+ * User Entity
  * @author Miranda
  */
 

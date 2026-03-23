@@ -1,36 +1,39 @@
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\dao\LoginDao.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\dao\UserDao.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\exceptions\InvalidCredentialsException.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\exceptions\UnverifiedAccountException.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\model\Accommodation.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\model\Booking.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\model\Exam.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\repository\UserRepository.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\service\UserService.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\AccountsServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\BookExamServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\CancelBookingServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\DashboardServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\ForgotServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\HomeServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\LoginServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\LogoutServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\MyBookingsServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\RegisterServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\ResetServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\UserServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\servlet\VerifyServlet.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\store\DataStore.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\AccommodationProvider.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\Admin.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\ClassAccommodationViewer.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\Credentials.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\DisabilityCounselor.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\ExamBooker.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\ExamCreator.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\PersonalAccommodationViewer.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\Professor.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\Registration.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\Student.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\user\User.java
-E:\Visual Studio Projects\Sal Teachings\exam-booking-system\src\main\java\com\proctorhub\util\DBConnection.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\BCrypt\BCrypt.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Accommodation.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Booking.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Course.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\DisabilityCounselor.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Exam.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\ExamBean.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Profile.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Role.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\Student.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\User.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\beans\UserRole.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\dao\ExamDao.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\dao\LoginDao.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\dao\UserDao.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\dao\UserRoleDao.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\email\EmailSessionBean.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\exceptions\DataAccessException.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\exceptions\DataInsertException.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\exceptions\InvalidCredentialsException.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\exceptions\UnverifiedAccountException.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\service\UserService.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\AccountsServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\AssignAccommodationServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\BookExamServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\CancelBookingServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\DashboardServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\EmailServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\ForgotServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\HomeServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\LoginServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\LogoutServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\MyBookingsServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\RegisterServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\servlet\ResetServlet.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\store\DataStore.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\util\DBConnection.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\util\EmailVerificationCode.java
+C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\util\ValidationUtils.java

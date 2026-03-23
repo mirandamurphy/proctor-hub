@@ -5,7 +5,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 /**
- * Bean to represent Exam Entity
+ * Exam Entity
  * @author Miranda
  */
 

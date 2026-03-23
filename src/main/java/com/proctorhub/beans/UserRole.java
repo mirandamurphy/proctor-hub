@@ -1,13 +1,15 @@
 package com.proctorhub.beans;
 
 /**
- * Represents institution_role
+ * role_name Entity
+ * @author Miranda
+ *
  */
 public class UserRole {
     private String institutionId;
     private int roleId;
     private String roleName;
-    Role role;
+
 
     public UserRole(String institutionId, int roleId, String roleName){
         this.institutionId = institutionId;

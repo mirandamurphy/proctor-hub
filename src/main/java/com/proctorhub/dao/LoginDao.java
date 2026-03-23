@@ -13,7 +13,7 @@ import java.sql.SQLException;
 public class LoginDao {
 
     private static final String LOGIN_QUERY = "SELECT * FROM USER WHERE email = ? AND password = ?";
-    //private static final String ADD_REG_QUERY = "INSERT INTO USER("
+
 
 
     public boolean validateCredentials(String username, String enteredPswd){

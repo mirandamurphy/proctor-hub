@@ -28,9 +28,7 @@
         response.setHeader("Pragma", "no-cache"); // works on HTTP 1.0
         response.setHeader("Expires", "0"); // works on proxy server
 
-        // Check if user is logged in to access secure page (*needs to be added to every secure page*)
-        // Verifies for 1 browser(session): if logged in on Chrome and user goes to Safari, will need to login again
-        if(session.getAttribute("username") == null) {
+        if(session.getAttribute("email") == null) {
             response.sendRedirect("login.jsp");
         }
             %>

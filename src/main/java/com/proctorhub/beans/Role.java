@@ -3,7 +3,7 @@ package com.proctorhub.beans;
 import java.util.List;
 
 /**
- * Bean to represent Group Entity
+ * Role Entity
  * @author Miranda
  */
 public class Role {

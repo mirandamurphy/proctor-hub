@@ -1,6 +1,6 @@
 package com.proctorhub.beans;
 /**
- * Bean to represent Profile Entity
+ * Profile Entity
  * @author Miranda
  */
 public class Profile {
