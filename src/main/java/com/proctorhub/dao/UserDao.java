@@ -15,7 +15,6 @@ import java.util.Map;
 
 /**
  * @author Miranda
- * TODO: Read all Users, Read 1 user
  */
 
 public class UserDao {
@@ -30,9 +29,11 @@ public class UserDao {
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
     private static final String CREATE_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
     // TODO: DELEGATE VALIDATION
-    private static final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
-    private static final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
-    private static final String GET_USER_QUERY = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
+    private static final String DOES_EMAIL_EXIST = "SELECT COUNT(*) FROM user WHERE email = ?";
+    private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
+
+    // TODO: potentially merge this with GET_EMAILS_BY_INST_ID
+    private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
 
     // displays filtered list of users by role
     public List<User> getUsersByRole(String roleName) throws SQLException {
@@ -127,28 +128,28 @@ public class UserDao {
     public boolean doesEmailExist(String email) throws SQLException {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
+             PreparedStatement stmt = connection.prepareStatement(DOES_EMAIL_EXIST)) {
 
             stmt.setString(1, email);
 
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                   return rs.getInt(1) > 0;
-                }
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
             }
-            return false;
         } catch (SQLException e) {
             LOG.error("SQL Exception, error accessing email column in user table", e);
 
         }
+        return false;
     }
+
 
     // TODO: Remove validation logic, delegate out
     // This method updates the verification status of a user account
     public boolean verifyUserAccount(String email) throws SQLException {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(VERIFY_USER_QUERY)) {
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
 
             stmt.setString(1, email);
 
@@ -165,7 +166,7 @@ public class UserDao {
     public User getUserByEmail(String email) throws SQLException {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(GET_USER_QUERY)) {
+             PreparedStatement stmt = connection.prepareStatement(GET_USER_BY_EMAIL)) {
             stmt.setString(1, email);
 
             try (ResultSet rs = stmt.executeQuery()) {

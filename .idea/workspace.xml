@@ -9,7 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add method to display all users in a list">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update exception handling with better logging, move SQL queries to top of class">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
@@ -392,31 +392,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="4724000" />
-    </task>
-    <task id="LOCAL-00059" summary="Fix imports">
-      <option name="closed" value="true" />
-      <created>1772646682466</created>
-      <option name="number" value="00059" />
-      <option name="presentableId" value="LOCAL-00059" />
-      <option name="project" value="LOCAL" />
-      <updated>1772646682466</updated>
-    </task>
-    <task id="LOCAL-00060" summary="Fix exception handling">
-      <option name="closed" value="true" />
-      <created>1772648336665</created>
-      <option name="number" value="00060" />
-      <option name="presentableId" value="LOCAL-00060" />
-      <option name="project" value="LOCAL" />
-      <updated>1772648336666</updated>
-    </task>
-    <task id="LOCAL-00061" summary="Fix exception handling and update user verifiedStatus">
-      <option name="closed" value="true" />
-      <created>1772648632939</created>
-      <option name="number" value="00061" />
-      <option name="presentableId" value="LOCAL-00061" />
-      <option name="project" value="LOCAL" />
-      <updated>1772648632939</updated>
+      <workItem from="1774386125452" duration="5971000" />
     </task>
     <task id="LOCAL-00062" summary="Fix exception handling and update user verifiedStatus">
       <option name="closed" value="true" />
@@ -786,7 +762,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774389578832</updated>
     </task>
-    <option name="localTasksCounter" value="108" />
+    <task id="LOCAL-00108" summary="generalize getUsersByRole() to allow roleName to be input">
+      <option name="closed" value="true" />
+      <created>1774391014270</created>
+      <option name="number" value="00108" />
+      <option name="presentableId" value="LOCAL-00108" />
+      <option name="project" value="LOCAL" />
+      <updated>1774391014270</updated>
+    </task>
+    <task id="LOCAL-00109" summary="update createUser() method to check return value of executeUpdate()">
+      <option name="closed" value="true" />
+      <created>1774391174758</created>
+      <option name="number" value="00109" />
+      <option name="presentableId" value="LOCAL-00109" />
+      <option name="project" value="LOCAL" />
+      <updated>1774391174758</updated>
+    </task>
+    <task id="LOCAL-00110" summary="update exception handling with better logging, move SQL queries to top of class">
+      <option name="closed" value="true" />
+      <created>1774391827141</created>
+      <option name="number" value="00110" />
+      <option name="presentableId" value="LOCAL-00110" />
+      <option name="project" value="LOCAL" />
+      <updated>1774391827141</updated>
+    </task>
+    <option name="localTasksCounter" value="111" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -804,9 +804,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fixes during meeting" />
-    <MESSAGE value="Update SQL statement in isValidInstitutionId()" />
-    <MESSAGE value="Add hidden email field to allow verification status to update" />
     <MESSAGE value="Add HikariCP Maven dependency" />
     <MESSAGE value="Add double-check locking so it only locks 1x during creation instead of every time it is called" />
     <MESSAGE value="Add shutdownDataSource() to be called to close entire connection pool" />
@@ -829,7 +826,10 @@
     <MESSAGE value="remove classes not needed (student, prof, dc)" />
     <MESSAGE value="reconnect to proper schema, add getEmailsByInstId()" />
     <MESSAGE value="add method to display all users in a list" />
-    <option name="LAST_COMMIT_MESSAGE" value="add method to display all users in a list" />
+    <MESSAGE value="generalize getUsersByRole() to allow roleName to be input" />
+    <MESSAGE value="update createUser() method to check return value of executeUpdate()" />
+    <MESSAGE value="update exception handling with better logging, move SQL queries to top of class" />
+    <option name="LAST_COMMIT_MESSAGE" value="update exception handling with better logging, move SQL queries to top of class" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
