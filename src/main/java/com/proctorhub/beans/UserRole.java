@@ -7,36 +7,39 @@ package com.proctorhub.beans;
  */
 public class UserRole {
     private String instId;
-    private Role roleId;
+    private Role role;
 
 
     public UserRole(){}
-    public UserRole(String instId){}
 
-    public UserRole(String instId, Role roleId){
+
+    public UserRole(String instId, Role role){
         this.instId = instId;
-        this.roleId = roleId;
+        this.role = role;
     }
 
     public String getInstId() {
         return instId;
     }
-    public int getRoleId() {
-        return roleId.getRoleId();
+    public Role getRole() {
+        return role;
+    }
+    public int getRoleId(){
+        return role.getRoleId();
     }
 
     public void setInstId(String instId) {
         this.instId = instId;
     }
-    public void setRoleId(Role roleId) {
-        this.roleId = roleId;
+    public void setRole(Role role) {
+        this.role = role;
     }
 
     @Override
     public String toString() {
         return "UserRole{" +
                 "instId='" + instId + '\'' +
-                ", roleId=" + roleId +
+                ", role=" + role +
                 '}';
     }
 }

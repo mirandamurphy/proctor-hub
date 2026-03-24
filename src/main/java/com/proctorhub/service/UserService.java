@@ -50,7 +50,7 @@ public class UserService implements AuthService {
 
 
         // assign role based on instId
-        Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getInstId());
+        Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getUserRole());
         user.setUserRole(userRole.orElse(null));
         userDao.createUser(user);
 

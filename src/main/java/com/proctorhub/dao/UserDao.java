@@ -33,7 +33,7 @@ public class UserDao {
 
             statement.setString(1, user.getEmail());
             statement.setString(2, user.getPassword());
-            statement.setInt(3, user.getUserRole().getRoleId());
+            statement.setInt(3, user.getUserRole().getRole());
             statement.setString(4, user.getUserRole().getInstitutionId());
 
             int rowsAffected = statement.executeUpdate();

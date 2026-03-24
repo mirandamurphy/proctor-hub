@@ -13,26 +13,20 @@ public class User {
     private boolean verifiedStatus;
     private String firstName;
     private String lastName;
-    private Role roleId;
-    private UserRole instId;
+    private Role role;
+    private UserRole userRole;
 
 
     public User (){}
 
     // User submitted registration but email verification not completed
-    public User(String email, String password, UserRole instId) {
+    public User(String email, String password, UserRole userRole) {
         this.email = email;
         this.password = password;
-        this.instId = instId;
+        this.userRole = userRole;
         this.verifiedStatus = false;
     }
 
-    public User(String email, String password, int verifiedStatus) {
-
-    }
-
-    public User(String email, String password) {
-    }
 
     public int getUserId() {
         return userId;
@@ -52,11 +46,17 @@ public class User {
     public String getLastName() {
         return lastName;
     }
-    public Role getRoleId() {
-        return roleId;
+    public Role getRole() {
+        return role;
     }
-    public UserRole getInstId() {
-        return instId;
+    public UserRole getUserRole() {
+        return userRole;
+    }
+    public int getRoleId(){
+        return role.getRoleId();
+    }
+    public String getInstId(){
+        return userRole.getInstId();
     }
 
     public void setEmail(String email) {this.email = email; }
@@ -75,14 +75,13 @@ public class User {
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
-    public void setRoleId(Role roleId) {
-        this.roleId = roleId;
+    public void setRole(Role role) {
+        this.role = role;
     }
-    public void setInstId(UserRole instId) {
-        this.instId = instId;
+    public void setUserRole(UserRole userRole) {
+        this.userRole = userRole;
     }
 
-    // for logging/debugging
     @Override
     public String toString() {
         return "User{" +
@@ -92,8 +91,8 @@ public class User {
                 ", verifiedStatus=" + verifiedStatus +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", roleId=" + roleId +
-                ", instId=" + instId +
+                ", role=" + role +
+                ", userRole=" + userRole +
                 '}';
     }
 }
