@@ -110,9 +110,14 @@ public class UserDao {
             stmt.setString(2, user.getPassword());
             stmt.setInt(3, user.getRole().getRoleId());
             stmt.setString(4, user.getUserRole().getInstId());
+            
+            int rowCount = stmt.executeUpdate();
 
-            // TO DO: fix this
-            int rowsAffected = stmt.executeUpdate();
+            if(rowCount > 0){
+                LOG.info("User record successfully inserted!");
+            } else {
+                LOG.error("No rows were affected, new User record not inserted successfully");
+            }
         } catch (SQLException e) {
             LOG.error("Error creating user: ", e);
         }
