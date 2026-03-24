@@ -23,6 +23,7 @@ public class RegisterServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
         String institutionId = req.getParameter("instId");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
@@ -33,16 +34,17 @@ public class RegisterServlet extends HttpServlet {
 
         try {
             userService.registerUser(institutionId, email, password, confirmPassword);
-            int emailCode = AuthTokenGenerator.generateEmailToken();
-            req.getSession().setAttribute("emailCode", emailCode);
+            String emailToken = AuthTokenGenerator.generateEmailToken();
+            req.getSession().setAttribute("emailCode", emailToken);
             req.getSession().setAttribute("email", email);
 
             // redirect to account verification page
             resp.sendRedirect(req.getContextPath() + "/account-verification");
 
-        } catch (InvalidCredentialsException exception) {
+        } catch (IllegalArgumentException exception) {
             req.getSession().setAttribute("flash", exception.getMessage());
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
+
     }
 }
 }

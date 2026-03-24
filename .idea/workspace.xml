@@ -9,14 +9,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="map out decorator pattern">
-      <change afterPath="$PROJECT_DIR$/proctorhub.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add new DDL">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/email/EmailSessionBean.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataAccessException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataInsertException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/InvalidCredentialsException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/UnverifiedAccountException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/EmailVerificationCode.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -55,7 +58,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="refactor/db-connection-pool" />
+        <entry key="$PROJECT_DIR$" value="refactor/user-auth-decorator" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -98,7 +101,7 @@
     <urls />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
+    <option name="selectedTabId" value="CurrentFile" />
     <option name="showPreview" value="true" />
   </component>
   <component name="ProjectColorInfo">{
@@ -135,8 +138,10 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "database.data.extractors.current.export.id": "SQL Updates",
-    "git-widget-placeholder": "refactor/user-auth-decorator",
+    "database.data.extractors.current.export.id": "SQL-Insert-Multirow.sql.groovy",
+    "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
+    "datagrid.heatmap.switchedByDefault": "false",
+    "git-widget-placeholder": "feature/javamail",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
     "node.js.detected.package.eslint": "true",
@@ -303,6 +308,7 @@
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
       </list>
     </recent_temporary>
   </component>
@@ -355,23 +361,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="10535000" />
-    </task>
-    <task id="LOCAL-00042" summary="Add InstitutionRole Bean to allow assignment of role based on institution id entered at registration">
-      <option name="closed" value="true" />
-      <created>1772326399311</created>
-      <option name="number" value="00042" />
-      <option name="presentableId" value="LOCAL-00042" />
-      <option name="project" value="LOCAL" />
-      <updated>1772326399311</updated>
-    </task>
-    <task id="LOCAL-00043" summary="Add UserRole attribute to User class so each User object can be associated with a UserRole object which contains info about user's role">
-      <option name="closed" value="true" />
-      <created>1772572724407</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1772572724407</updated>
+      <workItem from="1774352545031" duration="19514000" />
     </task>
     <task id="LOCAL-00044" summary="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table">
       <option name="closed" value="true" />
@@ -749,7 +739,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774355883456</updated>
     </task>
-    <option name="localTasksCounter" value="91" />
+    <task id="LOCAL-00091" summary="add new DDL">
+      <option name="closed" value="true" />
+      <created>1774363675004</created>
+      <option name="number" value="00091" />
+      <option name="presentableId" value="LOCAL-00091" />
+      <option name="project" value="LOCAL" />
+      <updated>1774363675004</updated>
+    </task>
+    <task id="LOCAL-00092" summary="add new DDL">
+      <option name="closed" value="true" />
+      <created>1774363951023</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1774363951023</updated>
+    </task>
+    <option name="localTasksCounter" value="93" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -767,7 +773,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'" />
     <MESSAGE value="Fix imports" />
     <MESSAGE value="Fix exception handling" />
     <MESSAGE value="Fix exception handling and update user verifiedStatus" />
@@ -792,7 +797,8 @@
     <MESSAGE value="Create Logger in AuthServiceDecorator" />
     <MESSAGE value="change institutionId to instId" />
     <MESSAGE value="map out decorator pattern" />
-    <option name="LAST_COMMIT_MESSAGE" value="map out decorator pattern" />
+    <MESSAGE value="add new DDL" />
+    <option name="LAST_COMMIT_MESSAGE" value="add new DDL" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
