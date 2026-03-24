@@ -9,9 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="reconnect to proper schema, add getEmailsByInstId()">
-      <change afterPath="$PROJECT_DIR$/.idea/data_source_mapping.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add method to display all users in a list">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
@@ -137,6 +135,7 @@
     "database.data.extractors.current.export.id": "SQL-Insert-Multirow.sql.groovy",
     "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
     "datagrid.heatmap.switchedByDefault": "false",
+    "extract.method.default.visibility": "private",
     "git-widget-placeholder": "refactor/update-daos",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
@@ -393,15 +392,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="3305000" />
-    </task>
-    <task id="LOCAL-00058" summary="Fix imports">
-      <option name="closed" value="true" />
-      <created>1772646318257</created>
-      <option name="number" value="00058" />
-      <option name="presentableId" value="LOCAL-00058" />
-      <option name="project" value="LOCAL" />
-      <updated>1772646318259</updated>
+      <workItem from="1774386125452" duration="4724000" />
     </task>
     <task id="LOCAL-00059" summary="Fix imports">
       <option name="closed" value="true" />
@@ -787,7 +778,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774388564259</updated>
     </task>
-    <option name="localTasksCounter" value="107" />
+    <task id="LOCAL-00107" summary="add method to display all users in a list">
+      <option name="closed" value="true" />
+      <created>1774389578831</created>
+      <option name="number" value="00107" />
+      <option name="presentableId" value="LOCAL-00107" />
+      <option name="project" value="LOCAL" />
+      <updated>1774389578832</updated>
+    </task>
+    <option name="localTasksCounter" value="108" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -805,7 +804,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix Optional error in UserService" />
     <MESSAGE value="Fixes during meeting" />
     <MESSAGE value="Update SQL statement in isValidInstitutionId()" />
     <MESSAGE value="Add hidden email field to allow verification status to update" />
@@ -830,7 +828,8 @@
     <MESSAGE value="Remove user lists from Role, add toString()" />
     <MESSAGE value="remove classes not needed (student, prof, dc)" />
     <MESSAGE value="reconnect to proper schema, add getEmailsByInstId()" />
-    <option name="LAST_COMMIT_MESSAGE" value="reconnect to proper schema, add getEmailsByInstId()" />
+    <MESSAGE value="add method to display all users in a list" />
+    <option name="LAST_COMMIT_MESSAGE" value="add method to display all users in a list" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
