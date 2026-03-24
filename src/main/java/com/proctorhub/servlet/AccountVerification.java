@@ -1,6 +1,8 @@
 package com.proctorhub.servlet;
 
 import com.proctorhub.dao.UserDao;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -10,7 +12,9 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @WebServlet(name = "account-verification", urlPatterns = {"/account-verification"})
-public class EmailServlet extends HttpServlet {
+public class AccountVerification extends HttpServlet {
+
+    private static final Logger LOG = LoggerFactory.getLogger(AccountVerification.class);
 
 
     @Override
@@ -20,13 +24,27 @@ public class EmailServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        int userRegCode = Integer.parseInt(req.getParameter("userRegCode"));
+        // get email code form RegisterServlet
+        String enteredEmailToken = req.getSession().getAttribute("emailCode");
+
+
+        String emailToken = req.getSession().getAttribute("emailToken").toString();
+        String email = req.getSession().getAttribute("email").toString();
+
+        LOG.info("Email: {} Email Token: {}", email, emailToken);
+
+        UserDao userDao = new UserDao();
+
+
+
+        if(userRegCode == emailToken){
+            userDao.verifyUserAccount(email);
+            resp.sendRedirect(req.getContextPath() + "/login");
         String email = req.getParameter("email");
 
         UserDao userDao = new UserDao();
 
-        // get email code form RegisterServlet
-        int emailCode = (int) req.getSession().getAttribute("emailCode");
+
 
         if(userRegCode == emailCode){
             userDao.verifyUserAccount(email);
