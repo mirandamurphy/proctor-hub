@@ -11,6 +11,7 @@ import com.proctorhub.util.ValidationUtils;
 import java.util.Optional;
 
 /**
+ * Decorator Pattern: Concrete Component
  * @author Miranda
  */
 

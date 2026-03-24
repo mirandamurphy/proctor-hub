@@ -1,6 +1,10 @@
 package com.proctorhub.util;
 
+/**
+ * Decorator Pattern: COMPONENT
+ * @author Miranda
+ */
 public interface AuthService {
-    boolean authUserLogin(String email, String password);
-    boolean authUserReg(String instId, String email, String password)
+    boolean authLogin(String email, String password);
+    boolean authRegistration(String instId, String email, String password, String confirmPassword) throws IllegalArgumentException;
 }
