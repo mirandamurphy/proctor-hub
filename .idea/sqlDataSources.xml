@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DdlMappings">
-    <mapping uuid="68121de2-fb85-4c96-9517-8479c51b4365" name="proctor_hub@localhost Mapping">
-      <data-sources db="f27272e5-8815-4777-b086-5cceaf970879" ddl="59e62676-41ce-4fa5-9d0b-937208eddeec" />
+    <mapping uuid="f77560d6-b8df-4378-bae4-45c0f4394488" name="proctor_hub@localhost Mapping [2]">
+      <data-sources db="8160c717-ddaa-4b14-a171-10ba4e6e944f" ddl="59e62676-41ce-4fa5-9d0b-937208eddeec" />
       <scope>
         <node negative="1">
           <node kind="schema" qname="proctor_hub" />

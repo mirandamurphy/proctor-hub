@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -54,6 +55,7 @@ public class MySQLConnection implements ConnectionPool {
     }
 
     // to be called after every query to give connection back to pool
+    // do not need if using try-with-resources
     @Override
     public void releaseConnection(Connection connection) {
         try{

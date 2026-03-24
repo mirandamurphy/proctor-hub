@@ -1,14 +1,18 @@
 package com.proctorhub.dao;
 
 import com.proctorhub.beans.User;
-import com.proctorhub.exceptions.DataAccessException;
-import com.proctorhub.exceptions.DataInsertException;
+import com.proctorhub.data.ConnectionPool;
 import com.proctorhub.data.MySQLConnection;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -17,15 +21,72 @@ import java.sql.SQLException;
  */
 
 public class UserDao {
+    private static final Logger LOG = LoggerFactory.getLogger(UserDao.class);
 
+    private static final String GET_ALL_USERS = "SELECT * FROM user";
+    private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
+    private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
+
+    // displays display list of all users:
+    public List<User> getUsersByInstId(String instId){
+
+
+    }
+
+    public List<User> getStudentsByInstId(String instId){
+
+
+    }
+
+    // look up specific user by instId: good for quick lookup
+    public HashMap<String, User> getUsersMapByInstId(String instId) {
+
+    }
+
+
+    // used to retrieve instId and email for quick lookup
+    public Map<String, String> getEmailsByInstId(String instId){
+        Map<String, String> instIdToEmailMap = new HashMap<>();
+
+        try(Connection connection = MySQLConnection.getInstance().getConnection();
+            PreparedStatement stmt = connection.prepareStatement(GET_EMAILS_BY_INST_ID)) {
+
+            LOG.info("Connection successfully acquired from the pool!");
+            LOG.info("Query {} successfully prepared!", GET_EMAILS_BY_INST_ID);
+
+            stmt.setString(1, instId);
+
+            LOG.info("Prepared statement string set to: {}", instId);
+
+            ResultSet rs = stmt.executeQuery();
+
+            LOG.info("Query executed");
+
+            while(rs.next()){
+                instIdToEmailMap.put(
+                        rs.getString("institution_id"), // key
+                        rs.getString("email") // value
+                );
+
+                LOG.info("Added entry -> InstId: {} Email: {}",
+                        rs.getString("institution_id"),
+                        rs.getString("email"));
+            }
+
+        } catch (SQLException e) {
+            LOG.error("SQL exception: ", e);
+//            throw new RuntimeException(e);
+        }
+        return instIdToEmailMap;
+    }
     /**
      * This method creates a new user record
      *
      * @param user
-     * @throws DataInsertException
+     * @throws
      */
 
-    public void createUser(User user) throws DataInsertException {
+    public void createUser(User user) {
         final String INSERT_USER_QUERY = "INSERT INTO USER(email, password, role_id, institution_id) values (?, ?, ?, ?)";
 
         try (Connection connection = MySQLConnection.getConnectionToDatabase();
