@@ -9,8 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add toString()">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update getter/setter and add toString()">
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/UserRole.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/UserRole.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,8 +29,8 @@
         <option value="Exception" />
         <option value="Jsp File" />
         <option value="Interface" />
-        <option value="Class" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -388,15 +391,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="25860000" />
-    </task>
-    <task id="LOCAL-00053" summary="Make addRoleToUser static for consistency">
-      <option name="closed" value="true" />
-      <created>1772643796907</created>
-      <option name="number" value="00053" />
-      <option name="presentableId" value="LOCAL-00053" />
-      <option name="project" value="LOCAL" />
-      <updated>1772643796907</updated>
+      <workItem from="1774352545031" duration="27594000" />
     </task>
     <task id="LOCAL-00054" summary="Clean up resources in isValidInstitutionId() to make sure they close properly">
       <option name="closed" value="true" />
@@ -782,7 +777,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774380404731</updated>
     </task>
-    <option name="localTasksCounter" value="102" />
+    <task id="LOCAL-00102" summary="Update getter/setter and add toString()">
+      <option name="closed" value="true" />
+      <created>1774380736479</created>
+      <option name="number" value="00102" />
+      <option name="presentableId" value="LOCAL-00102" />
+      <option name="project" value="LOCAL" />
+      <updated>1774380736479</updated>
+    </task>
+    <option name="localTasksCounter" value="103" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -800,7 +803,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add UserService class to remove business logic out of UserDao and UserRoleDao" />
     <MESSAGE value="Add UserService instance" />
     <MESSAGE value="Clean up registration login in RegisterServlet and move to UserService class. Made flash messages more streamlined by retrieving messages" />
     <MESSAGE value="Add /WEB-INF/ to beginning to register.jsp servlet" />
@@ -825,7 +827,8 @@
     <MESSAGE value="Add tests for AuthTokenGenerator" />
     <MESSAGE value="Add getters/setters" />
     <MESSAGE value="Add toString()" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add toString()" />
+    <MESSAGE value="Update getter/setter and add toString()" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update getter/setter and add toString()" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
