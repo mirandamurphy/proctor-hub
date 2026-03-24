@@ -1,17 +1,11 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.BCrypt.BCrypt;
-import com.proctorhub.beans.User;
-import com.proctorhub.dao.LoginDao;
-import com.proctorhub.dao.UserDao;
-import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.exceptions.DataAccessException;
 import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.service.UserService;
-import com.proctorhub.util.EmailVerificationCode;
-import com.proctorhub.util.ValidationUtils;
+import com.proctorhub.util.AuthTokenGenerator;
+
 import java.io.IOException;
-import java.util.Random;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -39,7 +33,7 @@ public class RegisterServlet extends HttpServlet {
 
         try {
             userService.registerUser(institutionId, email, password, confirmPassword);
-            int emailCode = EmailVerificationCode.generateEmailToken();
+            int emailCode = AuthTokenGenerator.generateEmailToken();
             req.getSession().setAttribute("emailCode", emailCode);
             req.getSession().setAttribute("email", email);
 

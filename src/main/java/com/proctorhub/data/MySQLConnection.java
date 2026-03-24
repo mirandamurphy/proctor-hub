@@ -22,7 +22,7 @@ public class MySQLConnection implements ConnectionPool {
     private final HikariDataSource dataSource;
     private final int MAX_POOL_SIZE = 10;
     private final AtomicBoolean isShutdown = new AtomicBoolean();
-    private static final Logger LOGGER = LoggerFactory.getLogger(MySQLConnection.class);
+    private static final Logger LOG = LoggerFactory.getLogger(MySQLConnection.class);
 
 
     // Double-Checked Locking Singleton
@@ -61,7 +61,7 @@ public class MySQLConnection implements ConnectionPool {
                 connection.close();
             }
         } catch (SQLException e) {
-            LOGGER.pherror("SQL Exception: ", e);
+            LOG.error("SQL Exception: ", e);
         }
     }
 
