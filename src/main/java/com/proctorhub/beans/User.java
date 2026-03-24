@@ -17,10 +17,9 @@ public class User {
     private UserRole instId;
 
 
-
     public User (){}
 
-    // User registered but email verification not completed
+    // User submitted registration but email verification not completed
     public User(String email, String password, UserRole instId) {
         this.email = email;
         this.password = password;
@@ -81,5 +80,20 @@ public class User {
     }
     public void setInstId(UserRole instId) {
         this.instId = instId;
+    }
+
+    // for logging/debugging
+    @Override
+    public String toString() {
+        return "User{" +
+                "userId=" + userId +
+                ", email='" + email + '\'' +
+                ", password='" + password + '\'' +
+                ", verifiedStatus=" + verifiedStatus +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", roleId=" + roleId +
+                ", instId=" + instId +
+                '}';
     }
 }
