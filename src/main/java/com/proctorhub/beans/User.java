@@ -10,18 +10,21 @@ public class User {
     private int userId;
     private String email;
     private String password;
-    private String institutionId;
     private boolean verifiedStatus;
-    private UserRole userRole;
+    private String firstName;
+    private String lastName;
+    private Role roleId;
+    private UserRole instId;
+
 
 
     public User (){}
 
     // User registered but email verification not completed
-    public User(String email, String password, String institutionId) {
+    public User(String email, String password, UserRole instId) {
         this.email = email;
         this.password = password;
-        this.institutionId = institutionId;
+        this.instId = instId;
         this.verifiedStatus = false;
     }
 
@@ -35,9 +38,6 @@ public class User {
     public int getUserId() {
         return userId;
     }
-    public String getInstitutionId() {
-        return institutionId;
-    }
     public String getEmail() {
         return email;
     }
@@ -47,8 +47,17 @@ public class User {
     public boolean getVerifiedStatus() {
         return verifiedStatus;
     }
-    public UserRole getUserRole(){
-        return userRole;
+    public String getFirstName() {
+        return firstName;
+    }
+    public String getLastName() {
+        return lastName;
+    }
+    public Role getRoleId() {
+        return roleId;
+    }
+    public UserRole getInstId() {
+        return instId;
     }
 
     public void setEmail(String email) {this.email = email; }
@@ -58,8 +67,19 @@ public class User {
     public void setVerifiedStatus(boolean verifiedStatus) {
         this.verifiedStatus = verifiedStatus;
     }
-    public void setUserRole(UserRole userRole){
-        this.userRole = userRole;
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
-
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+    public void setRoleId(Role roleId) {
+        this.roleId = roleId;
+    }
+    public void setInstId(UserRole instId) {
+        this.instId = instId;
+    }
 }

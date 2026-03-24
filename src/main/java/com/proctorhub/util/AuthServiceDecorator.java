@@ -7,9 +7,9 @@ package com.proctorhub.util;
  * Sits between the AuthService interface and UserAuthentication
  * @author Miranda
  */
-//public abstract class AuthServiceDecorator implements AuthService {
-//    private AuthService authService;
-//
-//    public
-//
-//}
+public abstract class AuthServiceDecorator implements AuthService {
+    private AuthService authService;
+
+    public
+
+}
