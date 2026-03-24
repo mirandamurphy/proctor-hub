@@ -10,8 +10,13 @@ public class AuthServiceDecorator implements AuthService {
     private static final Logger LOGGER = LoggerFactory.getLogger(AuthServiceDecorator.class);
 
     @Override
-    public boolean authenticateUser(String email, String password) {
-        LOGGER.info("Authentication attempt for email:  " + email);
+    public boolean authUserLogin(String email, String password) {
+        LOGGER.info("Authentication attempt for email:  {}", email);
+
+        boolean result = auth.authUserLogin(email, password);
+
+
+
         return false;
     }
 }

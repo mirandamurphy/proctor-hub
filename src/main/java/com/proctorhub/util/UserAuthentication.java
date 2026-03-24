@@ -4,7 +4,7 @@ public class UserAuthentication implements AuthService {
 
 
     @Override
-    public boolean authenticateUser(String email, String password) {
+    public boolean authUserLogin(String email, String password) {
         return false;
     }
 }

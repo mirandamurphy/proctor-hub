@@ -9,10 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add shutdownDataSource() to be called to close entire connection pool">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Create Logger in AuthServiceDecorator">
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -346,15 +347,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="1366000" />
-    </task>
-    <task id="LOCAL-00039" summary="Add ability to assign role based on institution id # at registration">
-      <option name="closed" value="true" />
-      <created>1772154027277</created>
-      <option name="number" value="00039" />
-      <option name="presentableId" value="LOCAL-00039" />
-      <option name="project" value="LOCAL" />
-      <updated>1772154027277</updated>
+      <workItem from="1774352545031" duration="1881000" />
     </task>
     <task id="LOCAL-00040" summary="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration">
       <option name="closed" value="true" />
@@ -740,7 +733,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774299178385</updated>
     </task>
-    <option name="localTasksCounter" value="88" />
+    <task id="LOCAL-00088" summary="Create Logger in AuthServiceDecorator">
+      <option name="closed" value="true" />
+      <created>1774354363917</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
+      <option name="project" value="LOCAL" />
+      <updated>1774354363919</updated>
+    </task>
+    <option name="localTasksCounter" value="89" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -758,7 +759,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Clean up resources in isValidInstitutionId() to make sure they close properly" />
     <MESSAGE value="Make methods not static to allow for easier Junit testing" />
     <MESSAGE value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
     <MESSAGE value="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'" />
@@ -783,7 +783,8 @@
     <MESSAGE value="Add HikariCP Maven dependency" />
     <MESSAGE value="Add double-check locking so it only locks 1x during creation instead of every time it is called" />
     <MESSAGE value="Add shutdownDataSource() to be called to close entire connection pool" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add shutdownDataSource() to be called to close entire connection pool" />
+    <MESSAGE value="Create Logger in AuthServiceDecorator" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create Logger in AuthServiceDecorator" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

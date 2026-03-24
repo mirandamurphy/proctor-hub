@@ -1,5 +1,6 @@
 package com.proctorhub.util;
 
 public interface AuthService {
-    boolean authenticateUser(String email, String password);
+    boolean authUserLogin(String email, String password);
+    boolean authUserReg(String instId, String email, String password)
 }

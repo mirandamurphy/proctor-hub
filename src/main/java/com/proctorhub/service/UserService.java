@@ -19,9 +19,9 @@ public class UserService {
     private UserDao userDao = new UserDao();
     private UserRoleDao userRoleDao = new UserRoleDao();
 
-    public void registerUser(String institutionId, String email, String password, String confirmPassword) throws InvalidCredentialsException {
+    public void registerUser(String instId, String email, String password, String confirmPassword) throws InvalidCredentialsException {
 
-        if (!userRoleDao.isValidInstitutionId(institutionId)) {
+        if (!userRoleDao.isValidInstitutionId(instId)) {
             throw new InvalidCredentialsException("Institution ID does not exist in system");
         }
 
@@ -43,10 +43,10 @@ public class UserService {
         password = BCrypt.hashpw(password, BCrypt.gensalt());
 
 
-        User user = new User(email, password, institutionId);
+        User user = new User(email, password, instId);
 
 
-        // assign role based on institutionId
+        // assign role based on instId
         Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getInstitutionId());
         user.setUserRole(userRole.orElse(null));
         userDao.createUser(user);
