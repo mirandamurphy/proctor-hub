@@ -36,7 +36,6 @@ public class RegisterServlet extends HttpServlet {
         LOG.info("Email: {}", email);
 
 
-
         UserService userService = new UserService();
 
         try {
@@ -45,15 +44,17 @@ public class RegisterServlet extends HttpServlet {
             req.getSession().setAttribute("emailCode", emailToken);
             req.getSession().setAttribute("email", email);
 
-            // redirect to account verification page
+            LOG.info("Email: {} Email Token: {}", email, emailToken);
+
             resp.sendRedirect(req.getContextPath() + "/account-verification");
 
         } catch (IllegalArgumentException exception) {
             req.getSession().setAttribute("flash", exception.getMessage());
+            LOG.error("IllegalArgumentException: ", exception);
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
 
+        }
     }
-}
 }
 
 

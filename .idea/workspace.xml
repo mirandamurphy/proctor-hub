@@ -9,18 +9,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add new DDL">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/email/EmailSessionBean.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataAccessException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/DataInsertException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/InvalidCredentialsException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/exceptions/UnverifiedAccountException.java" beforeDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add Logging for instId &amp; Email to RegisterServlet">
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/EmailVerificationCode.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -361,31 +351,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="19514000" />
-    </task>
-    <task id="LOCAL-00044" summary="Update addRoleToUser() in UserRoleDao to populate UserRole instance with what is saved in the db table">
-      <option name="closed" value="true" />
-      <created>1772573682092</created>
-      <option name="number" value="00044" />
-      <option name="presentableId" value="LOCAL-00044" />
-      <option name="project" value="LOCAL" />
-      <updated>1772573682092</updated>
-    </task>
-    <task id="LOCAL-00045" summary="add setUserRole() in User class to assign User's role equal to what is in the database, to be called when user registers">
-      <option name="closed" value="true" />
-      <created>1772574329257</created>
-      <option name="number" value="00045" />
-      <option name="presentableId" value="LOCAL-00045" />
-      <option name="project" value="LOCAL" />
-      <updated>1772574329257</updated>
-    </task>
-    <task id="LOCAL-00046" summary="Add isValidInstitutionId() to UserRoleDao to check if the institutionId entered at registration matches one that is saved in the database (if true = valid user)">
-      <option name="closed" value="true" />
-      <created>1772575458204</created>
-      <option name="number" value="00046" />
-      <option name="presentableId" value="LOCAL-00046" />
-      <option name="project" value="LOCAL" />
-      <updated>1772575458204</updated>
+      <workItem from="1774352545031" duration="20031000" />
     </task>
     <task id="LOCAL-00047" summary="Verify if user has entered a valid institutionId at registration">
       <option name="closed" value="true" />
@@ -755,7 +721,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774363951023</updated>
     </task>
-    <option name="localTasksCounter" value="93" />
+    <task id="LOCAL-00093" summary="Create two methods for generating secure, String auth tokens">
+      <option name="closed" value="true" />
+      <created>1774374256835</created>
+      <option name="number" value="00093" />
+      <option name="presentableId" value="LOCAL-00093" />
+      <option name="project" value="LOCAL" />
+      <updated>1774374256835</updated>
+    </task>
+    <task id="LOCAL-00094" summary="Update RegisterServlet with generateEmailToken() and change datatype to String from int">
+      <option name="closed" value="true" />
+      <created>1774374383036</created>
+      <option name="number" value="00094" />
+      <option name="presentableId" value="LOCAL-00094" />
+      <option name="project" value="LOCAL" />
+      <updated>1774374383036</updated>
+    </task>
+    <task id="LOCAL-00095" summary="Add Logging for instId &amp; Email to RegisterServlet">
+      <option name="closed" value="true" />
+      <created>1774374524113</created>
+      <option name="number" value="00095" />
+      <option name="presentableId" value="LOCAL-00095" />
+      <option name="project" value="LOCAL" />
+      <updated>1774374524113</updated>
+    </task>
+    <option name="localTasksCounter" value="96" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -773,9 +763,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix imports" />
-    <MESSAGE value="Fix exception handling" />
-    <MESSAGE value="Fix exception handling and update user verifiedStatus" />
     <MESSAGE value="Update Javadoc" />
     <MESSAGE value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
     <MESSAGE value="Remove DAO instances from User" />
@@ -798,7 +785,10 @@
     <MESSAGE value="change institutionId to instId" />
     <MESSAGE value="map out decorator pattern" />
     <MESSAGE value="add new DDL" />
-    <option name="LAST_COMMIT_MESSAGE" value="add new DDL" />
+    <MESSAGE value="Create two methods for generating secure, String auth tokens" />
+    <MESSAGE value="Update RegisterServlet with generateEmailToken() and change datatype to String from int" />
+    <MESSAGE value="Add Logging for instId &amp; Email to RegisterServlet" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Logging for instId &amp; Email to RegisterServlet" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
