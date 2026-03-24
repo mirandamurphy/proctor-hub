@@ -9,11 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'">
-      <change beforePath="$PROJECT_DIR$/.idea/webContexts.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update flash msg to display if invalid code entered">
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/AuthTokenGeneratorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,12 +23,12 @@
       <list>
         <option value="Enum" />
         <option value="Python Script" />
-        <option value="JUnit5 Test Class" />
         <option value="JUnit3 Test Class" />
         <option value="Exception" />
         <option value="Jsp File" />
         <option value="Interface" />
         <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
@@ -111,6 +109,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor": "Coverage",
     "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
     "Maven.proctor-hub [clean].executor": "Run",
     "Maven.proctor-hub [compile].executor": "Run",
@@ -128,7 +127,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Tomcat Server.Tomcat 9.0.115.executor": "Run",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
     "database.data.extractors.current.export.id": "SQL-Insert-Multirow.sql.groovy",
@@ -166,12 +165,12 @@
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system" />
     </key>
     <key name="CreateTestDialog.Recents.Supers">
-      <recent name="junit.framework.TestCase" />
       <recent name="" />
+      <recent name="junit.framework.TestCase" />
     </key>
     <key name="CreateTestDialog.RecentsKey">
-      <recent name="com.proctorhub.dao" />
       <recent name="com.proctorhub.util" />
+      <recent name="com.proctorhub.dao" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -187,7 +186,23 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.115">
+  <component name="RunManager" selected="JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString">
+    <configuration name="AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="proctor-hub" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.proctorhub.util.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.AuthTokenGeneratorTest" />
+      <option name="METHOD_NAME" value="generateURLToken_shouldReturnNonNullNonEmptyString" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ValidationUtilsTest.emailTestUsingRegex" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
@@ -292,12 +307,13 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString" />
       <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
       <item itemvalue="Tomcat Server.Tomcat 9.0.115" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
+        <item itemvalue="JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString" />
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
         <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
@@ -354,15 +370,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="22092000" />
-    </task>
-    <task id="LOCAL-00049" summary="add new user to db after registration">
-      <option name="closed" value="true" />
-      <created>1772583184829</created>
-      <option name="number" value="00049" />
-      <option name="presentableId" value="LOCAL-00049" />
-      <option name="project" value="LOCAL" />
-      <updated>1772583184829</updated>
+      <workItem from="1774352545031" duration="22881000" />
     </task>
     <task id="LOCAL-00050" summary="Basic handling of reg errors">
       <option name="closed" value="true" />
@@ -748,7 +756,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774375911506</updated>
     </task>
-    <option name="localTasksCounter" value="98" />
+    <task id="LOCAL-00098" summary="Update flash msg to display if invalid code entered">
+      <option name="closed" value="true" />
+      <created>1774376896087</created>
+      <option name="number" value="00098" />
+      <option name="presentableId" value="LOCAL-00098" />
+      <option name="project" value="LOCAL" />
+      <updated>1774376896087</updated>
+    </task>
+    <option name="localTasksCounter" value="99" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -766,7 +782,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Remove DAO instances from User" />
     <MESSAGE value="Update UserRoleDao to use new UserRole constructor" />
     <MESSAGE value="Remove extra UserRole variable" />
     <MESSAGE value="Fix return statement" />
@@ -791,7 +806,8 @@
     <MESSAGE value="Add Logging for instId &amp; Email to RegisterServlet" />
     <MESSAGE value="Add Logging for email &amp; emailToken to RegisterServlet" />
     <MESSAGE value="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'" />
+    <MESSAGE value="Update flash msg to display if invalid code entered" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update flash msg to display if invalid code entered" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
