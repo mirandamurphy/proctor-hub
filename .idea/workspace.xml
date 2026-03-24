@@ -9,13 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="remove classes not needed (student, prof, dc)">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/db-forest-config.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/db-forest-config.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqlDataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sqlDataSources.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="reconnect to proper schema, add getEmailsByInstId()">
+      <change afterPath="$PROJECT_DIR$/.idea/data_source_mapping.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,54 +108,55 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.ValidationUtilsTest.emailTestUsingRegex.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.proctor-hub [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.proctor-hub [compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.proctor-hub [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.proctor-hub [package].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.proctor-hub [verify].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.audit_code.executor&quot;: &quot;Run&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Tomcat Server.Tomcat 9.0.115.executor&quot;: &quot;Run&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3&quot;: &quot;junit.framework.TestCase&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;database.data.extractors.current.export.id&quot;: &quot;SQL-Insert-Multirow.sql.groovy&quot;,
-    &quot;database.data.extractors.current.id&quot;: &quot;SQL-Insert-Multirow.sql.groovy&quot;,
-    &quot;datagrid.heatmap.switchedByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;refactor/update-daos&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.uml&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime.executor": "Run",
+    "JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor": "Debug",
+    "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
+    "Maven.proctor-hub [clean].executor": "Run",
+    "Maven.proctor-hub [compile].executor": "Run",
+    "Maven.proctor-hub [deploy].executor": "Run",
+    "Maven.proctor-hub [package].executor": "Run",
+    "Maven.proctor-hub [verify].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.audit_code.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Tomcat Server.Tomcat 9.0.115.executor": "Run",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "database.data.extractors.current.export.id": "SQL-Insert-Multirow.sql.groovy",
+    "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
+    "datagrid.heatmap.switchedByDefault": "false",
+    "git-widget-placeholder": "refactor/update-daos",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\BCrypt" />
@@ -394,15 +393,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="2392000" />
-    </task>
-    <task id="LOCAL-00057" summary="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'">
-      <option name="closed" value="true" />
-      <created>1772646271370</created>
-      <option name="number" value="00057" />
-      <option name="presentableId" value="LOCAL-00057" />
-      <option name="project" value="LOCAL" />
-      <updated>1772646271370</updated>
+      <workItem from="1774386125452" duration="3305000" />
     </task>
     <task id="LOCAL-00058" summary="Fix imports">
       <option name="closed" value="true" />
@@ -788,7 +779,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774383034708</updated>
     </task>
-    <option name="localTasksCounter" value="106" />
+    <task id="LOCAL-00106" summary="reconnect to proper schema, add getEmailsByInstId()">
+      <option name="closed" value="true" />
+      <created>1774388564254</created>
+      <option name="number" value="00106" />
+      <option name="presentableId" value="LOCAL-00106" />
+      <option name="project" value="LOCAL" />
+      <updated>1774388564259</updated>
+    </task>
+    <option name="localTasksCounter" value="107" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -806,7 +805,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix LoginServlet to work with UserService class" />
     <MESSAGE value="Fix Optional error in UserService" />
     <MESSAGE value="Fixes during meeting" />
     <MESSAGE value="Update SQL statement in isValidInstitutionId()" />
@@ -831,7 +829,8 @@
     <MESSAGE value="fix Object reference names in User and UserRole, add extra getters for roleId, instId" />
     <MESSAGE value="Remove user lists from Role, add toString()" />
     <MESSAGE value="remove classes not needed (student, prof, dc)" />
-    <option name="LAST_COMMIT_MESSAGE" value="remove classes not needed (student, prof, dc)" />
+    <MESSAGE value="reconnect to proper schema, add getEmailsByInstId()" />
+    <option name="LAST_COMMIT_MESSAGE" value="reconnect to proper schema, add getEmailsByInstId()" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -3,13 +3,12 @@ package com.proctorhub.dao;
 import com.proctorhub.beans.User;
 import com.proctorhub.data.ConnectionPool;
 import com.proctorhub.data.MySQLConnection;
+import jdk.jpackage.internal.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,11 +24,37 @@ public class UserDao {
 
     private static final String GET_ALL_USERS = "SELECT * FROM user";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
+    private static final String GET_ALL_STUDENTS = "SELECT user.email, user.first_name, user.last_name, user.institution_id FROM user" +
+            "JOIN user_role ON user.institution_id = user_role.institution_id" +
+            "JOIN proctor_hub.role on user.role_id = role.role_id" +
+            "WHERE role.role_name = 'student'" +
+            "ORDER BY user.last_name DESC";
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
 
-    // displays display list of all users:
-    public List<User> getUsersByInstId(String instId){
+    // displays list of all users: can display list in JSP page
+    public List<User> getUsersByInstId() throws SQLException {
+        List<User> users = new ArrayList<>();
 
+        try(Connection connection = MySQLConnection.getInstance().getConnection();
+        Statement stmt = connection.createStatement()){
+
+            LOG.info("Connection successfully acquired from the pool!");
+
+            ResultSet rs = stmt.executeQuery(GET_ALL_USERS);
+
+            while(rs.next()){
+                User user = new User();
+                user.setUserId(rs.getInt("user_id"));
+                user.setEmail(rs.getString("email"));
+                user.setFirstName(rs.getString("first_name"));
+                user.setLastName(rs.getString("last_name"));
+                users.add(user);
+            }
+            LOG.info("Users list: {}", users);
+        } catch (SQLException e) {
+            LOG.error("SQL exception: ", e);
+        }
+        return users;
 
     }
 
