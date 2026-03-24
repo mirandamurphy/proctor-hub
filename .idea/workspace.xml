@@ -9,11 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update getter/setter and add toString()">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/UserRole.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/UserRole.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Remove user lists from Role, add toString()">
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/DisabilityCounselor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Profile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Role.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/beans/Student.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,7 +136,7 @@
     "database.data.extractors.current.export.id": "SQL-Insert-Multirow.sql.groovy",
     "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
     "datagrid.heatmap.switchedByDefault": "false",
-    "git-widget-placeholder": "refactor/update-user-role-pojo",
+    "git-widget-placeholder": "refactor/update-pojos",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
     "node.js.detected.package.eslint": "true",
@@ -391,23 +391,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="27594000" />
-    </task>
-    <task id="LOCAL-00054" summary="Clean up resources in isValidInstitutionId() to make sure they close properly">
-      <option name="closed" value="true" />
-      <created>1772645260787</created>
-      <option name="number" value="00054" />
-      <option name="presentableId" value="LOCAL-00054" />
-      <option name="project" value="LOCAL" />
-      <updated>1772645260787</updated>
-    </task>
-    <task id="LOCAL-00055" summary="Make methods not static to allow for easier Junit testing">
-      <option name="closed" value="true" />
-      <created>1772645595664</created>
-      <option name="number" value="00055" />
-      <option name="presentableId" value="LOCAL-00055" />
-      <option name="project" value="LOCAL" />
-      <updated>1772645595664</updated>
+      <workItem from="1774352545031" duration="28135000" />
     </task>
     <task id="LOCAL-00056" summary="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()">
       <option name="closed" value="true" />
@@ -785,7 +769,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774380736479</updated>
     </task>
-    <option name="localTasksCounter" value="103" />
+    <task id="LOCAL-00103" summary="fix Object reference names in User and UserRole, add extra getters for roleId, instId">
+      <option name="closed" value="true" />
+      <created>1774382496209</created>
+      <option name="number" value="00103" />
+      <option name="presentableId" value="LOCAL-00103" />
+      <option name="project" value="LOCAL" />
+      <updated>1774382496209</updated>
+    </task>
+    <task id="LOCAL-00104" summary="Remove user lists from Role, add toString()">
+      <option name="closed" value="true" />
+      <created>1774382624738</created>
+      <option name="number" value="00104" />
+      <option name="presentableId" value="LOCAL-00104" />
+      <option name="project" value="LOCAL" />
+      <updated>1774382624738</updated>
+    </task>
+    <option name="localTasksCounter" value="105" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -803,8 +803,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add UserService instance" />
-    <MESSAGE value="Clean up registration login in RegisterServlet and move to UserService class. Made flash messages more streamlined by retrieving messages" />
     <MESSAGE value="Add /WEB-INF/ to beginning to register.jsp servlet" />
     <MESSAGE value="Fix LoginServlet to work with UserService class" />
     <MESSAGE value="Fix Optional error in UserService" />
@@ -828,7 +826,9 @@
     <MESSAGE value="Add getters/setters" />
     <MESSAGE value="Add toString()" />
     <MESSAGE value="Update getter/setter and add toString()" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update getter/setter and add toString()" />
+    <MESSAGE value="fix Object reference names in User and UserRole, add extra getters for roleId, instId" />
+    <MESSAGE value="Remove user lists from Role, add toString()" />
+    <option name="LAST_COMMIT_MESSAGE" value="Remove user lists from Role, add toString()" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

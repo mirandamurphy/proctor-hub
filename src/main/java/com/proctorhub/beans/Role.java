@@ -1,7 +1,5 @@
 package com.proctorhub.beans;
 
-import java.util.List;
-
 /**
  * Role Entity
  * @author Miranda
