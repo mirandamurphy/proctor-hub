@@ -9,8 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add Logging for instId &amp; Email to RegisterServlet">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'">
+      <change beforePath="$PROJECT_DIR$/.idea/webContexts.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -351,23 +354,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="20031000" />
-    </task>
-    <task id="LOCAL-00047" summary="Verify if user has entered a valid institutionId at registration">
-      <option name="closed" value="true" />
-      <created>1772576080955</created>
-      <option name="number" value="00047" />
-      <option name="presentableId" value="LOCAL-00047" />
-      <option name="project" value="LOCAL" />
-      <updated>1772576080955</updated>
-    </task>
-    <task id="LOCAL-00048" summary="add createUser() to UserDao to add User to db upon registration">
-      <option name="closed" value="true" />
-      <created>1772582459453</created>
-      <option name="number" value="00048" />
-      <option name="presentableId" value="LOCAL-00048" />
-      <option name="project" value="LOCAL" />
-      <updated>1772582459453</updated>
+      <workItem from="1774352545031" duration="22092000" />
     </task>
     <task id="LOCAL-00049" summary="add new user to db after registration">
       <option name="closed" value="true" />
@@ -745,7 +732,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774374524113</updated>
     </task>
-    <option name="localTasksCounter" value="96" />
+    <task id="LOCAL-00096" summary="Add Logging for email &amp; emailToken to RegisterServlet">
+      <option name="closed" value="true" />
+      <created>1774374785045</created>
+      <option name="number" value="00096" />
+      <option name="presentableId" value="LOCAL-00096" />
+      <option name="project" value="LOCAL" />
+      <updated>1774374785045</updated>
+    </task>
+    <task id="LOCAL-00097" summary="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'">
+      <option name="closed" value="true" />
+      <created>1774375911506</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1774375911506</updated>
+    </task>
+    <option name="localTasksCounter" value="98" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -763,8 +766,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Update Javadoc" />
-    <MESSAGE value="Fix doesEmailExist() to only return true if email does exist in db, not if query executed" />
     <MESSAGE value="Remove DAO instances from User" />
     <MESSAGE value="Update UserRoleDao to use new UserRole constructor" />
     <MESSAGE value="Remove extra UserRole variable" />
@@ -788,7 +789,9 @@
     <MESSAGE value="Create two methods for generating secure, String auth tokens" />
     <MESSAGE value="Update RegisterServlet with generateEmailToken() and change datatype to String from int" />
     <MESSAGE value="Add Logging for instId &amp; Email to RegisterServlet" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add Logging for instId &amp; Email to RegisterServlet" />
+    <MESSAGE value="Add Logging for email &amp; emailToken to RegisterServlet" />
+    <MESSAGE value="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
