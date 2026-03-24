@@ -29,6 +29,10 @@ public class UserDao {
             "ORDER BY user.last_name DESC";
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
     private static final String CREATE_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
+    // TODO: DELEGATE VALIDATION
+    private static final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
+    private static final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
+    private static final String GET_USER_QUERY = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
 
     // displays filtered list of users by role
     public List<User> getUsersByRole(String roleName) throws SQLException {
@@ -96,12 +100,7 @@ public class UserDao {
         }
         return instIdToEmailMap;
     }
-    /**
-     * This method creates a new user record
-     *
-     * @param user
-     * @throws
-     */
+
     public void createUser(User user) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(CREATE_NEW_USER)) {
@@ -110,7 +109,7 @@ public class UserDao {
             stmt.setString(2, user.getPassword());
             stmt.setInt(3, user.getRole().getRoleId());
             stmt.setString(4, user.getUserRole().getInstId());
-            
+
             int rowCount = stmt.executeUpdate();
 
             if(rowCount > 0){
@@ -123,73 +122,63 @@ public class UserDao {
         }
     }
 
-    /**
-     * This method checks if the email entered at registration is already associated with another account
-     *
-     * @param email
-     * @return
-     * @throws DataAccessException
-     */
+    // TODO: Remove validation logic, delegate out
+  // checks if the email entered at registration is already associated with another account
+    public boolean doesEmailExist(String email) throws SQLException {
 
-    public boolean doesEmailExist(String email) throws DataAccessException {
-        final String VALIDATE_EMAIL_QUERY = "SELECT COUNT(*) FROM user WHERE email = ?";
-        try (Connection connection = MySQLConnection.getConnectionToDatabase();
-             PreparedStatement statement = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(VALIDATE_EMAIL_QUERY)) {
 
-            statement.setString(1, email);
+            stmt.setString(1, email);
 
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.next()) {
-                   return resultSet.getInt(1) > 0;
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                   return rs.getInt(1) > 0;
                 }
             }
             return false;
-        } catch (ClassNotFoundException | SQLException exception) {
-            throw new DataAccessException("Error accessing email column in user table", exception);
+        } catch (SQLException e) {
+            LOG.error("SQL Exception, error accessing email column in user table", e);
+
         }
     }
 
-    /**
-     * This method updates the verification status of a user account
-     *
-     * @param email
-     * @return
-     * @throws DataInsertException
-     */
+    // TODO: Remove validation logic, delegate out
+    // This method updates the verification status of a user account
+    public boolean verifyUserAccount(String email) throws SQLException {
 
-    public boolean verifyUserAccount(String email) throws DataInsertException {
-        final String VERIFY_USER_QUERY = "UPDATE user SET verified_status = 1 WHERE EMAIL = ?";
-        try (Connection connection = MySQLConnection.getConnectionToDatabase();
-             PreparedStatement statement = connection.prepareStatement(VERIFY_USER_QUERY)) {
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(VERIFY_USER_QUERY)) {
 
-            statement.setString(1, email);
+            stmt.setString(1, email);
 
-            int rowsAffected = statement.executeUpdate();
-            return rowsAffected > 0;
+            int rowCount = stmt.executeUpdate();
 
-        } catch (ClassNotFoundException | SQLException exception) {
-            throw new DataInsertException("Error updating user verified status", exception);
+            return rowCount > 0;
+
+        } catch (SQLException e) {
+           LOG.error("SQL Exception, Error updating user verified status", e);
         }
+        return false;
     }
 
-    public User getUserByEmail(String email) throws DataAccessException {
-        final String GET_USER_QUERY = "SELECT email, password , verified_status FROM user WHERE email = ? ";
-        try (Connection connection = MySQLConnection.getConnectionToDatabase();
-             PreparedStatement statement = connection.prepareStatement(GET_USER_QUERY)) {
-            statement.setString(1, email);
+    public User getUserByEmail(String email) throws SQLException {
 
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.next()) {
-                    User user = new User(
-                            resultSet.getString("email"),
-                            resultSet.getString("password"),
-                            resultSet.getInt("verified_status")
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(GET_USER_QUERY)) {
+            stmt.setString(1, email);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return new User(
+                            rs.getString("email"),
+                            rs.getString("password_hash"),
+                            rs.getBoolean("verified_status")
                     );
-                    return user;
                 }
             }
-        } catch (ClassNotFoundException | SQLException exception){
-            throw new DataAccessException("Error getting user by email", exception);
+        } catch (SQLException e){
+            LOG.error("SQL Exception, error getting user by email", e);
         }
         return null;
     }

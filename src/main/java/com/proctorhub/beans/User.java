@@ -27,6 +27,9 @@ public class User {
         this.verifiedStatus = false;
     }
 
+    public User(String email, String password, boolean verifiedStatus) {
+    }
+
 
     public int getUserId() {
         return userId;
