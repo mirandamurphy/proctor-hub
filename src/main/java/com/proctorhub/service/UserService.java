@@ -6,16 +6,18 @@ import com.proctorhub.beans.UserRole;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.exceptions.InvalidCredentialsException;
+import com.proctorhub.util.AuthService;
 import com.proctorhub.util.ValidationUtils;
 
 import java.util.Optional;
 
 /**
  * Decorator Pattern: Concrete Component
+ * Handles business logic for User
  * @author Miranda
  */
 
-public class UserService {
+public class UserService implements AuthService {
 
     private UserDao userDao = new UserDao();
     private UserRoleDao userRoleDao = new UserRoleDao();
@@ -68,6 +70,16 @@ public class UserService {
             }
         }
         return user;
+    }
+
+    @Override
+    public boolean authLogin(String email, String password) {
+        return false;
+    }
+
+    @Override
+    public boolean authRegistration(String instId, String email, String password, String confirmPassword) throws IllegalArgumentException {
+        return false;
     }
 }
 

@@ -9,8 +9,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Create Logger in AuthServiceDecorator">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="map out decorator pattern">
+      <change afterPath="$PROJECT_DIR$/proctorhub.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" afterDir="false" />
@@ -94,7 +98,7 @@
     <urls />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
     <option name="showPreview" value="true" />
   </component>
   <component name="ProjectColorInfo">{
@@ -131,6 +135,7 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit3",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "database.data.extractors.current.export.id": "SQL Updates",
     "git-widget-placeholder": "refactor/user-auth-decorator",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
@@ -142,7 +147,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -157,6 +162,7 @@
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\.idea" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test\jbcrypt" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system" />
@@ -303,9 +309,11 @@
   <component name="SQLScriptSettings">
     <option name="matrix">
       <map>
-        <entry key="MYSQL.CreateComplete" value="UseCompactDef=1" />
+        <entry key="MYSQL.CreateComplete" value="QualifyWithSchema=NEVER, IgnoreDefiner=1, CreateOrReplace=1, CreateIfNotExists=1, UseCompactDef=1" />
       </map>
     </option>
+    <option name="outputLayout" value="File per object by schema and database.groovy" />
+    <option name="outputPath" value="C:\Users\gator\Desktop\OOP Design Patterns\Group Project" />
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -347,23 +355,7 @@
       <workItem from="1772821283909" duration="25000" />
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
-      <workItem from="1774352545031" duration="1881000" />
-    </task>
-    <task id="LOCAL-00040" summary="Add RoleDao to allow for retrieval of role based on institution id pattern upon registration">
-      <option name="closed" value="true" />
-      <created>1772299410330</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1772299410330</updated>
-    </task>
-    <task id="LOCAL-00041" summary="Add inst_id data from CSV file to institution role table">
-      <option name="closed" value="true" />
-      <created>1772304668093</created>
-      <option name="number" value="00041" />
-      <option name="presentableId" value="LOCAL-00041" />
-      <option name="project" value="LOCAL" />
-      <updated>1772304668093</updated>
+      <workItem from="1774352545031" duration="10535000" />
     </task>
     <task id="LOCAL-00042" summary="Add InstitutionRole Bean to allow assignment of role based on institution id entered at registration">
       <option name="closed" value="true" />
@@ -741,7 +733,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774354363919</updated>
     </task>
-    <option name="localTasksCounter" value="89" />
+    <task id="LOCAL-00089" summary="change institutionId to instId">
+      <option name="closed" value="true" />
+      <created>1774354633817</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1774354633817</updated>
+    </task>
+    <task id="LOCAL-00090" summary="map out decorator pattern">
+      <option name="closed" value="true" />
+      <created>1774355883456</created>
+      <option name="number" value="00090" />
+      <option name="presentableId" value="LOCAL-00090" />
+      <option name="project" value="LOCAL" />
+      <updated>1774355883456</updated>
+    </task>
+    <option name="localTasksCounter" value="91" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -759,8 +767,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Make methods not static to allow for easier Junit testing" />
-    <MESSAGE value="Update addRoleToUser() to a more appropriate name based on action: getRoleByInstitutionId()" />
     <MESSAGE value="Add Optional&lt;UserRole&gt; to getRoleByInstitutionId() to avoid NullPointerException if there userRole returns 'empty'" />
     <MESSAGE value="Fix imports" />
     <MESSAGE value="Fix exception handling" />
@@ -784,7 +790,9 @@
     <MESSAGE value="Add double-check locking so it only locks 1x during creation instead of every time it is called" />
     <MESSAGE value="Add shutdownDataSource() to be called to close entire connection pool" />
     <MESSAGE value="Create Logger in AuthServiceDecorator" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create Logger in AuthServiceDecorator" />
+    <MESSAGE value="change institutionId to instId" />
+    <MESSAGE value="map out decorator pattern" />
+    <option name="LAST_COMMIT_MESSAGE" value="map out decorator pattern" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

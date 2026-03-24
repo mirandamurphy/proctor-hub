@@ -61,7 +61,7 @@ public class MySQLConnection implements ConnectionPool {
                 connection.close();
             }
         } catch (SQLException e) {
-            LOGGER.error("SQL Exception: ", e);
+            LOGGER.pherror("SQL Exception: ", e);
         }
     }
 

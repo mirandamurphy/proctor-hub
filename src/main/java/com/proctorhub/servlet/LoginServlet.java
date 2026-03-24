@@ -39,7 +39,7 @@ public class LoginServlet extends HttpServlet {
            session.setAttribute("user", user);
            // call dashboard.jsp
            resp.sendRedirect(req.getContextPath() + "/dashboard.jsp");
-        } catch (InvalidCredentialsException exception) {
+        } catch (IllegalArgumentException exception) {
            req.getSession().setAttribute("flash", exception.getMessage());
            req.getRequestDispatcher("/WEB-INF/views/bookings.jsp").forward(req, resp);
        }
