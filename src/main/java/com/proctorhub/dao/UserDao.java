@@ -56,7 +56,7 @@ public class UserDao {
             stmt.setString(3, user.getFirstName());
             stmt.setString(4, user.getLastName());
             stmt.setString(5, user.getPasswordHash());
-            stmt.setInt(6, user.getRole().getRoleId());
+            stmt.setInt(6, user.getUserRole().getRoleId());
 
             int rowCount = stmt.executeUpdate();
             return rowCount > 0; // return true if insert was successful
