@@ -9,9 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update register() in UserServiceFacade to insert hashed pswd into db">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add cache control back to dashboard.jsp">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/index.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -183,8 +184,8 @@
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\.idea" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\java\other" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp\assets" />
+      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\java\other" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test\jbcrypt" />
@@ -448,31 +449,7 @@
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
       <workItem from="1774456185578" duration="21849000" />
-      <workItem from="1774478226144" duration="973000" />
-    </task>
-    <task id="LOCAL-00101" summary="Add toString()">
-      <option name="closed" value="true" />
-      <created>1774380404731</created>
-      <option name="number" value="00101" />
-      <option name="presentableId" value="LOCAL-00101" />
-      <option name="project" value="LOCAL" />
-      <updated>1774380404731</updated>
-    </task>
-    <task id="LOCAL-00102" summary="Update getter/setter and add toString()">
-      <option name="closed" value="true" />
-      <created>1774380736479</created>
-      <option name="number" value="00102" />
-      <option name="presentableId" value="LOCAL-00102" />
-      <option name="project" value="LOCAL" />
-      <updated>1774380736479</updated>
-    </task>
-    <task id="LOCAL-00103" summary="fix Object reference names in User and UserRole, add extra getters for roleId, instId">
-      <option name="closed" value="true" />
-      <created>1774382496209</created>
-      <option name="number" value="00103" />
-      <option name="presentableId" value="LOCAL-00103" />
-      <option name="project" value="LOCAL" />
-      <updated>1774382496209</updated>
+      <workItem from="1774478226144" duration="2678000" />
     </task>
     <task id="LOCAL-00104" summary="Remove user lists from Role, add toString()">
       <option name="closed" value="true" />
@@ -842,7 +819,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774477069569</updated>
     </task>
-    <option name="localTasksCounter" value="150" />
+    <task id="LOCAL-00150" summary="add correct jsp mapping">
+      <option name="closed" value="true" />
+      <created>1774479216194</created>
+      <option name="number" value="00150" />
+      <option name="presentableId" value="LOCAL-00150" />
+      <option name="project" value="LOCAL" />
+      <updated>1774479216194</updated>
+    </task>
+    <task id="LOCAL-00151" summary="delete logout.jsp as it was redundant">
+      <option name="closed" value="true" />
+      <created>1774479492884</created>
+      <option name="number" value="00151" />
+      <option name="presentableId" value="LOCAL-00151" />
+      <option name="project" value="LOCAL" />
+      <updated>1774479492884</updated>
+    </task>
+    <task id="LOCAL-00152" summary="add cache control back to dashboard.jsp">
+      <option name="closed" value="true" />
+      <created>1774480152868</created>
+      <option name="number" value="00152" />
+      <option name="presentableId" value="LOCAL-00152" />
+      <option name="project" value="LOCAL" />
+      <updated>1774480152868</updated>
+    </task>
+    <option name="localTasksCounter" value="153" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -860,9 +861,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="update UserRoleDao, check if instId exists and get roleId" />
-    <MESSAGE value="add fname/lname input to register.jsp" />
-    <MESSAGE value="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId" />
     <MESSAGE value="change user verification_status to update on instId instead of email" />
     <MESSAGE value="created new method in UserService for to validate inputs" />
     <MESSAGE value="remove Role reference from User class to simplify, and only use UserRole" />
@@ -885,7 +883,10 @@
     <MESSAGE value="fix User constructor to insert proper values" />
     <MESSAGE value="add index.jsp to re-reroute launch to register.jsp" />
     <MESSAGE value="update register() in UserServiceFacade to insert hashed pswd into db" />
-    <option name="LAST_COMMIT_MESSAGE" value="update register() in UserServiceFacade to insert hashed pswd into db" />
+    <MESSAGE value="add correct jsp mapping" />
+    <MESSAGE value="delete logout.jsp as it was redundant" />
+    <MESSAGE value="add cache control back to dashboard.jsp" />
+    <option name="LAST_COMMIT_MESSAGE" value="add cache control back to dashboard.jsp" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

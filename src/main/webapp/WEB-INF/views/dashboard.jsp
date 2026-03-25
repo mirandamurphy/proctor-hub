@@ -23,7 +23,11 @@ Landing page for registered users
 </head>
 <body>
 
-}
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="<%= request.getContextPath() %>/" class="logo">Proctor Hub</a>
+    </div>
+</nav>
 
 <div class="container">
     <h2 class="addname">Dashboard</h2>
@@ -36,6 +40,5 @@ Landing page for registered users
     <p><a href="<%= request.getContextPath() %>/login">Please log in to access the dashboard</a></p>
 
 </div>
-
 </body>
 </html>
