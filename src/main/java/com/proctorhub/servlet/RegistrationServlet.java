@@ -1,8 +1,11 @@
 package com.proctorhub.servlet;
 
 
+import com.proctorhub.dao.UserDao;
+import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.service.UserService;
 import com.proctorhub.service.EmailService;
+import com.proctorhub.service.UserServiceFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,7 +20,16 @@ import javax.servlet.http.HttpServletResponse;
 public class RegistrationServlet extends HttpServlet {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationServlet.class);
+    private UserServiceFacade facade;
 
+    @Override
+    public void init(){
+        UserDao userDao = new UserDao();
+        UserRoleDao userRoleDao = new UserRoleDao();
+        UserService userService = new UserService(userDao, userRoleDao);
+        EmailService emailService = new EmailService();
+        facade = new UserServiceFacade(userService, emailService);
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -38,11 +50,9 @@ public class RegistrationServlet extends HttpServlet {
         LOGGER.info("Email: {}", email);
 
 
-        UserService userService = new UserService();
 
         try {
-            userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
-            String emailToken = EmailService.sendVerificationEmail(email);
+            String emailToken = facade.register(instId, email, firstName, lastName, password, confirmPassword);
             req.getSession().setAttribute("emailCode", emailToken);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);

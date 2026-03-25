@@ -9,11 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="finish adding tests for EmailService, all tests pass">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserServiceFacade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/EmailServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/EmailServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,9 +28,9 @@
         <option value="JUnit3 Test Class" />
         <option value="Exception" />
         <option value="Jsp File" />
-        <option value="Interface" />
         <option value="Class" />
         <option value="JUnit5 Test Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -128,6 +128,7 @@
     "JUnit.AuthTokenGeneratorTest.executor": "Coverage",
     "JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime.executor": "Run",
     "JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor": "Debug",
+    "JUnit.EmailServiceTest.executor": "Coverage",
     "JUnit.EmailServiceTest.sendVerificationEmail_validEmailShouldReturnToken.executor": "Coverage",
     "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
     "JUnit.ValidationUtilsTest.executor": "Coverage",
@@ -156,7 +157,7 @@
     "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
     "datagrid.heatmap.switchedByDefault": "false",
     "extract.method.default.visibility": "private",
-    "git-widget-placeholder": "refactor/facade",
+    "git-widget-placeholder": "#73 on refactor/facade",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
     "node.js.detected.package.eslint": "true",
@@ -446,15 +447,7 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="10941000" />
-    </task>
-    <task id="LOCAL-00091" summary="add new DDL">
-      <option name="closed" value="true" />
-      <created>1774363675004</created>
-      <option name="number" value="00091" />
-      <option name="presentableId" value="LOCAL-00091" />
-      <option name="project" value="LOCAL" />
-      <updated>1774363675004</updated>
+      <workItem from="1774456185578" duration="13005000" />
     </task>
     <task id="LOCAL-00092" summary="add new DDL">
       <option name="closed" value="true" />
@@ -840,7 +833,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774466900969</updated>
     </task>
-    <option name="localTasksCounter" value="140" />
+    <task id="LOCAL-00140" summary="finish adding tests for EmailService, all tests pass">
+      <option name="closed" value="true" />
+      <created>1774467256364</created>
+      <option name="number" value="00140" />
+      <option name="presentableId" value="LOCAL-00140" />
+      <option name="project" value="LOCAL" />
+      <updated>1774467256364</updated>
+    </task>
+    <option name="localTasksCounter" value="141" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -858,7 +859,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="change name of updateVerificationStatus()" />
     <MESSAGE value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
     <MESSAGE value="clean up UserDao methods" />
     <MESSAGE value="delete LoginDao and add to UserDao, update method name, logging" />
@@ -883,7 +883,8 @@
     <MESSAGE value="update regrex pattern to fix issue of allowing spaces before domain identified when running tests" />
     <MESSAGE value="update urlToken test to check if it is URL safe after test failed, test now passes" />
     <MESSAGE value="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests" />
+    <MESSAGE value="finish adding tests for EmailService, all tests pass" />
+    <option name="LAST_COMMIT_MESSAGE" value="finish adding tests for EmailService, all tests pass" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -900,6 +901,12 @@
     <select />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/exam_booking_system$EmailServiceTest_sendVerificationEmail_validEmailShouldReturnToken.ic" NAME="EmailServiceTest.sendVerificationEmail_validEmailShouldReturnToken Coverage Results" MODIFIED="1774467196674" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.proctorhub.service.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/exam_booking_system$EmailServiceTest.ic" NAME="EmailServiceTest Coverage Results" MODIFIED="1774467214513" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.proctorhub.service.*</FILTER>
+    </SUITE>
     <SUITE FILE_PATH="coverage/exam_booking_system$AuthTokenGeneratorTest.ic" NAME="AuthTokenGeneratorTest Coverage Results" MODIFIED="1774465971038" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>com.proctorhub.util.*</FILTER>
     </SUITE>

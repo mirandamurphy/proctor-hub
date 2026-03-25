@@ -17,13 +17,15 @@ public class UserServiceFacade {
         return userService.verifyLoginCredentials(email, password);
     }
 
-    public void register(String instId, String email, String firstName, String lastName,
+    public String register(String instId, String email, String firstName, String lastName,
                          String password, String confirmPassword){
         userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
         String passwordHash =  userService.hashPassword(password, password);
         userService.createNewUser(instId, email, firstName, lastName, password);
-        emailService.sendVerificationEmail(email);
+        return emailService.sendVerificationEmail(email);
     }
+
+
 
     public void verifyAccount(String instId, String enteredToken, String emailToken){
         userService.validateAccount(instId, enteredToken, emailToken);
