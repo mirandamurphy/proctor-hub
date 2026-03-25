@@ -9,8 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="clean up UserDao methods">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" beforeDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add update user pswd method">
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -393,55 +392,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="11058000" />
-    </task>
-    <task id="LOCAL-00068" summary="Remove extra UserRole variable">
-      <option name="closed" value="true" />
-      <created>1772650288959</created>
-      <option name="number" value="00068" />
-      <option name="presentableId" value="LOCAL-00068" />
-      <option name="project" value="LOCAL" />
-      <updated>1772650288959</updated>
-    </task>
-    <task id="LOCAL-00069" summary="Fix return statement">
-      <option name="closed" value="true" />
-      <created>1772650485753</created>
-      <option name="number" value="00069" />
-      <option name="presentableId" value="LOCAL-00069" />
-      <option name="project" value="LOCAL" />
-      <updated>1772650485753</updated>
-    </task>
-    <task id="LOCAL-00070" summary="Add UserService class to remove business logic out of UserDao and UserRoleDao">
-      <option name="closed" value="true" />
-      <created>1772650654158</created>
-      <option name="number" value="00070" />
-      <option name="presentableId" value="LOCAL-00070" />
-      <option name="project" value="LOCAL" />
-      <updated>1772650654158</updated>
-    </task>
-    <task id="LOCAL-00071" summary="Add UserService class to remove business logic out of UserDao and UserRoleDao">
-      <option name="closed" value="true" />
-      <created>1772650686219</created>
-      <option name="number" value="00071" />
-      <option name="presentableId" value="LOCAL-00071" />
-      <option name="project" value="LOCAL" />
-      <updated>1772650686219</updated>
-    </task>
-    <task id="LOCAL-00072" summary="Add UserService instance">
-      <option name="closed" value="true" />
-      <created>1772650829601</created>
-      <option name="number" value="00072" />
-      <option name="presentableId" value="LOCAL-00072" />
-      <option name="project" value="LOCAL" />
-      <updated>1772650829601</updated>
-    </task>
-    <task id="LOCAL-00073" summary="Clean up registration login in RegisterServlet and move to UserService class. Made flash messages more streamlined by retrieving messages">
-      <option name="closed" value="true" />
-      <created>1772652270342</created>
-      <option name="number" value="00073" />
-      <option name="presentableId" value="LOCAL-00073" />
-      <option name="project" value="LOCAL" />
-      <updated>1772652270342</updated>
+      <workItem from="1774386125452" duration="12227000" />
     </task>
     <task id="LOCAL-00074" summary="Add /WEB-INF/ to beginning to register.jsp servlet">
       <option name="closed" value="true" />
@@ -787,7 +738,55 @@
       <option name="project" value="LOCAL" />
       <updated>1774448548691</updated>
     </task>
-    <option name="localTasksCounter" value="117" />
+    <task id="LOCAL-00117" summary="delete LoginDao and add to UserDao, update method name, logging">
+      <option name="closed" value="true" />
+      <created>1774448999394</created>
+      <option name="number" value="00117" />
+      <option name="presentableId" value="LOCAL-00117" />
+      <option name="project" value="LOCAL" />
+      <updated>1774448999394</updated>
+    </task>
+    <task id="LOCAL-00118" summary="update comment on method">
+      <option name="closed" value="true" />
+      <created>1774449063815</created>
+      <option name="number" value="00118" />
+      <option name="presentableId" value="LOCAL-00118" />
+      <option name="project" value="LOCAL" />
+      <updated>1774449063815</updated>
+    </task>
+    <task id="LOCAL-00119" summary="update SQL query to password_hash">
+      <option name="closed" value="true" />
+      <created>1774449114979</created>
+      <option name="number" value="00119" />
+      <option name="presentableId" value="LOCAL-00119" />
+      <option name="project" value="LOCAL" />
+      <updated>1774449114979</updated>
+    </task>
+    <task id="LOCAL-00120" summary="update comments">
+      <option name="closed" value="true" />
+      <created>1774449249096</created>
+      <option name="number" value="00120" />
+      <option name="presentableId" value="LOCAL-00120" />
+      <option name="project" value="LOCAL" />
+      <updated>1774449249096</updated>
+    </task>
+    <task id="LOCAL-00121" summary="add fname, lname to insertNewUser() and SQL query">
+      <option name="closed" value="true" />
+      <created>1774449765580</created>
+      <option name="number" value="00121" />
+      <option name="presentableId" value="LOCAL-00121" />
+      <option name="project" value="LOCAL" />
+      <updated>1774449765580</updated>
+    </task>
+    <task id="LOCAL-00122" summary="add update user pswd method">
+      <option name="closed" value="true" />
+      <created>1774449969744</created>
+      <option name="number" value="00122" />
+      <option name="presentableId" value="LOCAL-00122" />
+      <option name="project" value="LOCAL" />
+      <updated>1774449969745</updated>
+    </task>
+    <option name="localTasksCounter" value="123" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -805,12 +804,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add new DDL" />
-    <MESSAGE value="Create two methods for generating secure, String auth tokens" />
-    <MESSAGE value="Update RegisterServlet with generateEmailToken() and change datatype to String from int" />
-    <MESSAGE value="Add Logging for instId &amp; Email to RegisterServlet" />
-    <MESSAGE value="Add Logging for email &amp; emailToken to RegisterServlet" />
-    <MESSAGE value="Update accountverification.jsp to match new email token method, make all 'Login' button text the same, update 'Register' button text to say 'Submit', update footer to say 'Proctor Hub', update page title to reflect its use 'Account Verification'" />
     <MESSAGE value="Update flash msg to display if invalid code entered" />
     <MESSAGE value="Add tests for AuthTokenGenerator" />
     <MESSAGE value="Add getters/setters" />
@@ -830,7 +823,13 @@
     <MESSAGE value="change name of updateVerificationStatus()" />
     <MESSAGE value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
     <MESSAGE value="clean up UserDao methods" />
-    <option name="LAST_COMMIT_MESSAGE" value="clean up UserDao methods" />
+    <MESSAGE value="delete LoginDao and add to UserDao, update method name, logging" />
+    <MESSAGE value="update comment on method" />
+    <MESSAGE value="update SQL query to password_hash" />
+    <MESSAGE value="update comments" />
+    <MESSAGE value="add fname, lname to insertNewUser() and SQL query" />
+    <MESSAGE value="add update user pswd method" />
+    <option name="LAST_COMMIT_MESSAGE" value="add update user pswd method" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

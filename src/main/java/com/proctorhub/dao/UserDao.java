@@ -22,16 +22,14 @@ public class UserDao {
 
     private static final Logger LOG = LoggerFactory.getLogger(UserDao.class);
 
+    // called during reg, inserts new user into database
+    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id, first_name, last_name) values (?, ?, ?, ?, ?, ?)";
     // called during reg, checks if email is already associated with an account
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
-    // called during reg, inserts new user into database
-    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id, first_name, last_name) values (?, ?, ?, ?)";
-    // called during account verification, updated status to verified
-    private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
-    // called during login, checks if credentials user entered are in the database
-    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password_hash = ?";
     //
     private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
+    // called during login, checks if credentials user entered are in the database
+    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password_hash = ?";
     // filters users by role, to display list in JSP pages
     private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.first_name, user.last_name, user.institution_id FROM user " +
             "JOIN user_role ON user.institution_id = user_role.institution_id " +
@@ -39,31 +37,15 @@ public class UserDao {
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
+    // called during account verification, updated status to verified
+    //TODO: change to where instId
+    private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
     private static final String UPDATE_USER_PSWD = "UPDATE user SET password_hash = ? WHERE institution_id = ?";
-
     private static final String DELETE_USER_BY_INST_ID = "DELETE FROM user WHERE institution_id = ?";
 
 
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
 
-
-    // called at registration and checks if email already exists in the database
-    public boolean doesEmailExist(String email) {
-
-        try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(DOES_EMAIL_EXIST)) {
-
-            stmt.setString(1, email);
-            try(ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getBoolean(1); // returns true if email exists in table
-                }
-            }
-        } catch (SQLException e) {
-            LOG.error("SQL Exception while checking if email exists ", e);
-        }
-        return false;
-    }
 
     // inserts a new user
     public boolean insertNewUser(User user) {
@@ -87,33 +69,22 @@ public class UserDao {
     }
 
 
-    // This method updates the verification status of a user account
-    public boolean updateVerificationStatus(String email) throws SQLException {
+    // called at registration and checks if email already exists in the database
+    public boolean doesEmailExist(String email) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
+             PreparedStatement stmt = connection.prepareStatement(DOES_EMAIL_EXIST)) {
 
-            logConnectionSuccessful();
             stmt.setString(1, email);
-            int rowCount = stmt.executeUpdate();
-            return rowCount > 0; // return true if update was successful
-
+            try(ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBoolean(1); // returns true if email exists in table
+                }
+            }
         } catch (SQLException e) {
-           LOG.error("SQL Exception while updating user verification status ", e);
+            LOG.error("SQL Exception while checking if email exists ", e);
         }
         return false;
-    }
-
-    public boolean updateUserPswd(String newPassword, String instId){
-        try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_PSWD) {
-
-                 stmt.setString(1, newPassword);
-                 stmt.setString(2, instId);
-                 stmt.execute();
-        } catch (SQLException e) {
-            LOG.error("SQL Exception while updating user password ", e);
-        }
     }
 
     public User getUserByEmail(String email) throws SQLException {
@@ -138,6 +109,7 @@ public class UserDao {
         }
         return null;
     }
+
 
     // called during login, checks if credentials user entered are in the database
     public boolean doLoginCredentialsExist(String email, String password){
@@ -216,6 +188,35 @@ public class UserDao {
         return instIdToEmailMap;
     }
 
+    // This method updates the verification status of a user account
+    public boolean updateVerificationStatus(String email) throws SQLException {
+
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
+
+            logConnectionSuccessful();
+            stmt.setString(1, email);
+            int rowCount = stmt.executeUpdate();
+            return rowCount > 0; // return true if update was successful
+
+        } catch (SQLException e) {
+           LOG.error("SQL Exception while updating user verification status ", e);
+        }
+        return false;
+    }
+
+    public void updateUserPswd(String newPassword, String instId){
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_PSWD)){
+
+                 stmt.setString(1, newPassword);
+                 stmt.setString(2, instId);
+                 stmt.execute();
+        } catch (SQLException e) {
+            LOG.error("SQL Exception while updating user password ", e);
+        }
+    }
+
     public void deleteUserByInstId(String instId){
         try(Connection connection = MySQLConnection.getInstance().getConnection();
         PreparedStatement stmt = connection.prepareStatement(DELETE_USER_BY_INST_ID)) {
@@ -228,8 +229,6 @@ public class UserDao {
             LOG.error("SQL exception while deleting user ", e);
         }
     }
-
-
 
     private static void logConnectionSuccessful() {
         LOG.info("Connection successfully acquired from the pool!");
