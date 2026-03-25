@@ -25,13 +25,10 @@ public class AuthTokenGenerator {
         }
 
         // generates a smaller String token that user can input to validate email/account
-        // prints token to Logs
         public static String generateEmailToken(){
             byte[] randomBytes = new byte[4];
             secureRandom.nextBytes(randomBytes);
-            String emailToken = base64Encoder.encodeToString(randomBytes);
-            LOGGER.info("Email Token: {}", emailToken);
-            return emailToken;
+            return base64Encoder.encodeToString(randomBytes);
         }
     }
 

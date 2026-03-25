@@ -28,6 +28,11 @@ public class UserService implements AuthService {
         this.userRoleDao = userRoleDao;
     }
 
+    public UserService() {
+
+    }
+
+
     private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
         if(!userRoleDao.doesInstIdExist(instId)){
             LOGGER.warn("Registration attempt with invalid inst id");

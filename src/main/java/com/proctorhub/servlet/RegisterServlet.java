@@ -3,6 +3,7 @@ package com.proctorhub.servlet;
 
 import com.proctorhub.service.UserService;
 import com.proctorhub.util.AuthTokenGenerator;
+import com.proctorhub.util.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,7 +43,7 @@ public class RegisterServlet extends HttpServlet {
 
         try {
             userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
-            String emailToken = AuthTokenGenerator.generateEmailToken();
+            String emailToken = EmailService.sendVerificationEmail(email);
             req.getSession().setAttribute("emailCode", emailToken);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);
