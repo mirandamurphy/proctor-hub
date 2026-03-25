@@ -23,13 +23,10 @@ public class ActVerificationServlet extends HttpServlet {
 
     @Override
     public void init(){
-        // bottom data layer
         UserDao userDao = new UserDao();
         UserRoleDao userRoleDao = new UserRoleDao();
-        // middle service layer
         UserService userService = new UserService(userDao, userRoleDao);
         EmailService emailService = new EmailService();
-        // top layer
         facade = new UserServiceFacade(userService, emailService);
     }
 

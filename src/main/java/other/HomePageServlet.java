@@ -1,4 +1,4 @@
-package com.proctorhub.servlet;
+package other;
 
 import java.io.IOException;
 
@@ -7,8 +7,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
-import other.DataStore;
 
 @WebServlet(urlPatterns = {"/home"})
 public class HomePageServlet extends HttpServlet {
@@ -23,6 +21,6 @@ public class HomePageServlet extends HttpServlet {
             req.getSession().removeAttribute("flash");
         }
 
-        req.getRequestDispatcher("/WEB-INF/views/home.jsp").forward(req, resp);
+        req.getRequestDispatcher("/WEB-INF/views/old-home.jsp").forward(req, resp);
     }
 }

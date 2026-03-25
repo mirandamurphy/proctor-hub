@@ -15,9 +15,8 @@
 
     <%
         // Check if user is logged in
-        String username = (String) session.getAttribute("username");
-        if (username == null) {
-
+        String email = (String) session.getAttribute("email");
+        if (email == null) {
     %>
 
     <!--Login Form-->
@@ -45,7 +44,7 @@
     <!--Logout Form-->
     <!-- we could change this to display first name?-->
 
-    <form class="form-loutout" method="post" action="logout.jsp">
+    <form class="form-loutout" method="post" action="../../webapp/WEB-INF/views/logout.jsp">
         <h2 class="addname"> Welcome, <%= username%> to Proctor Hub!</h2>
         <button class="button btn-primary" type="submit">Logout</button>
     </form>

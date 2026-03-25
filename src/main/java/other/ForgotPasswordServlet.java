@@ -1,6 +1,4 @@
-package com.proctorhub.servlet;
-
-import other.DataStore;
+package other;
 
 import java.io.IOException;
 

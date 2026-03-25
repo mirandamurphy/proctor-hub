@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>Proctor Hub - Account Settings</title>
-  <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
+  <link rel="stylesheet" href="<%= request.getContextPath() %>/other/style.css" />
 </head>
 <body class="auth account">
   <nav class="navbar">

@@ -1,13 +1,13 @@
 <%--
   Logout page
 --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+         pageEncoding="ISO-8859-1"%>
 <%
-    // Remove username from session and redirect to home.jsp to allow for login again
-
-    // Called when every logout button is clicked
-    session.removeAttribute("username");
-    response.sendRedirect("index.jsp");
-
+    // Invalidate the session and redirect to login.jsp
+    session.invalidate();
+    session.removeAttribute("email");
+    response.sendRedirect("login.jsp");
 %>
+

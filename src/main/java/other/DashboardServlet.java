@@ -5,7 +5,7 @@ import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 
-@WebServlet(urlPatterns = "/welcome")
+@WebServlet(urlPatterns = "/dashboard")
 @ServletSecurity(
         value = @HttpConstraint(rolesAllowed = {"admin", "disability_counselor", "professor", "student"})
 )

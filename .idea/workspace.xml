@@ -9,11 +9,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="finish adding tests for EmailService, all tests pass">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserServiceFacade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="fix redirect if failed login to send back to login page not to dashboard">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ForgotPasswordServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/ForgotPasswordServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/HomePageServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/HomePageServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/DashboardServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accounts.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/accounts.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/bookings.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/bookings.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/forgot.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/forgot.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/home.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/old-home.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/logout.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/logout.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/reset.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/reset.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +44,7 @@
         <option value="Class" />
         <option value="JUnit5 Test Class" />
         <option value="Interface" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -160,6 +174,7 @@
     "git-widget-placeholder": "#73 on refactor/facade",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
+    "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -184,10 +199,10 @@
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\java\other" />
+      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp\assets" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test\jbcrypt" />
-      <recent name="C:\Users\gator\IdeaProjects\exam-booking-system" />
     </key>
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -447,31 +462,7 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="13005000" />
-    </task>
-    <task id="LOCAL-00092" summary="add new DDL">
-      <option name="closed" value="true" />
-      <created>1774363951023</created>
-      <option name="number" value="00092" />
-      <option name="presentableId" value="LOCAL-00092" />
-      <option name="project" value="LOCAL" />
-      <updated>1774363951023</updated>
-    </task>
-    <task id="LOCAL-00093" summary="Create two methods for generating secure, String auth tokens">
-      <option name="closed" value="true" />
-      <created>1774374256835</created>
-      <option name="number" value="00093" />
-      <option name="presentableId" value="LOCAL-00093" />
-      <option name="project" value="LOCAL" />
-      <updated>1774374256835</updated>
-    </task>
-    <task id="LOCAL-00094" summary="Update RegisterServlet with generateEmailToken() and change datatype to String from int">
-      <option name="closed" value="true" />
-      <created>1774374383036</created>
-      <option name="number" value="00094" />
-      <option name="presentableId" value="LOCAL-00094" />
-      <option name="project" value="LOCAL" />
-      <updated>1774374383036</updated>
+      <workItem from="1774456185578" duration="16590000" />
     </task>
     <task id="LOCAL-00095" summary="Add Logging for instId &amp; Email to RegisterServlet">
       <option name="closed" value="true" />
@@ -841,7 +832,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774467256364</updated>
     </task>
-    <option name="localTasksCounter" value="141" />
+    <task id="LOCAL-00141" summary="implement facade in ActVerificationServlet">
+      <option name="closed" value="true" />
+      <created>1774469281003</created>
+      <option name="number" value="00141" />
+      <option name="presentableId" value="LOCAL-00141" />
+      <option name="project" value="LOCAL" />
+      <updated>1774469281003</updated>
+    </task>
+    <task id="LOCAL-00142" summary="implement facade in RegistrationServlet">
+      <option name="closed" value="true" />
+      <created>1774469535838</created>
+      <option name="number" value="00142" />
+      <option name="presentableId" value="LOCAL-00142" />
+      <option name="project" value="LOCAL" />
+      <updated>1774469535838</updated>
+    </task>
+    <task id="LOCAL-00143" summary="fix redirect if failed login to send back to login page not to dashboard">
+      <option name="closed" value="true" />
+      <created>1774470108888</created>
+      <option name="number" value="00143" />
+      <option name="presentableId" value="LOCAL-00143" />
+      <option name="project" value="LOCAL" />
+      <updated>1774470108888</updated>
+    </task>
+    <option name="localTasksCounter" value="144" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -859,9 +874,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
-    <MESSAGE value="clean up UserDao methods" />
-    <MESSAGE value="delete LoginDao and add to UserDao, update method name, logging" />
     <MESSAGE value="update comment on method" />
     <MESSAGE value="update SQL query to password_hash" />
     <MESSAGE value="update comments" />
@@ -884,7 +896,10 @@
     <MESSAGE value="update urlToken test to check if it is URL safe after test failed, test now passes" />
     <MESSAGE value="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests" />
     <MESSAGE value="finish adding tests for EmailService, all tests pass" />
-    <option name="LAST_COMMIT_MESSAGE" value="finish adding tests for EmailService, all tests pass" />
+    <MESSAGE value="implement facade in ActVerificationServlet" />
+    <MESSAGE value="implement facade in RegistrationServlet" />
+    <MESSAGE value="fix redirect if failed login to send back to login page not to dashboard" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix redirect if failed login to send back to login page not to dashboard" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

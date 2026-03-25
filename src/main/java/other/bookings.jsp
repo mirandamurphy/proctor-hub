@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>Proctor Hub - My Bookings</title>
-  <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
+  <link rel="stylesheet" href="<%= request.getContextPath() %>/other/style.css" />
 </head>
 
 <body>

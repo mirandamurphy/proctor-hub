@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>Account Verification</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/other/style.css" />
 </head>
 <body class="user-authentication">
 <nav class="navbar">
