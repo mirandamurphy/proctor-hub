@@ -9,10 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add tests for ValidationUtils">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update regrex pattern to fix issue of allowing spaces before domain identified when running tests">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/AuthTokenGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/AuthTokenGeneratorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -124,6 +123,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AuthTokenGeneratorTest.executor": "Coverage",
     "JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime.executor": "Run",
     "JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor": "Debug",
     "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
@@ -208,7 +208,22 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.ValidationUtilsTest">
+  <component name="RunManager" selected="JUnit.AuthTokenGeneratorTest">
+    <configuration name="AuthTokenGeneratorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="proctor-hub" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.proctorhub.util.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.AuthTokenGeneratorTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
@@ -252,22 +267,6 @@
       <option name="PACKAGE_NAME" value="com.proctorhub.util" />
       <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
       <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ValidationUtilsTest.emailTestUsingRegex" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="proctor-hub" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="data.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
-      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
-      <option name="METHOD_NAME" value="emailTestUsingRegex" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -376,20 +375,20 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.AuthTokenGeneratorTest" />
       <item itemvalue="JUnit.ValidationUtilsTest" />
       <item itemvalue="JUnit.ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue" />
       <item itemvalue="JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime" />
       <item itemvalue="JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString" />
-      <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
       <item itemvalue="Tomcat Server.Tomcat 9.0.115" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.AuthTokenGeneratorTest" />
         <item itemvalue="JUnit.ValidationUtilsTest" />
         <item itemvalue="JUnit.ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue" />
         <item itemvalue="JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime" />
         <item itemvalue="JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString" />
-        <item itemvalue="JUnit.ValidationUtilsTest.emailTestUsingRegex" />
       </list>
     </recent_temporary>
   </component>
@@ -444,15 +443,7 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="9066000" />
-    </task>
-    <task id="LOCAL-00088" summary="Create Logger in AuthServiceDecorator">
-      <option name="closed" value="true" />
-      <created>1774354363917</created>
-      <option name="number" value="00088" />
-      <option name="presentableId" value="LOCAL-00088" />
-      <option name="project" value="LOCAL" />
-      <updated>1774354363919</updated>
+      <workItem from="1774456185578" duration="9721000" />
     </task>
     <task id="LOCAL-00089" summary="change institutionId to instId">
       <option name="closed" value="true" />
@@ -838,7 +829,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774465010652</updated>
     </task>
-    <option name="localTasksCounter" value="137" />
+    <task id="LOCAL-00137" summary="update regrex pattern to fix issue of allowing spaces before domain identified when running tests">
+      <option name="closed" value="true" />
+      <created>1774465329943</created>
+      <option name="number" value="00137" />
+      <option name="presentableId" value="LOCAL-00137" />
+      <option name="project" value="LOCAL" />
+      <updated>1774465329943</updated>
+    </task>
+    <option name="localTasksCounter" value="138" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -856,7 +855,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fix return on doesEmailExist()" />
     <MESSAGE value="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row" />
     <MESSAGE value="update logging for doesEmailExist() in UserDao to produce a better error msg" />
     <MESSAGE value="change name of updateVerificationStatus()" />
@@ -881,7 +879,8 @@
     <MESSAGE value="implement UserService in AccountVerification servlet" />
     <MESSAGE value="refactor login validation methods" />
     <MESSAGE value="add tests for ValidationUtils" />
-    <option name="LAST_COMMIT_MESSAGE" value="add tests for ValidationUtils" />
+    <MESSAGE value="update regrex pattern to fix issue of allowing spaces before domain identified when running tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="update regrex pattern to fix issue of allowing spaces before domain identified when running tests" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -896,5 +895,13 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/exam_booking_system$AuthTokenGeneratorTest.ic" NAME="AuthTokenGeneratorTest Coverage Results" MODIFIED="1774465428362" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.proctorhub.util.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/exam_booking_system$ValidationUtilsTest.ic" NAME="ValidationUtilsTest Coverage Results" MODIFIED="1774465288055" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.proctorhub.util.*</FILTER>
+    </SUITE>
   </component>
 </project>
