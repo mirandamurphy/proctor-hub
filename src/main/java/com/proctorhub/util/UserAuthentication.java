@@ -36,7 +36,7 @@ public class UserAuthentication implements AuthService {
         User user = userDao.getUserByEmail(email);
 
         if (user.getVerifiedStatus()) {
-            if (!BCrypt.checkpw(password, user.getPassword())) {
+            if (!BCrypt.checkpw(password, user.getPasswordHash())) {
                 throw new InvalidCredentialsException("Invalid password");
             }
         }

@@ -28,7 +28,7 @@ public class UserDao {
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
-    private static final String CREATE_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
+    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
     // TODO: DELEGATE VALIDATION
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
     private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
@@ -103,25 +103,22 @@ public class UserDao {
         return instIdToEmailMap;
     }
 
-    public void createUser(User user) {
+    public boolean insertNewUser(User user) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(CREATE_NEW_USER)) {
+             PreparedStatement stmt = connection.prepareStatement(INSERT_NEW_USER)) {
 
             stmt.setString(1, user.getEmail());
-            stmt.setString(2, user.getPassword());
+            stmt.setString(2, user.getPasswordHash());
             stmt.setInt(3, user.getRole().getRoleId());
             stmt.setString(4, user.getUserRole().getInstId());
 
             int rowCount = stmt.executeUpdate();
+            return rowCount > 0; // return true if insert was successful
 
-            if(rowCount > 0){
-                LOG.info("User record successfully inserted!");
-            } else {
-                LOG.error("No rows were affected, new User record not inserted successfully");
-            }
         } catch (SQLException e) {
             LOG.error("SQL Exception while inserting user ", e);
         }
+        return false; 
     }
 
   // called at registration and checks if email already exists in the database
