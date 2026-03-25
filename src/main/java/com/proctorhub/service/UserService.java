@@ -1,12 +1,9 @@
 package com.proctorhub.service;
 
 import com.proctorhub.BCrypt.BCrypt;
-import com.proctorhub.model.Role;
 import com.proctorhub.model.User;
-import com.proctorhub.model.UserRole;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
-import com.proctorhub.util.AuthService;
 import com.proctorhub.util.ValidationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,8 +16,8 @@ import java.util.Objects;
  * @author Miranda
  */
 
-public class UserService implements AuthService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserDao.class);
+public class UserService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserService.class);
 
     private UserDao userDao;
     private UserRoleDao userRoleDao;
@@ -31,9 +28,7 @@ public class UserService implements AuthService {
     }
 
     public UserService() {
-
     }
-
 
     private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
         if(!userRoleDao.doesInstIdExist(instId)){
@@ -99,30 +94,24 @@ public class UserService implements AuthService {
         userDao.updateVerificationStatus(instId);
     }
 
-    public User verifyLoginCredentials(String email, String password) throws InvalidCredentialsException {
-
+    public User verifyLoginCredentials(String email, String enteredPassword){
         if (!userDao.doesEmailExist(email)) {
-            throw new InvalidCredentialsException("Invalid email");
+            LOGGER.warn("Login attempt with email that does not exist in system");
+            throw new IllegalArgumentException("Email does not exist in system");
         }
+    User user = userDao.getUserByEmail(email);
+    String passwordHash = user.getPasswordHash();
 
-        User user = userDao.getUserByEmail(email);
-
-        if (user.getVerifiedStatus()) {
-            if (!BCrypt.checkpw(password, user.getPasswordHash())) {
-                throw new InvalidCredentialsException("Invalid password");
-            }
-        }
-        return user;
+    if(!BCrypt.checkpw(enteredPassword, passwordHash)) {
+        LOGGER.warn("Attempted login with passwords that do not match");
+        throw new IllegalArgumentException("Invalid password");
     }
 
-    @Override
-    public boolean authLogin(String email, String password) {
-        return false;
+    if(!user.getVerifiedStatus()) {
+        LOGGER.warn("Attempted login with an account that is not verified");
+        throw new IllegalArgumentException("Account is not verified. Please verify account by email.");
     }
-
-    @Override
-    public boolean authRegistration(String instId, String email, String password, String confirmPassword) throws IllegalArgumentException {
-        return false;
+    return user;
     }
 }
 

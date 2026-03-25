@@ -1,6 +1,5 @@
 package com.proctorhub.servlet;
 import com.proctorhub.model.User;
-import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.service.UserService;
 
 import java.io.IOException;
