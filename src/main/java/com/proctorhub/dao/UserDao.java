@@ -87,7 +87,7 @@ public class UserDao {
         return false;
     }
 
-    public User getUserByEmail(String email) throws SQLException {
+    public User getUserByEmail(String email) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(GET_USER_BY_EMAIL)) {
@@ -189,7 +189,7 @@ public class UserDao {
     }
 
     // This method updates the verification status of a user account
-    public boolean updateVerificationStatus(String email) throws SQLException {
+    public boolean updateVerificationStatus(String email) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
