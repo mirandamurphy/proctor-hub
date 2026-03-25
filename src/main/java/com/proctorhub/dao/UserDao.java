@@ -104,6 +104,18 @@ public class UserDao {
         return false;
     }
 
+    public boolean updateUserPswd(String newPassword, String instId){
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_PSWD) {
+
+                 stmt.setString(1, newPassword);
+                 stmt.setString(2, instId);
+                 stmt.execute();
+        } catch (SQLException e) {
+            LOG.error("SQL Exception while updating user password ", e);
+        }
+    }
+
     public User getUserByEmail(String email) throws SQLException {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
