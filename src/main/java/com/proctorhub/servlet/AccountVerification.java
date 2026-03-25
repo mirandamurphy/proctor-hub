@@ -27,9 +27,9 @@ public class AccountVerification extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String enteredEmailToken = req.getSession().getAttribute("enteredEmailToken").toString();
 
-
         String emailToken = req.getSession().getAttribute("emailToken").toString();
         String email = req.getSession().getAttribute("email").toString();
+        String instId = req.getSession().getAttribute("instId").toString();
 
         LOG.info("Email: {} Email Token: {}", email, emailToken);
 
@@ -37,13 +37,13 @@ public class AccountVerification extends HttpServlet {
 
         if(Objects.equals(enteredEmailToken, emailToken)){
             LOG.info("[EMAIL TOKENS MATCH]: Email: {} Email Token: {} ", email, emailToken);
-            userDao.updateVerificationStatus(email);
-            LOG.info("Verifying user with email: {}", email);
+            userDao.updateVerificationStatus(instId);
+            LOG.info("Verifying user with instId: {} and email: {} ", instId, email);
             resp.sendRedirect(req.getContextPath() + "/login");
             LOG.info("[REDIRECT] to LoginServlet");
         } else {
             String displayMessage = "Invalid code";
-            req.getSession().setAttribute("flash", displayMessage);
+            req.getSession().setAttribute("displayMsg", displayMessage);
             // TODO: something to generate new email token, button to click maybe?
             // String newEmailToken = AuthTokenGenerator.generateEmailToken();
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);

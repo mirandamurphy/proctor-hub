@@ -18,9 +18,9 @@
         <h1>Enter verification code</h1>
     </header>
 
-    <% String flash = (String) request.getAttribute("displayMsg");
-        if (flash != null) { %>
-    <div class="displayMsg"><%= flash %></div>
+    <% String displayMsg = (String) request.getAttribute("displayMsg");
+        if (displayMsg != null) { %>
+    <div class="displayMsg"><%= displayMsg %></div>
     <% } %>
 
     <form method="post" action="<%= request.getContextPath() %>/account-verification" class="card">
@@ -30,6 +30,7 @@
                        placeholder="We've sent a confirmation code to your email. Enter the code below to verify your account" required />
             </label>
             <input type="hidden" name="email" value="<%= session.getAttribute("email") %>" />
+            <input type="hidden" name="instId" value="<%= session.getAttribute("instId") %>" />
         </div>
         <button type="submit">Confirm</button>
     </form>

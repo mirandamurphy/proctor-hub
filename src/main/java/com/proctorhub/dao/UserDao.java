@@ -38,8 +38,7 @@ public class UserDao {
             "ORDER BY user.last_name DESC";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
     // called during account verification, updated status to verified
-    //TODO: change to where instId
-    private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
+    private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE institution_id = ?";
     private static final String UPDATE_USER_PSWD = "UPDATE user SET password_hash = ? WHERE institution_id = ?";
     private static final String DELETE_USER_BY_INST_ID = "DELETE FROM user WHERE institution_id = ?";
 
@@ -189,18 +188,18 @@ public class UserDao {
     }
 
     // This method updates the verification status of a user account
-    public boolean updateVerificationStatus(String email) {
+    public boolean updateVerificationStatus(String instId) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
 
             logConnectionSuccessful();
-            stmt.setString(1, email);
+            stmt.setString(1, instId);
             int rowCount = stmt.executeUpdate();
             return rowCount > 0; // return true if update was successful
 
         } catch (SQLException e) {
-           LOG.error("SQL Exception while updating user verification status ", e);
+           LOG.error("SQL Exception while updating user verification status by inst id : {} ", instId, e);
         }
         return false;
     }

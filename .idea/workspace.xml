@@ -9,10 +9,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update UserRoleDao, check if instId exists and get roleId">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId">
+      <change beforePath="$PROJECT_DIR$/.idea/webContexts.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -405,23 +407,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="16076000" />
-    </task>
-    <task id="LOCAL-00077" summary="Fix Optional error in UserService">
-      <option name="closed" value="true" />
-      <created>1772715364220</created>
-      <option name="number" value="00077" />
-      <option name="presentableId" value="LOCAL-00077" />
-      <option name="project" value="LOCAL" />
-      <updated>1772715364222</updated>
-    </task>
-    <task id="LOCAL-00078" summary="Fix Optional error in UserService">
-      <option name="closed" value="true" />
-      <created>1772715640998</created>
-      <option name="number" value="00078" />
-      <option name="presentableId" value="LOCAL-00078" />
-      <option name="project" value="LOCAL" />
-      <updated>1772715640998</updated>
+      <workItem from="1774386125452" duration="17201000" />
     </task>
     <task id="LOCAL-00079" summary="Fix Optional error in UserService">
       <option name="closed" value="true" />
@@ -799,7 +785,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774453001176</updated>
     </task>
-    <option name="localTasksCounter" value="126" />
+    <task id="LOCAL-00126" summary="add fname/lname input to register.jsp">
+      <option name="closed" value="true" />
+      <created>1774454033042</created>
+      <option name="number" value="00126" />
+      <option name="presentableId" value="LOCAL-00126" />
+      <option name="project" value="LOCAL" />
+      <updated>1774454033042</updated>
+    </task>
+    <task id="LOCAL-00127" summary="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId">
+      <option name="closed" value="true" />
+      <created>1774454854001</created>
+      <option name="number" value="00127" />
+      <option name="presentableId" value="LOCAL-00127" />
+      <option name="project" value="LOCAL" />
+      <updated>1774454854002</updated>
+    </task>
+    <option name="localTasksCounter" value="128" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -817,8 +819,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add getters/setters" />
-    <MESSAGE value="Add toString()" />
     <MESSAGE value="Update getter/setter and add toString()" />
     <MESSAGE value="fix Object reference names in User and UserRole, add extra getters for roleId, instId" />
     <MESSAGE value="Remove user lists from Role, add toString()" />
@@ -842,7 +842,9 @@
     <MESSAGE value="add update user pswd method" />
     <MESSAGE value="update order of methods" />
     <MESSAGE value="update UserRoleDao, check if instId exists and get roleId" />
-    <option name="LAST_COMMIT_MESSAGE" value="update UserRoleDao, check if instId exists and get roleId" />
+    <MESSAGE value="add fname/lname input to register.jsp" />
+    <MESSAGE value="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
