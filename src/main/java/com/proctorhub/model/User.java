@@ -1,7 +1,5 @@
 package com.proctorhub.model;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * User Entity
@@ -33,12 +31,18 @@ public class User {
         this.verifiedStatus = false;
     }
 
-    public User(String email, String firstName, String lastName, String passwordHash) {
+//    public User(String email, String firstName, String lastName, String passwordHash) {
+//        this.email = email;
+//        this.firstName = firstName;
+//        this.lastName = lastName;
+//        this.passwordHash = passwordHash;
+//        this.verifiedStatus = false;
+//    }
+
+    public User(String email, String passwordHash, boolean verifiedStatus) {
         this.email = email;
-        this.firstName = firstName;
-        this.lastName = lastName;
         this.passwordHash = passwordHash;
-        this.verifiedStatus = false;
+        this.verifiedStatus = verifiedStatus;
     }
 
     public int getUserId() {

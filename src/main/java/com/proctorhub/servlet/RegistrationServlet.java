@@ -53,7 +53,8 @@ public class RegistrationServlet extends HttpServlet {
 
         try {
             String emailToken = facade.register(instId, email, firstName, lastName, password, confirmPassword);
-            req.getSession().setAttribute("emailCode", emailToken);
+            req.getSession().setAttribute("emailToken", emailToken);
+            LOGGER.info("Email token session attribute set to {}",  emailToken);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);
 

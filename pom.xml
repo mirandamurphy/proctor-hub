@@ -10,7 +10,7 @@
     <packaging>war</packaging>
 
     <name>Proctor Hub</name>
-    <description>Minimal exam booking webapp using Servlets/JSP</description>
+    <description>Exam booking web application for students, professors, and disability counsellors</description>
 
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>

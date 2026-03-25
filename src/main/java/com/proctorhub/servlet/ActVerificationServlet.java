@@ -39,14 +39,19 @@ public class ActVerificationServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
         String enteredEmailToken = req.getParameter("enteredEmailToken");
+        LOGGER.info("Email token entered from form {}", enteredEmailToken);
         String emailToken = req.getSession().getAttribute("emailToken").toString();
+        LOGGER.info("Email token from session attribute {}",  emailToken);
         String email = req.getSession().getAttribute("email").toString();
+        LOGGER.info("Email from session attribute {}",  email);
         String instId = req.getSession().getAttribute("instId").toString();
+        LOGGER.info("InstId from session attribute {}",  instId);
 
-        LOGGER.info("Email: {} Email Token: {}", email, emailToken);
+        LOGGER.info("Email: {} Token emailed to User: {} Token user entered in form: {}", email, emailToken, enteredEmailToken);
 
         try{
             facade.verifyAccount(instId, enteredEmailToken, emailToken);
+            LOGGER.info("InstId: {} Entered Email Token: {} Email Token Sent to User: {} ", email, enteredEmailToken, emailToken);
             resp.sendRedirect(req.getContextPath() + "/login");
         } catch (IllegalArgumentException e) {
             LOGGER.error("IllegalArgumentException: ", e);
