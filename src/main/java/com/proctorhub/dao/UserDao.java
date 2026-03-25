@@ -120,7 +120,7 @@ public class UserDao {
                 LOG.error("No rows were affected, new User record not inserted successfully");
             }
         } catch (SQLException e) {
-            LOG.error("Error creating user: ", e);
+            LOG.error("SQL Exception while inserting user ", e);
         }
     }
 
@@ -131,15 +131,13 @@ public class UserDao {
              PreparedStatement stmt = connection.prepareStatement(DOES_EMAIL_EXIST)) {
 
             stmt.setString(1, email);
-
-            ResultSet rs = stmt.executeQuery();
-
-            rs.next();
-            return rs.getInt(1) > 0;
-
+            try(ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBoolean(1); // returns true if email exists in table
+                }
+            }
         } catch (SQLException e) {
-            LOG.error("SQL Exception, error accessing email column in user table", e);
-
+            LOG.error("SQL Exception while checking if email exists ", e);
         }
         return false;
     }
