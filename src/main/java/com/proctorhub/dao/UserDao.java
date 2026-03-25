@@ -32,7 +32,7 @@ public class UserDao {
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
-    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password = ?";
+    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password_hash = ?";
 
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
 
