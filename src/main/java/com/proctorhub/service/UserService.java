@@ -16,7 +16,7 @@ import com.proctorhub.util.ValidationUtils;
 
 public class UserService implements AuthService {
 
-    public void registerUser(String instId, String email, String password, String confirmPassword, String firstName, String lastName) throws InvalidCredentialsException {
+    public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
 
         if (!userRoleDao.doesInstI(instId)) {
             throw new InvalidCredentialsException("Institution ID does not exist in system");

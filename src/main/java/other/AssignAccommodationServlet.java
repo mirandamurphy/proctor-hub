@@ -1,4 +1,4 @@
-package com.proctorhub.servlet;
+package other;
 
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;

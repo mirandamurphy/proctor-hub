@@ -29,21 +29,21 @@ public class ForgotServlet extends HttpServlet {
         String flash;
         if (username == null || username.trim().isEmpty()) {
             flash = "Username is required.";
-            req.setAttribute("flash", flash);
+            req.setAttribute("displayMsg", flash);
             req.getRequestDispatcher("/WEB-INF/views/forgot.jsp").forward(req, resp);
             return;
         }
         String token = DataStore.generateResetToken(username);
         if (token == null) {
             flash = "Unknown username.";
-            req.setAttribute("flash", flash);
+            req.setAttribute("displayMsg", flash);
             req.getRequestDispatcher("/WEB-INF/views/forgot.jsp").forward(req, resp);
             return;
         }
         String link = req.getRequestURL().toString().replace("/forgot", "/reset?token=" + token);
         // in a real system we'd email the link; here we just display it
         req.setAttribute("resetLink", link);
-        req.setAttribute("flash", "Password reset link generated. (shown below) ");
+        req.setAttribute("displayMsg", "Password reset link generated. (shown below) ");
         req.getRequestDispatcher("/WEB-INF/views/forgot.jsp").forward(req, resp);
     }
 }

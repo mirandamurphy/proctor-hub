@@ -15,9 +15,9 @@
       <p class="muted">Student exam booking (MVP) — Tomcat 9 + Servlets/JSP.</p>
     </header>
 
-    <% String flash = (String) request.getAttribute("flash"); %>
+    <% String flash = (String) request.getAttribute("displayMsg"); %>
     <% if (flash != null) { %>
-      <div class="flash"><%= flash %></div>
+      <div class="displayMsg"><%= flash %></div>
     <% } %>
 
     <section class="card">

@@ -29,9 +29,9 @@
       <p class="muted-2" style="margin-top:4px;">Remembered? <a href="<%= request.getContextPath() %>/login" class="link">Log in</a></p>
     </header>
 
-    <% String flash = (String) request.getAttribute("flash");
+    <% String flash = (String) request.getAttribute("displayMsg");
        if (flash != null) { %>
-      <div class="flash"><%= flash %></div>
+      <div class="displayMsg"><%= flash %></div>
     <% } %>
 
     <form method="post" action="<%= request.getContextPath() %>/forgot" class="card">

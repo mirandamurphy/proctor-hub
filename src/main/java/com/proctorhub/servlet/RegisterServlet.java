@@ -29,6 +29,8 @@ public class RegisterServlet extends HttpServlet {
 
         String instId = req.getParameter("instId");
         String email = req.getParameter("email");
+        String firstName = req.getParameter("firstName");
+        String lastName = req.getParameter("lastName");
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
@@ -39,18 +41,20 @@ public class RegisterServlet extends HttpServlet {
         UserService userService = new UserService();
 
         try {
-            userService.registerUser(instId, email, password, confirmPassword);
+            userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
             String emailToken = AuthTokenGenerator.generateEmailToken();
             req.getSession().setAttribute("emailCode", emailToken);
             req.getSession().setAttribute("email", email);
+            req.getSession().setAttribute("instId", instId);
 
             LOG.info("Email: {} Email Token: {}", email, emailToken);
 
             resp.sendRedirect(req.getContextPath() + "/account-verification");
 
-        } catch (IllegalArgumentException exception) {
-            req.getSession().setAttribute("flash", exception.getMessage());
-            LOG.error("IllegalArgumentException: ", exception);
+        } catch (IllegalArgumentException e) {
+            String displayMsg = "Error encountered when registering account. Please contact support.";
+            req.getSession().setAttribute("displayMsg", displayMsg);
+            LOG.error("IllegalArgumentException: ", e);
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
 
         }

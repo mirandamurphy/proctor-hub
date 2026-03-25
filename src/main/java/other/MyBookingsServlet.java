@@ -1,7 +1,4 @@
-package com.proctorhub.servlet;
-
-import other.Booking;
-import other.DataStore;
+package other;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
@@ -31,7 +28,7 @@ public class MyBookingsServlet extends HttpServlet {
 
         String flash = (String) req.getSession().getAttribute("flash");
         if (flash != null) {
-            req.setAttribute("flash", flash);
+            req.setAttribute("displayMsg", flash);
             req.getSession().removeAttribute("flash");
         }
 

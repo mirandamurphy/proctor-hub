@@ -1,6 +1,4 @@
-package com.proctorhub.servlet;
-
-import other.DataStore;
+package other;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
@@ -9,31 +7,33 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 import java.io.IOException;
 
-@WebServlet(urlPatterns = {"/book"})
+@WebServlet(urlPatterns = {"/cancel"})
 @ServletSecurity(
-        value = @HttpConstraint(rolesAllowed = {"admin", "student"})
+        value = @HttpConstraint(rolesAllowed = {"admin","student"})
 )
-public class BookExamServlet extends HttpServlet {
+public class CancelBookingServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String studentId = req.getParameter("studentId");
-        String examIdStr = req.getParameter("examId");
+        String bookingIdStr = req.getParameter("bookingId");
 
         String msg;
-        if (examIdStr == null) {
+        String sid = (studentId == null) ? "" : studentId.trim();
+
+        if (bookingIdStr == null) {
             msg = "Invalid request.";
         } else {
             try {
-                int examId = Integer.parseInt(examIdStr);
-                String error = DataStore.book(studentId, examId);
-                msg = (error == null) ? "Booked successfully in Proctor Hub!" : error;
+                int bookingId = Integer.parseInt(bookingIdStr);
+                String error = DataStore.cancel(sid, bookingId);
+                msg = (error == null) ? "Cancelled successfully." : error;
             } catch (NumberFormatException nfe) {
-                msg = "Invalid exam ID.";
+                msg = "Invalid booking ID.";
             }
         }
 
         req.getSession().setAttribute("flash", msg);
-        resp.sendRedirect(req.getContextPath() + "/");
+        resp.sendRedirect(req.getContextPath() + "/my-bookings?studentId=" + sid);
     }
 }

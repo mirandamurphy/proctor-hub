@@ -1,6 +1,4 @@
-package com.proctorhub.servlet;
-
-import other.DataStore;
+package other;
 
 import java.io.IOException;
 
@@ -33,14 +31,14 @@ public class ResetServlet extends HttpServlet {
         String confirm = req.getParameter("confirm");
 
         if (token == null || password == null || confirm == null) {
-            req.setAttribute("flash", "All fields are required.");
+            req.setAttribute("displayMsg", "All fields are required.");
             req.setAttribute("token", token);
             req.getRequestDispatcher("/WEB-INF/views/reset.jsp").forward(req, resp);
             return;
         }
 
         if (!password.equals(confirm)) {
-            req.setAttribute("flash", "Passwords do not match.");
+            req.setAttribute("displayMsg", "Passwords do not match.");
             req.setAttribute("token", token);
             req.getRequestDispatcher("/WEB-INF/views/reset.jsp").forward(req, resp);
             return;
@@ -48,7 +46,7 @@ public class ResetServlet extends HttpServlet {
 
         String err = DataStore.resetPassword(token, password);
         if (err != null) {
-            req.setAttribute("flash", err);
+            req.setAttribute("displayMsg", err);
             req.setAttribute("token", token);
             req.getRequestDispatcher("/WEB-INF/views/reset.jsp").forward(req, resp);
             return;

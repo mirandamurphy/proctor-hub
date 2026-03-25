@@ -32,9 +32,9 @@
       <p class="muted-2" style="margin-top:4px;">New here? <a href="<%= request.getContextPath() %>/register" class="link">Create an account</a></p>
     </header>
 
-    <% String flash = (String) request.getAttribute("flash");
+    <% String flash = (String) request.getAttribute("displayMsg");
        if (flash != null) { %>
-      <div class="flash"><%= flash %></div>
+      <div class="displayMsg"><%= flash %></div>
     <% } %>
 
     <form method="post" action="<%= request.getContextPath() %>/login" class="card">

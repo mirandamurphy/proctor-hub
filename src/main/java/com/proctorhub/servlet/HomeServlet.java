@@ -19,7 +19,7 @@ public class HomeServlet extends HttpServlet {
 
         String flash = (String) req.getSession().getAttribute("flash");
         if (flash != null) {
-            req.setAttribute("flash", flash);
+            req.setAttribute("displayMsg", flash);
             req.getSession().removeAttribute("flash");
         }
 

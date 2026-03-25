@@ -52,9 +52,9 @@
       <h1>My Bookings</h1>
     </header>
 
-    <% String flash = (String) request.getAttribute("flash"); %>
+    <% String flash = (String) request.getAttribute("displayMsg"); %>
     <% if (flash != null) { %>
-      <div class="flash"><%= flash %></div>
+      <div class="displayMsg"><%= flash %></div>
     <% } %>
 
     <%

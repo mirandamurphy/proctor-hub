@@ -43,8 +43,8 @@
     </header>
 
     <!-- Flash Message -->
-    <% String flash=(String) request.getAttribute("flash"); if (flash !=null) { %>
-      <div class="flash"><%= flash %></div>
+    <% String flash=(String) request.getAttribute("displayMsg"); if (flash !=null) { %>
+      <div class="displayMsg"><%= flash %></div>
     <% } %>
 
     <!-- Available Exams -->

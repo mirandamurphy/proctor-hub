@@ -47,7 +47,7 @@ public class AccountsServlet extends HttpServlet {
                 flash = "Password updated.";
             }
         }
-        req.setAttribute("flash", flash);
+        req.setAttribute("displayMsg", flash);
         req.getRequestDispatcher("/WEB-INF/views/accounts.jsp").forward(req, resp);
     }
 }
