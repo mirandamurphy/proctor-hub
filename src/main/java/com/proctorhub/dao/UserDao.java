@@ -115,6 +115,7 @@ public class UserDao {
         return null;
     }
 
+    // called during login, checks if credentials user entered are in the database
     public boolean doLoginCredentialsExist(String email, String password){
         try(Connection connection = MySQLConnection.getInstance().getConnection();
             PreparedStatement stmt = connection.prepareStatement(GET_USER_BY_LOGIN_CRED)){
@@ -131,8 +132,6 @@ public class UserDao {
         } catch (SQLException e) {
             LOG.error("SQL exception while checking if login credentials exist ",  e);
         }
-
-        // if there is no match, return false (not a valid user)
         return false;
     }
 

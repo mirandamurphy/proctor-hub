@@ -9,8 +9,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="clean up UserDao methods">
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/LoginDao.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -393,15 +393,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="10513000" />
-    </task>
-    <task id="LOCAL-00067" summary="Update UserRoleDao to use new UserRole constructor">
-      <option name="closed" value="true" />
-      <created>1772650263492</created>
-      <option name="number" value="00067" />
-      <option name="presentableId" value="LOCAL-00067" />
-      <option name="project" value="LOCAL" />
-      <updated>1772650263492</updated>
+      <workItem from="1774386125452" duration="11058000" />
     </task>
     <task id="LOCAL-00068" summary="Remove extra UserRole variable">
       <option name="closed" value="true" />
@@ -787,7 +779,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774447807189</updated>
     </task>
-    <option name="localTasksCounter" value="116" />
+    <task id="LOCAL-00116" summary="clean up UserDao methods">
+      <option name="closed" value="true" />
+      <created>1774448548691</created>
+      <option name="number" value="00116" />
+      <option name="presentableId" value="LOCAL-00116" />
+      <option name="project" value="LOCAL" />
+      <updated>1774448548691</updated>
+    </task>
+    <option name="localTasksCounter" value="117" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -805,7 +805,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="map out decorator pattern" />
     <MESSAGE value="add new DDL" />
     <MESSAGE value="Create two methods for generating secure, String auth tokens" />
     <MESSAGE value="Update RegisterServlet with generateEmailToken() and change datatype to String from int" />
@@ -830,7 +829,8 @@
     <MESSAGE value="update logging for doesEmailExist() in UserDao to produce a better error msg" />
     <MESSAGE value="change name of updateVerificationStatus()" />
     <MESSAGE value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
-    <option name="LAST_COMMIT_MESSAGE" value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
+    <MESSAGE value="clean up UserDao methods" />
+    <option name="LAST_COMMIT_MESSAGE" value="clean up UserDao methods" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
