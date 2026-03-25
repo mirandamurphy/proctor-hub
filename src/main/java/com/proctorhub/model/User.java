@@ -1,4 +1,4 @@
-package com.proctorhub.beans;
+package com.proctorhub.model;
 
 /**
  * User Entity

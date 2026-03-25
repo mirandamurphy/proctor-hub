@@ -1,7 +1,5 @@
 package com.proctorhub.servlet;
-import com.proctorhub.BCrypt.BCrypt;
-import com.proctorhub.beans.User;
-import com.proctorhub.dao.LoginDao;
+import com.proctorhub.model.User;
 import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.service.UserService;
 

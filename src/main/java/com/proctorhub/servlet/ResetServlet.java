@@ -1,5 +1,7 @@
 package com.proctorhub.servlet;
 
+import other.DataStore;
+
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -14,7 +16,7 @@ public class ResetServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String token = req.getParameter("token");
-        String user = com.proctorhub.store.DataStore.validateResetToken(token);
+        String user = DataStore.validateResetToken(token);
         if (user == null) {
             req.getSession().setAttribute("flash", "Invalid reset token.");
             resp.sendRedirect(req.getContextPath() + "/forgot");
@@ -44,7 +46,7 @@ public class ResetServlet extends HttpServlet {
             return;
         }
 
-        String err = com.proctorhub.store.DataStore.resetPassword(token, password);
+        String err = DataStore.resetPassword(token, password);
         if (err != null) {
             req.setAttribute("flash", err);
             req.setAttribute("token", token);

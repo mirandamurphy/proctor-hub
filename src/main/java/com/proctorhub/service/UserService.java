@@ -1,8 +1,8 @@
 package com.proctorhub.service;
 
 import com.proctorhub.BCrypt.BCrypt;
-import com.proctorhub.beans.User;
-import com.proctorhub.beans.UserRole;
+import com.proctorhub.model.User;
+import com.proctorhub.model.UserRole;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.exceptions.InvalidCredentialsException;
@@ -12,6 +12,7 @@ import com.proctorhub.util.ValidationUtils;
 import java.util.Optional;
 
 /**
+ * UserService calls DAO methods, applies business rules (validations, workflows) and throws business exceptions
  * Decorator Pattern: Concrete Component
  * Handles business logic for User
  * @author Miranda

@@ -1,5 +1,7 @@
 package com.proctorhub.servlet;
 
+import other.DataStore;
+
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -31,7 +33,7 @@ public class ForgotServlet extends HttpServlet {
             req.getRequestDispatcher("/WEB-INF/views/forgot.jsp").forward(req, resp);
             return;
         }
-        String token = com.proctorhub.store.DataStore.generateResetToken(username);
+        String token = DataStore.generateResetToken(username);
         if (token == null) {
             flash = "Unknown username.";
             req.setAttribute("flash", flash);

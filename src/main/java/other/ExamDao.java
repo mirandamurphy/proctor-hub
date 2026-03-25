@@ -1,4 +1,4 @@
-package com.proctorhub.dao;
+package other;
 
 /**
  * This will be in MVP 2.0

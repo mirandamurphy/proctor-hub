@@ -1,7 +1,7 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.beans.User;
-import com.proctorhub.beans.UserRole;
+import com.proctorhub.model.User;
+import com.proctorhub.model.UserRole;
 import com.proctorhub.data.MySQLConnection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +14,7 @@ import java.util.Map;
 
 
 /**
+ * UserDao runs SQL, returns data, and maps database to objects
  * @author Miranda
  */
 
@@ -29,7 +30,7 @@ public class UserDao {
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
     private static final String CREATE_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
     // TODO: DELEGATE VALIDATION
-    private static final String DOES_EMAIL_EXIST = "SELECT COUNT(*) FROM user WHERE email = ?";
+    private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
     private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
 
     // TODO: potentially merge this with GET_EMAILS_BY_INST_ID
@@ -123,8 +124,7 @@ public class UserDao {
         }
     }
 
-    // TODO: Remove validation logic, delegate out
-  // checks if the email entered at registration is already associated with another account
+  // called at registration and checks if email already exists in the database
     public boolean doesEmailExist(String email) throws SQLException {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
@@ -133,9 +133,10 @@ public class UserDao {
             stmt.setString(1, email);
 
             ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt(1) > 0;
-            }
+
+            rs.next();
+            return rs.getInt(1) > 0;
+
         } catch (SQLException e) {
             LOG.error("SQL Exception, error accessing email column in user table", e);
 

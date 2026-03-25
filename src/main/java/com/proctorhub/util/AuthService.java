@@ -1,7 +1,5 @@
 package com.proctorhub.util;
 
-import com.proctorhub.beans.User;
-
 /**
  * Decorator Pattern: COMPONENT
  * @author Miranda

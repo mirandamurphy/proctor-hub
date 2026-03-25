@@ -1,6 +1,4 @@
-package com.proctorhub.beans;
-import java.sql.Date;
-import java.sql.Time;
+package other;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 

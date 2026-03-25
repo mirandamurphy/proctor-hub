@@ -1,7 +1,7 @@
 package com.proctorhub.util;
 
 import com.proctorhub.BCrypt.BCrypt;
-import com.proctorhub.beans.User;
+import com.proctorhub.model.User;
 import com.proctorhub.exceptions.InvalidCredentialsException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

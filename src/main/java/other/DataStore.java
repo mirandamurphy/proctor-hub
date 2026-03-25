@@ -1,8 +1,5 @@
-package com.proctorhub.store;
+package other;
 
-import com.proctorhub.beans.Accommodation;
-import com.proctorhub.beans.Booking;
-import com.proctorhub.beans.Exam;
 //import com.proctorhub.beans.Student;
 
 import java.util.ArrayList;

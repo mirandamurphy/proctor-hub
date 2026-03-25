@@ -1,6 +1,6 @@
 package com.proctorhub.dao;
 
-import com.proctorhub.beans.UserRole;
+import com.proctorhub.model.UserRole;
 
 import com.proctorhub.data.MySQLConnection;
 
@@ -11,10 +11,7 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 /**
- * Allows access to the user_role MySQL table
- *
  * @author Miranda
- *
  */
 public class UserRoleDao {
 

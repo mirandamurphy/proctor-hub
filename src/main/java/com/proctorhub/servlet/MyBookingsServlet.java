@@ -1,7 +1,7 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.beans.Booking;
-import com.proctorhub.store.DataStore;
+import other.Booking;
+import other.DataStore;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
