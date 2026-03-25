@@ -5,25 +5,18 @@ import com.proctorhub.model.User;
 import com.proctorhub.model.UserRole;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
-import com.proctorhub.exceptions.InvalidCredentialsException;
 import com.proctorhub.util.AuthService;
 import com.proctorhub.util.ValidationUtils;
 
-import java.util.Optional;
 
 /**
- * UserService calls DAO methods, applies business rules (validations, workflows) and throws business exceptions
- * Decorator Pattern: Concrete Component
- * Handles business logic for User
+ * This class coordinates UserDao and UserRoleDao and holds business logic (validations)
  * @author Miranda
  */
 
 public class UserService implements AuthService {
 
-    private UserDao userDao = new UserDao();
-    private UserRoleDao userRoleDao = new UserRoleDao();
-
-    public void registerUser(String instId, String email, String password, String confirmPassword) throws InvalidCredentialsException {
+    public void registerUser(String instId, String email, String password, String confirmPassword, String firstName, String lastName) throws InvalidCredentialsException {
 
         if (!userRoleDao.doesInstI(instId)) {
             throw new InvalidCredentialsException("Institution ID does not exist in system");

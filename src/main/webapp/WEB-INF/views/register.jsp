@@ -39,6 +39,12 @@
         <input type="text" name="instId" placeholder="Institution ID" required />
       </div>
       <div class="row">
+        <input type="text" name="firstName" placeholder="First Name" required />
+      </div>
+      <div class="row">
+        <input type="text" name="lastName" placeholder="Last Name" required />
+      </div>
+      <div class="row">
         <input type="text" name="email" placeholder="Email" required />
       </div>
       <div class="row">

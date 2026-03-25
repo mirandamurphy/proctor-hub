@@ -9,12 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update order of methods">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update UserRoleDao, check if instId exists and get roleId">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,7 +50,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="refactor/update-pojos" />
+        <entry key="$PROJECT_DIR$" value="refactor/update-daos" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -63,6 +61,17 @@
     &quot;assignee&quot;: &quot;mirandamurphy&quot;
   }
 }</component>
+  <component name="GitHubPullRequestState"><![CDATA[{
+  "prStates": [
+    {
+      "id": {
+        "id": "PR_kwDORJgy5c7NKE1N",
+        "number": 71
+      },
+      "lastSeen": 1774453063736
+    }
+  ]
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/mirandamurphy/exam-booking-system.git&quot;,
@@ -139,7 +148,7 @@
     "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
     "datagrid.heatmap.switchedByDefault": "false",
     "extract.method.default.visibility": "private",
-    "git-widget-placeholder": "refactor/update-daos",
+    "git-widget-placeholder": "refactor/facade",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
     "node.js.detected.package.eslint": "true",
@@ -396,15 +405,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="14853000" />
-    </task>
-    <task id="LOCAL-00076" summary="Fix LoginServlet to work with UserService class">
-      <option name="closed" value="true" />
-      <created>1772656890828</created>
-      <option name="number" value="00076" />
-      <option name="presentableId" value="LOCAL-00076" />
-      <option name="project" value="LOCAL" />
-      <updated>1772656890828</updated>
+      <workItem from="1774386125452" duration="16076000" />
     </task>
     <task id="LOCAL-00077" summary="Fix Optional error in UserService">
       <option name="closed" value="true" />
@@ -790,7 +791,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774450398768</updated>
     </task>
-    <option name="localTasksCounter" value="125" />
+    <task id="LOCAL-00125" summary="update UserRoleDao, check if instId exists and get roleId">
+      <option name="closed" value="true" />
+      <created>1774453001176</created>
+      <option name="number" value="00125" />
+      <option name="presentableId" value="LOCAL-00125" />
+      <option name="project" value="LOCAL" />
+      <updated>1774453001176</updated>
+    </task>
+    <option name="localTasksCounter" value="126" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -808,7 +817,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add tests for AuthTokenGenerator" />
     <MESSAGE value="Add getters/setters" />
     <MESSAGE value="Add toString()" />
     <MESSAGE value="Update getter/setter and add toString()" />
@@ -833,7 +841,8 @@
     <MESSAGE value="add fname, lname to insertNewUser() and SQL query" />
     <MESSAGE value="add update user pswd method" />
     <MESSAGE value="update order of methods" />
-    <option name="LAST_COMMIT_MESSAGE" value="update order of methods" />
+    <MESSAGE value="update UserRoleDao, check if instId exists and get roleId" />
+    <option name="LAST_COMMIT_MESSAGE" value="update UserRoleDao, check if instId exists and get roleId" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
