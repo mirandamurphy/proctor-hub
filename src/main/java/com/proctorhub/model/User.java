@@ -23,12 +23,12 @@ public class User {
     public User (){}
 
     // User submitted registration but email verification not completed
-    public User(String instId, String email, String passwordHash, String firstName, String lastName, int roleId) {
+    public User(String instId, String email, String firstName, String lastName, String passwordHash,  int roleId) {
         this.instId = instId;
         this.email = email;
-        this.passwordHash = passwordHash;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.passwordHash = passwordHash;
         this.roleId = roleId;
         this.verifiedStatus = false;
     }
@@ -40,10 +40,6 @@ public class User {
         this.passwordHash = passwordHash;
         this.verifiedStatus = false;
     }
-
-    public User(String email, String passwordHash, boolean verifiedStatus) {
-    }
-
 
     public int getUserId() {
         return userId;

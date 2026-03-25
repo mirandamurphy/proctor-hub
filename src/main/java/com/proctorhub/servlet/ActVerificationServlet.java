@@ -38,7 +38,7 @@ public class ActVerificationServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        String enteredEmailToken = req.getSession().getAttribute("enteredEmailToken").toString();
+        String enteredEmailToken = req.getParameter("enteredEmailToken");
         String emailToken = req.getSession().getAttribute("emailToken").toString();
         String email = req.getSession().getAttribute("email").toString();
         String instId = req.getSession().getAttribute("instId").toString();
