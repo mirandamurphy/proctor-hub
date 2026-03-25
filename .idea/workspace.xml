@@ -9,10 +9,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add cache control back to dashboard.jsp">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="move index.jsp outside of views">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -184,11 +191,11 @@
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\.idea" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp\assets" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\java\other" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test" />
-      <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test\jbcrypt" />
     </key>
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -449,23 +456,7 @@
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
       <workItem from="1774456185578" duration="21849000" />
-      <workItem from="1774478226144" duration="2678000" />
-    </task>
-    <task id="LOCAL-00104" summary="Remove user lists from Role, add toString()">
-      <option name="closed" value="true" />
-      <created>1774382624738</created>
-      <option name="number" value="00104" />
-      <option name="presentableId" value="LOCAL-00104" />
-      <option name="project" value="LOCAL" />
-      <updated>1774382624738</updated>
-    </task>
-    <task id="LOCAL-00105" summary="remove classes not needed (student, prof, dc)">
-      <option name="closed" value="true" />
-      <created>1774383034708</created>
-      <option name="number" value="00105" />
-      <option name="presentableId" value="LOCAL-00105" />
-      <option name="project" value="LOCAL" />
-      <updated>1774383034708</updated>
+      <workItem from="1774478226144" duration="4071000" />
     </task>
     <task id="LOCAL-00106" summary="reconnect to proper schema, add getEmailsByInstId()">
       <option name="closed" value="true" />
@@ -843,7 +834,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774480152868</updated>
     </task>
-    <option name="localTasksCounter" value="153" />
+    <task id="LOCAL-00153" summary="create landing page">
+      <option name="closed" value="true" />
+      <created>1774480924516</created>
+      <option name="number" value="00153" />
+      <option name="presentableId" value="LOCAL-00153" />
+      <option name="project" value="LOCAL" />
+      <updated>1774480924516</updated>
+    </task>
+    <task id="LOCAL-00154" summary="move index.jsp outside of views">
+      <option name="closed" value="true" />
+      <created>1774481232920</created>
+      <option name="number" value="00154" />
+      <option name="presentableId" value="LOCAL-00154" />
+      <option name="project" value="LOCAL" />
+      <updated>1774481232920</updated>
+    </task>
+    <option name="localTasksCounter" value="155" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -861,8 +868,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="change user verification_status to update on instId instead of email" />
-    <MESSAGE value="created new method in UserService for to validate inputs" />
     <MESSAGE value="remove Role reference from User class to simplify, and only use UserRole" />
     <MESSAGE value="update UserDao to reflect change using only UserRole" />
     <MESSAGE value="update User and UserRole to have simple getter/setter, create methods in UserService for reg, input validation" />
@@ -886,7 +891,9 @@
     <MESSAGE value="add correct jsp mapping" />
     <MESSAGE value="delete logout.jsp as it was redundant" />
     <MESSAGE value="add cache control back to dashboard.jsp" />
-    <option name="LAST_COMMIT_MESSAGE" value="add cache control back to dashboard.jsp" />
+    <MESSAGE value="create landing page" />
+    <MESSAGE value="move index.jsp outside of views" />
+    <option name="LAST_COMMIT_MESSAGE" value="move index.jsp outside of views" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -19,7 +19,7 @@ Landing page for registered users
 <html>
 <head>
     <title>Dashboard</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>style.css" />
+    <link rel="stylesheet" href="<%= request.getContextPath() %>assets/style.css" />
 </head>
 <body>
 
