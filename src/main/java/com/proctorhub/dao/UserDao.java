@@ -22,17 +22,24 @@ public class UserDao {
 
     private static final Logger LOG = LoggerFactory.getLogger(UserDao.class);
 
+    // called during reg, checks if email is already associated with an account
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
+    // called during reg, inserts new user into database
     private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
+    // called during account verification, updated status to verified
     private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
+    // called during login, checks if credentials user entered are in the database
+    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password_hash = ?";
+    //
     private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
+    // filters users by role, to display list in JSP pages
     private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.first_name, user.last_name, user.institution_id FROM user " +
             "JOIN user_role ON user.institution_id = user_role.institution_id " +
             "JOIN proctor_hub.role on user.role_id = role.role_id " +
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
-    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password_hash = ?";
+
 
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
 
