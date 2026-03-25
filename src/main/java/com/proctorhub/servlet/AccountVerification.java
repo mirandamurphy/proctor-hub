@@ -1,7 +1,6 @@
 package com.proctorhub.servlet;
 
 import com.proctorhub.dao.UserDao;
-import com.proctorhub.util.AuthTokenGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,7 +37,7 @@ public class AccountVerification extends HttpServlet {
 
         if(Objects.equals(enteredEmailToken, emailToken)){
             LOG.info("[EMAIL TOKENS MATCH]: Email: {} Email Token: {} ", email, emailToken);
-            userDao.verifyUserAccount(email);
+            userDao.updateVerificationStatus(email);
             LOG.info("Verifying user with email: {}", email);
             resp.sendRedirect(req.getContextPath() + "/login");
             LOG.info("[REDIRECT] to LoginServlet");

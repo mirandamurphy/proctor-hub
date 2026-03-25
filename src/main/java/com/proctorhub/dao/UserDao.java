@@ -143,21 +143,19 @@ public class UserDao {
     }
 
 
-    // TODO: Remove validation logic, delegate out
+
     // This method updates the verification status of a user account
-    public boolean verifyUserAccount(String email) throws SQLException {
+    public boolean updateVerificationStatus(String email) throws SQLException {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
 
             stmt.setString(1, email);
-
             int rowCount = stmt.executeUpdate();
-
-            return rowCount > 0;
+            return rowCount > 0; // return true if update was successful
 
         } catch (SQLException e) {
-           LOG.error("SQL Exception, Error updating user verified status", e);
+           LOG.error("SQL Exception while updating user verification status ", e);
         }
         return false;
     }
