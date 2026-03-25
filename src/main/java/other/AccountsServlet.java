@@ -1,4 +1,4 @@
-package com.proctorhub.servlet;
+package other;
 
 import java.io.IOException;
 
@@ -8,8 +8,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-
-import other.DataStore;
 
 @WebServlet(urlPatterns = {"/account"})
 public class AccountsServlet extends HttpServlet {

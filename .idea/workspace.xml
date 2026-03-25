@@ -9,11 +9,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update email code sending to be more realistic">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="refactor login validation methods">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountsServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/other/AccountsServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ForgotServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ForgotPasswordServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/HomeServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/HomePageServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthServiceDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/UserAuthentication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,8 +38,8 @@
         <option value="Exception" />
         <option value="Jsp File" />
         <option value="Interface" />
-        <option value="JUnit5 Test Class" />
         <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
@@ -189,8 +198,8 @@
       <recent name="junit.framework.TestCase" />
     </key>
     <key name="CreateTestDialog.RecentsKey">
-      <recent name="com.proctorhub.data" />
       <recent name="com.proctorhub.util" />
+      <recent name="com.proctorhub.data" />
       <recent name="com.proctorhub.dao" />
     </key>
   </component>
@@ -212,7 +221,7 @@
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.util.*" />
+          <option name="PATTERN" value="com.proctorhub.service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -228,7 +237,7 @@
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.util.*" />
+          <option name="PATTERN" value="com.proctorhub.service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -410,23 +419,7 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="5699000" />
-    </task>
-    <task id="LOCAL-00085" summary="Add double-check locking so it only locks 1x during creation instead of every time it is called">
-      <option name="closed" value="true" />
-      <created>1774298552176</created>
-      <option name="number" value="00085" />
-      <option name="presentableId" value="LOCAL-00085" />
-      <option name="project" value="LOCAL" />
-      <updated>1774298552176</updated>
-    </task>
-    <task id="LOCAL-00086" summary="Add shutdownDataSource() to be called to close entire connection pool">
-      <option name="closed" value="true" />
-      <created>1774299029237</created>
-      <option name="number" value="00086" />
-      <option name="presentableId" value="LOCAL-00086" />
-      <option name="project" value="LOCAL" />
-      <updated>1774299029238</updated>
+      <workItem from="1774456185578" duration="8761000" />
     </task>
     <task id="LOCAL-00087" summary="Add shutdownDataSource() to be called to close entire connection pool">
       <option name="closed" value="true" />
@@ -804,7 +797,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774461023084</updated>
     </task>
-    <option name="localTasksCounter" value="134" />
+    <task id="LOCAL-00134" summary="implement UserService in AccountVerification servlet">
+      <option name="closed" value="true" />
+      <created>1774461939389</created>
+      <option name="number" value="00134" />
+      <option name="presentableId" value="LOCAL-00134" />
+      <option name="project" value="LOCAL" />
+      <updated>1774461939391</updated>
+    </task>
+    <task id="LOCAL-00135" summary="refactor login validation methods">
+      <option name="closed" value="true" />
+      <created>1774463037364</created>
+      <option name="number" value="00135" />
+      <option name="presentableId" value="LOCAL-00135" />
+      <option name="project" value="LOCAL" />
+      <updated>1774463037364</updated>
+    </task>
+    <option name="localTasksCounter" value="136" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -822,8 +831,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="generalize getUsersByRole() to allow roleName to be input" />
-    <MESSAGE value="update createUser() method to check return value of executeUpdate()" />
     <MESSAGE value="update exception handling with better logging, move SQL queries to top of class" />
     <MESSAGE value="fix return on doesEmailExist()" />
     <MESSAGE value="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row" />
@@ -847,7 +854,9 @@
     <MESSAGE value="update UserDao to reflect change using only UserRole" />
     <MESSAGE value="update User and UserRole to have simple getter/setter, create methods in UserService for reg, input validation" />
     <MESSAGE value="Update email code sending to be more realistic" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update email code sending to be more realistic" />
+    <MESSAGE value="implement UserService in AccountVerification servlet" />
+    <MESSAGE value="refactor login validation methods" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor login validation methods" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import other.DataStore;
 
 @WebServlet(urlPatterns = {"/home"})
-public class HomeServlet extends HttpServlet {
+public class HomePageServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

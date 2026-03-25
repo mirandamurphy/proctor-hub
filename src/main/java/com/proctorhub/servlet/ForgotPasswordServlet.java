@@ -16,7 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 @ServletSecurity(
         value = @HttpConstraint(rolesAllowed = {"admin", "disability_counselor", "professor", "student"})
 )
-public class ForgotServlet extends HttpServlet {
+public class ForgotPasswordServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

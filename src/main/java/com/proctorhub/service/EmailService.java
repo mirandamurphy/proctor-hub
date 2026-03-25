@@ -1,5 +1,6 @@
-package com.proctorhub.util;
+package com.proctorhub.service;
 
+import com.proctorhub.util.AuthTokenGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

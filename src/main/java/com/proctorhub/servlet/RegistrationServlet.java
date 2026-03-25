@@ -2,8 +2,7 @@ package com.proctorhub.servlet;
 
 
 import com.proctorhub.service.UserService;
-import com.proctorhub.util.AuthTokenGenerator;
-import com.proctorhub.util.EmailService;
+import com.proctorhub.service.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -15,9 +14,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(urlPatterns = {"/register"})
-public class RegisterServlet extends HttpServlet {
+public class RegistrationServlet extends HttpServlet {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(RegisterServlet.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationServlet.class);
 
 
     @Override

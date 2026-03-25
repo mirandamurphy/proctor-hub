@@ -46,17 +46,17 @@ public class UserService {
             throw new IllegalArgumentException("Email already registered to an account");
         }
 
-        if(!ValidationUtils.isNameNullOrEmpty(firstName)){
+        if(ValidationUtils.isNameNullOrEmpty(firstName)){
             LOGGER.warn("Registration attempt with empty First Name");
             throw new IllegalArgumentException("First Name is empty");
         }
 
-        if(!ValidationUtils.isNameNullOrEmpty(lastName)){
+        if(ValidationUtils.isNameNullOrEmpty(lastName)){
             LOGGER.warn("Registration attempt with empty Last Name");
             throw new IllegalArgumentException("Last Name is empty");
         }
 
-        if (!ValidationUtils.passwordsMatch(password, confirmPassword)) {
+        if (!ValidationUtils.doPasswordsMatch(password, confirmPassword)) {
             LOGGER.warn("Registration attempt with passwords that do not match");
             throw new IllegalArgumentException("Passwords do not match");
         }
