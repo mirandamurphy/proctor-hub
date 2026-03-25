@@ -27,7 +27,12 @@ public class User {
         this.verifiedStatus = false;
     }
 
-    public User(String email, String password, boolean verifiedStatus) {
+    public User(String email, String firstName, String lastName, String password) {
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.password = password;
+        this.verifiedStatus = false;
     }
 
 

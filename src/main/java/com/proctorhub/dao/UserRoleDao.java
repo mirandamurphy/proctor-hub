@@ -12,7 +12,7 @@ import java.sql.SQLException;
  */
 public class UserRoleDao {
 
-    private static final Logger LOG = LoggerFactory.getLogger(UserRoleDao.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserRoleDao.class);
 
     // called during reg, checks if instId exists
     private static final String DOES_INST_ID_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE institution_id = ?)";
@@ -31,7 +31,7 @@ public class UserRoleDao {
                 }
             }
         } catch (SQLException e) {
-            LOG.error("SQL Exception while checking if instId: {} exists ", instId, e);
+            LOGGER.error("SQL Exception while checking if instId: {} exists ", instId, e);
         }
         return false;
     }
@@ -49,7 +49,7 @@ public class UserRoleDao {
                 }
             }
         } catch (SQLException e) {
-            LOG.error("SQL Exception while getting role by inst id {} ", instId,  e);
+            LOGGER.error("SQL Exception while getting role by inst id {} ", instId,  e);
         }
         return -1; // if no id found
     }

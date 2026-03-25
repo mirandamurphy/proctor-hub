@@ -16,7 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
 
-    private static final Logger LOG = LoggerFactory.getLogger(RegisterServlet.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(RegisterServlet.class);
 
 
     @Override
@@ -34,8 +34,8 @@ public class RegisterServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
-        LOG.info("InstId: {}", instId);
-        LOG.info("Email: {}", email);
+        LOGGER.info("InstId: {}", instId);
+        LOGGER.info("Email: {}", email);
 
 
         UserService userService = new UserService();
@@ -47,14 +47,14 @@ public class RegisterServlet extends HttpServlet {
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);
 
-            LOG.info("Email: {} Email Token: {}", email, emailToken);
+            LOGGER.info("Email: {} Email Token: {}", email, emailToken);
 
             resp.sendRedirect(req.getContextPath() + "/account-verification");
 
         } catch (IllegalArgumentException e) {
             String displayMsg = "Error encountered when registering account. Please contact support.";
             req.getSession().setAttribute("displayMsg", displayMsg);
-            LOG.error("IllegalArgumentException: ", e);
+            LOGGER.error("IllegalArgumentException: ", e);
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
 
         }

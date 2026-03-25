@@ -15,7 +15,7 @@ import java.util.Objects;
 @WebServlet(name = "account-verification", urlPatterns = {"/account-verification"})
 public class AccountVerification extends HttpServlet {
 
-    private static final Logger LOG = LoggerFactory.getLogger(AccountVerification.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(AccountVerification.class);
 
 
     @Override
@@ -31,16 +31,16 @@ public class AccountVerification extends HttpServlet {
         String email = req.getSession().getAttribute("email").toString();
         String instId = req.getSession().getAttribute("instId").toString();
 
-        LOG.info("Email: {} Email Token: {}", email, emailToken);
+        LOGGER.info("Email: {} Email Token: {}", email, emailToken);
 
         UserDao userDao = new UserDao();
 
         if(Objects.equals(enteredEmailToken, emailToken)){
-            LOG.info("[EMAIL TOKENS MATCH]: Email: {} Email Token: {} ", email, emailToken);
+            LOGGER.info("[EMAIL TOKENS MATCH]: Email: {} Email Token: {} ", email, emailToken);
             userDao.updateVerificationStatus(instId);
-            LOG.info("Verifying user with instId: {} and email: {} ", instId, email);
+            LOGGER.info("Verifying user with instId: {} and email: {} ", instId, email);
             resp.sendRedirect(req.getContextPath() + "/login");
-            LOG.info("[REDIRECT] to LoginServlet");
+            LOGGER.info("[REDIRECT] to LoginServlet");
         } else {
             String displayMessage = "Invalid code";
             req.getSession().setAttribute("displayMsg", displayMessage);

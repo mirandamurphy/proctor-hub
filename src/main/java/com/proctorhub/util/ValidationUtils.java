@@ -1,5 +1,8 @@
 package com.proctorhub.util;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.regex.Pattern;
 
 /**
@@ -7,12 +10,19 @@ import java.util.regex.Pattern;
  */
 public class ValidationUtils {
 
-    // returns true if password is null or empty
+    private static final Logger LOGGER = LoggerFactory.getLogger(ValidationUtils.class);
+
+
     public static boolean isPasswordNullOrEmpty(String str) {
         return (str == null || str.trim().isEmpty());
     }
 
-    // returns true if passwords entered at reg are !null or empty and they match
+    public static boolean isNameNullOrEmpty(String str){
+        return !(str == null || str.trim().isEmpty());
+    }
+
+
+
     public static boolean passwordsMatch(String password, String confirmPassword){
         return !isPasswordNullOrEmpty(password) && password.equals(confirmPassword);
    }

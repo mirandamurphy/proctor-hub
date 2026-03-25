@@ -20,10 +20,10 @@ import java.util.Map;
 
 public class UserDao {
 
-    private static final Logger LOG = LoggerFactory.getLogger(UserDao.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserDao.class);
 
     // called during reg, inserts new user into database
-    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id, first_name, last_name) values (?, ?, ?, ?, ?, ?)";
+    private static final String INSERT_NEW_USER = "INSERT INTO USER(institution_id, email, first_name, last_name,  password_hash, role_id) values (?, ?, ?, ?, ?, ?)";
     // called during reg, checks if email is already associated with an account
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
     //
@@ -51,18 +51,18 @@ public class UserDao {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(INSERT_NEW_USER)) {
 
-            stmt.setString(1, user.getEmail());
-            stmt.setString(2, user.getPasswordHash());
-            stmt.setInt(3, user.getRole().getRoleId());
-            stmt.setString(4, user.getUserRole().getInstId());
-            stmt.setString(5, user.getFirstName());
-            stmt.setString(6, user.getLastName());
+            stmt.setString(1, user.getUserRole().getInstId());
+            stmt.setString(2, user.getEmail());
+            stmt.setString(3, user.getFirstName());
+            stmt.setString(4, user.getLastName());
+            stmt.setString(5, user.getPasswordHash());
+            stmt.setInt(6, user.getRole().getRoleId());
 
             int rowCount = stmt.executeUpdate();
             return rowCount > 0; // return true if insert was successful
 
         } catch (SQLException e) {
-            LOG.error("SQL Exception while inserting user ", e);
+            LOGGER.error("SQL Exception while inserting user ", e);
         }
         return false;
     }
@@ -81,7 +81,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e) {
-            LOG.error("SQL Exception while checking if email: {} exists ", email, e);
+            LOGGER.error("SQL Exception while checking if email: {} exists ", email, e);
         }
         return false;
     }
@@ -104,7 +104,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e){
-            LOG.error("SQL Exception while getting user by email: {} ", email,  e);
+            LOGGER.error("SQL Exception while getting user by email: {} ", email,  e);
         }
         return null;
     }
@@ -125,7 +125,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e) {
-            LOG.error("SQL exception while checking if login credentials exist for email: {} ", email,  e);
+            LOGGER.error("SQL exception while checking if login credentials exist for email: {} ", email,  e);
         }
         return false;
     }
@@ -151,10 +151,10 @@ public class UserDao {
                     user.setLastName(rs.getString("last_name"));
                     users.add(user);
                 }
-                LOG.info("Users list: {}", users);
+                LOGGER.info("Users list: {}", users);
             }
         } catch (SQLException e) {
-            LOG.error("SQL exception while filtering users by role name {}, exception:  ", roleName,  e);
+            LOGGER.error("SQL exception while filtering users by role name {}, exception:  ", roleName,  e);
         }
         return users;
     }
@@ -176,13 +176,13 @@ public class UserDao {
                         rs.getString("email") // value
                 );
 
-                LOG.info("Added entry -> InstId: {} Email: {}",
+                LOGGER.info("Added entry -> InstId: {} Email: {}",
                         rs.getString("institution_id"),
                         rs.getString("email"));
             }
 
         } catch (SQLException e) {
-            LOG.error("SQL exception while getting emails by instId: {} ", instId,  e);
+            LOGGER.error("SQL exception while getting emails by instId: {} ", instId,  e);
         }
         return instIdToEmailMap;
     }
@@ -199,7 +199,7 @@ public class UserDao {
             return rowCount > 0; // return true if update was successful
 
         } catch (SQLException e) {
-           LOG.error("SQL Exception while updating user verification status by inst id : {} ", instId, e);
+           LOGGER.error("SQL Exception while updating user verification status by inst id : {} ", instId, e);
         }
         return false;
     }
@@ -212,7 +212,7 @@ public class UserDao {
                  stmt.setString(2, instId);
                  stmt.execute();
         } catch (SQLException e) {
-            LOG.error("SQL Exception while updating user password ", e);
+            LOGGER.error("SQL Exception while updating user password ", e);
         }
     }
 
@@ -225,12 +225,12 @@ public class UserDao {
             stmt.execute();
 
         } catch (SQLException e) {
-            LOG.error("SQL exception while deleting user by inst id: {} ", instId, e);
+            LOGGER.error("SQL exception while deleting user by inst id: {} ", instId, e);
         }
     }
 
     private static void logConnectionSuccessful() {
-        LOG.info("Connection successfully acquired from the pool!");
+        LOGGER.info("Connection successfully acquired from the pool!");
     }
 
 }

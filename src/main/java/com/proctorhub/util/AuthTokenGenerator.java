@@ -13,14 +13,14 @@ public class AuthTokenGenerator {
 
         private static final SecureRandom secureRandom = new SecureRandom();
         private static final Base64.Encoder base64Encoder = Base64.getUrlEncoder();
-        private static final Logger LOG = LoggerFactory.getLogger(AuthTokenGenerator.class);
+        private static final Logger LOGGER = LoggerFactory.getLogger(AuthTokenGenerator.class);
 
         // generates random String token that can be safely used in HTTP url
         public static String generateURLToken () {
             byte[] randomBytes = new byte[20];
             secureRandom.nextBytes(randomBytes);
             String urlToken = base64Encoder.encodeToString(randomBytes);
-            LOG.info("URL Token: {}", urlToken);
+            LOGGER.info("URL Token: {}", urlToken);
             return urlToken;
         }
 
@@ -30,7 +30,7 @@ public class AuthTokenGenerator {
             byte[] randomBytes = new byte[4];
             secureRandom.nextBytes(randomBytes);
             String emailToken = base64Encoder.encodeToString(randomBytes);
-            LOG.info("Email Token: {}", emailToken);
+            LOGGER.info("Email Token: {}", emailToken);
             return emailToken;
         }
     }

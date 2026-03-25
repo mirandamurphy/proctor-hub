@@ -7,6 +7,8 @@ import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.util.AuthService;
 import com.proctorhub.util.ValidationUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
@@ -15,28 +17,60 @@ import com.proctorhub.util.ValidationUtils;
  */
 
 public class UserService implements AuthService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserDao.class);
 
-    public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
+    private UserDao userDao;
+    private UserRoleDao userRoleDao;
 
-        if (!userRoleDao.doesInstI(instId)) {
-            throw new InvalidCredentialsException("Institution ID does not exist in system");
+    public UserService(UserDao userDao, UserRoleDao userRoleDao){
+        this.userDao = userDao;
+        this.userRoleDao = userRoleDao;
+    }
+
+    private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
+        if(!userRoleDao.doesInstIdExist(instId)){
+            LOGGER.warn("Registration attempt with invalid inst id");
+            throw new IllegalArgumentException("Inst id does not exist");
         }
 
-        if (userDao.doesEmailExist(email)) {
-            throw new InvalidCredentialsException("Email is already associated with an account");
+        if(!ValidationUtils.emailPatternMatches(email)){
+            LOGGER.warn("Registration attempt with invalid email format");
+            throw new IllegalArgumentException("Invalid email format");
         }
 
-        if (!ValidationUtils.emailPatternMatches(email)) {
-            throw new InvalidCredentialsException("Not a valid email format");
+        if(userDao.doesEmailExist(email)){
+            LOGGER.warn("Registration attempt with email already registered to an account");
+            throw new IllegalArgumentException("Email already registered to an account");
+        }
+
+        if(!ValidationUtils.isNameNullOrEmpty(firstName)){
+            LOGGER.warn("Registration attempt with empty First Name");
+            throw new IllegalArgumentException("First Name is empty");
+        }
+
+        if(!ValidationUtils.isNameNullOrEmpty(lastName)){
+            LOGGER.warn("Registration attempt with empty Last Name");
+            throw new IllegalArgumentException("Last Name is empty");
         }
 
         if (!ValidationUtils.passwordsMatch(password, confirmPassword)) {
-            throw new InvalidCredentialsException("Passwords do not match");
+            LOGGER.warn("Registration attempt with passwords that do not match");
+            throw new IllegalArgumentException("Passwords do not match");
         }
+    }
 
-        // discard extra password variable if validation passes
+     public void createNewUser(String instId, String email, String firstName, String lastName, String password){
+        User user = new User(email, firstName, lastName, password);
+        int roleId = userRoleDao.getRoleByInstId(instId);
+        user.setUserRole();
+        userDao.insertNewUser(user);
+     }
+
+    public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
+
+        validateRegistrationInput(instId, email, password, confirmPassword);
+
         confirmPassword = null;
-        // reassign password to minimize exposure of plain text password in memory
         password = BCrypt.hashpw(password, BCrypt.gensalt());
 
 
