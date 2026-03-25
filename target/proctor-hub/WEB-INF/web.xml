@@ -9,7 +9,7 @@
 
   <!-- direct root requests to the home servlet -->
   <welcome-file-list>
-    <welcome-file>regiser.jsp</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
 
   <!--Security Constraints-->

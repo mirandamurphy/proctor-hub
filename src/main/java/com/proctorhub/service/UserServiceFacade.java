@@ -21,7 +21,7 @@ public class UserServiceFacade {
                          String password, String confirmPassword){
         userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
         String passwordHash =  userService.hashPassword(password, confirmPassword);
-        userService.createNewUser(instId, email, firstName, lastName, password);
+        userService.createNewUser(instId, email, firstName, lastName, passwordHash);
         return emailService.sendVerificationEmail(email);
     }
 
