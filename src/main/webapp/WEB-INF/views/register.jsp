@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>Register</title>
-  <link rel="stylesheet" href="<%= request.getContextPath() %>/other/style.css" />
+  <link rel="stylesheet" href="<%= request.getContextPath() %>style.css" />
 </head>
 <body class="register">
   <nav class="navbar">

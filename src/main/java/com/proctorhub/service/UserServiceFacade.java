@@ -20,7 +20,7 @@ public class UserServiceFacade {
     public String register(String instId, String email, String firstName, String lastName,
                          String password, String confirmPassword){
         userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
-        String passwordHash =  userService.hashPassword(password, password);
+        String passwordHash =  userService.hashPassword(password, confirmPassword);
         userService.createNewUser(instId, email, firstName, lastName, password);
         return emailService.sendVerificationEmail(email);
     }

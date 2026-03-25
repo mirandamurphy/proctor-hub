@@ -3,50 +3,42 @@
 <html>
 <head>
     <meta charset="UTF-8" />
-    <title>Proctor Hub - Register</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
+    <title>Account Verification</title>
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/other/style.css" />
 </head>
-<body class="auth register">
+<body class="user-authentication">
 <nav class="navbar">
     <div class="nav-container">
         <a href="<%= request.getContextPath() %>/" class="logo">Proctor Hub</a>
-        <div class="nav-actions">
-            <% String user = (String) session.getAttribute("currentUser");
-                if (user != null) { %>
-            <span class="muted">Hello, <%= user %></span>
-            <a href="<%= request.getContextPath() %>/logout" class="login-btn">Logout</a>
-            <% } else { %>
-            <a href="<%= request.getContextPath() %>/login" class="login-btn">Login</a>
-            <a href="<%= request.getContextPath() %>/register" class="login-btn" style="margin-left:8px;">Register</a>
-            <% } %>
-        </div>
     </div>
 </nav>
 
 <div class="container">
     <header class="header">
-        <h1>Create an Account</h1>
-        <p class="muted-2" style="margin-top:4px;">Already have an account? <a href="<%= request.getContextPath() %>/login" class="link">Log in</a></p>
+        <h1>Enter verification code</h1>
     </header>
 
-    <% String flash = (String) request.getAttribute("flash");
-        if (flash != null) { %>
-    <div class="flash"><%= flash %></div>
+    <% String displayMsg = (String) request.getAttribute("displayMsg");
+        if (displayMsg != null) { %>
+    <div class="displayMsg"><%= displayMsg %></div>
     <% } %>
 
     <form method="post" action="<%= request.getContextPath() %>/account-verification" class="card">
         <div class="row">
-            <input type="text" name="userRegCode" placeholder="Verification Code" required />
-            <input type="hidden" name="email" value="<%= session.getAttribute("registeredEmail") %>" />
+            <label>
+                <input type="text" name="enteredEmailToken"
+                       placeholder="We've sent a confirmation code to your email. Enter the code below to verify your account" required />
+            </label>
+            <input type="hidden" name="email" value="<%= session.getAttribute("email") %>" />
+            <input type="hidden" name="instId" value="<%= session.getAttribute("instId") %>" />
         </div>
-
-        <button type="submit">Register</button>
+        <button type="submit">Confirm</button>
     </form>
 
-    <p>Already have an account? <a href="<%= request.getContextPath() %>/login" class="link">Log in</a></p>
+    <p>Already have an account? <a href="<%= request.getContextPath() %>/login" class="link">Login</a></p>
 
     <footer class="footer">
-        Proctor Hub (MVP base)
+        Proctor Hub
     </footer>
 </div>
 </body>

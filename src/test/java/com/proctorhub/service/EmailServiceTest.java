@@ -8,14 +8,16 @@ class EmailServiceTest {
 
     @Test
     void sendVerificationEmail_validEmailShouldReturnToken() {
-        String emailToken = EmailService.sendVerificationEmail("test@example.com");
+        EmailService emailService = new EmailService();
+        String emailToken = emailService.sendVerificationEmail("test@example.com");
         assertNotNull(emailToken);
         assertFalse(emailToken.isEmpty());
     }
 
     @Test
     void sendVerificationEmail_validEmailShouldReturnValidBase64Encoding() {
-        String emailToken = EmailService.sendVerificationEmail("test@example.com");
+        EmailService emailService = new EmailService();
+        String emailToken = emailService.sendVerificationEmail("test@example.com");
 
         assertDoesNotThrow(() -> {
             java.util.Base64.getUrlDecoder().decode(emailToken);
@@ -24,36 +26,41 @@ class EmailServiceTest {
 
     @Test
     void sendVerificationEmail_invalidEmailShouldThrowException() {
+        EmailService emailService = new EmailService();
         assertThrows(IllegalArgumentException.class, () -> {
-            EmailService.sendVerificationEmail("invalidEmail");
+            emailService.sendVerificationEmail("invalidEmail");
         });
     }
 
     @Test
     void sendVerificationEmail_nullEmailShouldThrowException() {
+        EmailService emailService = new EmailService();
         assertThrows(IllegalArgumentException.class, () -> {
-            EmailService.sendVerificationEmail(null);
+            emailService.sendVerificationEmail(null);
         });
     }
 
     @Test
     void sendVerificationEmail_emailWithSpacesShouldThrowException() {
+        EmailService emailService = new EmailService();
         assertThrows(IllegalArgumentException.class, () -> {
-            EmailService.sendVerificationEmail("test @example.com");
+            emailService.sendVerificationEmail("test @example.com");
         });
     }
 
     @Test
     void sendVerificationEmail_emptyEmailShouldThrowException() {
+        EmailService emailService = new EmailService();
         assertThrows(IllegalArgumentException.class, () -> {
-            EmailService.sendVerificationEmail("");
+            emailService.sendVerificationEmail("");
         });
     }
 
     @Test
     void sendVerificationEmail_sameValidEmailShouldReturnDifferentValuesEachTime() {
-        String emailToken1 = EmailService.sendVerificationEmail("test@example.com");
-        String emailToken2 = EmailService.sendVerificationEmail("test@example.com");
+        EmailService emailService = new EmailService();
+        String emailToken1 = emailService.sendVerificationEmail("test@example.com");
+        String emailToken2 = emailService.sendVerificationEmail("test@example.com");
 
         assertNotEquals(emailToken1, emailToken2);
     }

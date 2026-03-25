@@ -50,7 +50,7 @@ public class ActVerificationServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/login");
         } catch (IllegalArgumentException e) {
             LOGGER.error("IllegalArgumentException: ", e);
-            req.getSession().setAttribute("displayMsg", e);
+            req.getSession().setAttribute("displayMsg", e.getMessage());
             // TODO: something to generate new email token, button to click maybe?
             // String newEmailToken = AuthTokenGenerator.generateEmailToken();
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
