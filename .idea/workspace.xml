@@ -9,15 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="fix User constructor to insert proper values">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update register() in UserServiceFacade to insert hashed pswd into db">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/ActVerificationServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,11 +25,11 @@
         <option value="Python Script" />
         <option value="JUnit3 Test Class" />
         <option value="Exception" />
-        <option value="Jsp File" />
-        <option value="Class" />
         <option value="JUnit5 Test Class" />
         <option value="Interface" />
         <option value="CSS File" />
+        <option value="Jsp File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -56,7 +50,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="refactor/update-daos" />
+        <entry key="$PROJECT_DIR$" value="refactor/user-builder" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -162,7 +156,7 @@
     "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
     "datagrid.heatmap.switchedByDefault": "false",
     "extract.method.default.visibility": "private",
-    "git-widget-placeholder": "#73 on refactor/facade",
+    "git-widget-placeholder": "bug/logoutjsp",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
     "list.type.of.created.stylesheet": "CSS",
@@ -453,23 +447,8 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="20261000" />
-    </task>
-    <task id="LOCAL-00099" summary="Add tests for AuthTokenGenerator">
-      <option name="closed" value="true" />
-      <created>1774377792112</created>
-      <option name="number" value="00099" />
-      <option name="presentableId" value="LOCAL-00099" />
-      <option name="project" value="LOCAL" />
-      <updated>1774377792112</updated>
-    </task>
-    <task id="LOCAL-00100" summary="Add getters/setters">
-      <option name="closed" value="true" />
-      <created>1774380135335</created>
-      <option name="number" value="00100" />
-      <option name="presentableId" value="LOCAL-00100" />
-      <option name="project" value="LOCAL" />
-      <updated>1774380135335</updated>
+      <workItem from="1774456185578" duration="21849000" />
+      <workItem from="1774478226144" duration="973000" />
     </task>
     <task id="LOCAL-00101" summary="Add toString()">
       <option name="closed" value="true" />
@@ -847,7 +826,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774475556056</updated>
     </task>
-    <option name="localTasksCounter" value="148" />
+    <task id="LOCAL-00148" summary="add index.jsp to re-reroute launch to register.jsp">
+      <option name="closed" value="true" />
+      <created>1774476697921</created>
+      <option name="number" value="00148" />
+      <option name="presentableId" value="LOCAL-00148" />
+      <option name="project" value="LOCAL" />
+      <updated>1774476697921</updated>
+    </task>
+    <task id="LOCAL-00149" summary="update register() in UserServiceFacade to insert hashed pswd into db">
+      <option name="closed" value="true" />
+      <created>1774477069569</created>
+      <option name="number" value="00149" />
+      <option name="presentableId" value="LOCAL-00149" />
+      <option name="project" value="LOCAL" />
+      <updated>1774477069569</updated>
+    </task>
+    <option name="localTasksCounter" value="150" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -865,8 +860,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add update user pswd method" />
-    <MESSAGE value="update order of methods" />
     <MESSAGE value="update UserRoleDao, check if instId exists and get roleId" />
     <MESSAGE value="add fname/lname input to register.jsp" />
     <MESSAGE value="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId" />
@@ -890,7 +883,9 @@
     <MESSAGE value="fix tests, cleaned project due to error of referencing old RegisterServlet" />
     <MESSAGE value="update query to select from correct table" />
     <MESSAGE value="fix User constructor to insert proper values" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix User constructor to insert proper values" />
+    <MESSAGE value="add index.jsp to re-reroute launch to register.jsp" />
+    <MESSAGE value="update register() in UserServiceFacade to insert hashed pswd into db" />
+    <option name="LAST_COMMIT_MESSAGE" value="update register() in UserServiceFacade to insert hashed pswd into db" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

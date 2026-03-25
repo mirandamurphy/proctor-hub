@@ -24,14 +24,14 @@
             if (email != null) {
         %>
     <p>Welcome!</p>
-    <p><a href="logout.jsp">Logout</a></p>
+    <p><a href="<%= request.getContextPath() %>/logout">Logout</a></p>
         <% } else { %>
     <p>Please log in to access the dashboard.<a href="login.jsp">Login</a></p>
         <% } %>
 
 </div>
 
-<!-- When Logout button is clicked, it will call LogoutServlet-->
+
 <form action="logout">
     <input type="submit" value="logout">
 
