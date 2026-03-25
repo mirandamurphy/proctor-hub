@@ -12,7 +12,7 @@ public class EmailService {
     public static String sendVerificationEmail(String email){
         if(!ValidationUtils.emailPatternMatches(email)){
             LOGGER.warn("Attempted to generate email token for email: {} that is invalid ", email);
-            throw new IllegalArgumentException("Invalid password");
+            throw new IllegalArgumentException("Invalid email");
         }
 
        String emailToken =  AuthTokenGenerator.generateEmailToken();

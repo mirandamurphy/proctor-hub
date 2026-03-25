@@ -21,13 +21,10 @@ public class ValidationUtils {
         return str == null || str.trim().isEmpty();
     }
 
-
-
     public static boolean doPasswordsMatch(String password, String confirmPassword){
         return !isPasswordNullOrEmpty(password) && password.equals(confirmPassword);
    }
 
-   // validates email contains an '@'
    public static boolean emailPatternMatches(String email){
         if(email == null){
             return false;
