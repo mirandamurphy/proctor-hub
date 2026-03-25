@@ -9,24 +9,16 @@ import javax.servlet.http.HttpSession;
 
 /**
  * @author Miranda
- * * Called when logout button is clicked on Dashboard Removes username attribute
- * from session (to prevent hitting backspace and accessing secure page when
- * logged out) And invalidates session by removing all data associated with it
- * Once logged out, it redirects back to the login page
  */
 @WebServlet(urlPatterns = "/logout")
 public class LogoutServlet extends HttpServlet {
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
 
-        // when logout button is clicked, data is removed from the session
-        HttpSession session = request.getSession();
-        // remove username attribute from session
+        HttpSession session = req.getSession();
         session.removeAttribute("email");
-        // terminate user session and remove all data associated with it
         session.invalidate();
-        // once logged out, go back to login page
-        response.sendRedirect("login.jsp");
+        resp.sendRedirect(req.getContextPath()+ "/login");
     }
 }

@@ -26,12 +26,10 @@
     <p>Welcome!</p>
     <p><a href="<%= request.getContextPath() %>/logout">Logout</a></p>
         <% } else { %>
-    <p>Please log in to access the dashboard.<a href="login.jsp">Login</a></p>
+    <p><a href="<%= request.getContextPath() %>/login">Please log in to access the dashboard</a></p>
         <% } %>
 
 </div>
-
-
 <form action="logout">
     <input type="submit" value="logout">
 
