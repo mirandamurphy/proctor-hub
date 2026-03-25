@@ -13,7 +13,6 @@ public class User {
     private boolean verifiedStatus;
     private String firstName;
     private String lastName;
-    private Role role;
     private UserRole userRole;
 
 
@@ -54,14 +53,11 @@ public class User {
     public String getLastName() {
         return lastName;
     }
-    public Role getRole() {
-        return role;
-    }
     public UserRole getUserRole() {
         return userRole;
     }
     public int getRoleId(){
-        return role.getRoleId();
+        return userRole.getRoleId();
     }
     public String getInstId(){
         return userRole.getInstId();
@@ -83,9 +79,6 @@ public class User {
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
-    public void setRole(Role role) {
-        this.role = role;
-    }
     public void setUserRole(UserRole userRole) {
         this.userRole = userRole;
     }
@@ -99,7 +92,6 @@ public class User {
                 ", verifiedStatus=" + verifiedStatus +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", role=" + role +
                 ", userRole=" + userRole +
                 '}';
     }
