@@ -1,5 +1,8 @@
 package com.proctorhub.model;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * User Entity
  * @author Miranda
@@ -8,29 +11,33 @@ package com.proctorhub.model;
 public class User {
 
     private int userId;
+    private String instId;
     private String email;
-    private String password;
+    private String passwordHash;
     private boolean verifiedStatus;
     private String firstName;
     private String lastName;
-    private UserRole userRole;
+    private int roleId;
 
 
     public User (){}
 
     // User submitted registration but email verification not completed
-    public User(String email, String password, UserRole userRole) {
+    public User(String instId, String email, String passwordHash, String firstName, String lastName, int roleId) {
+        this.instId = instId;
         this.email = email;
-        this.password = password;
-        this.userRole = userRole;
+        this.passwordHash = passwordHash;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.roleId = roleId;
         this.verifiedStatus = false;
     }
 
-    public User(String email, String firstName, String lastName, String password) {
+    public User(String email, String firstName, String lastName, String passwordHash) {
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.password = password;
+        this.passwordHash = passwordHash;
         this.verifiedStatus = false;
     }
 
@@ -41,11 +48,14 @@ public class User {
     public int getUserId() {
         return userId;
     }
+    public String getInstId() {
+        return instId;
+    }
     public String getEmail() {
         return email;
     }
     public String getPasswordHash() {
-        return password;
+        return passwordHash;
     }
     public boolean getVerifiedStatus() {
         return verifiedStatus;
@@ -56,19 +66,19 @@ public class User {
     public String getLastName() {
         return lastName;
     }
-    public UserRole getUserRole() {
-        return userRole;
+    public boolean isVerifiedStatus() {
+        return verifiedStatus;
     }
-    public int getRoleId(){
-        return userRole.getRoleId();
-    }
-    public String getInstId(){
-        return userRole.getInstId();
+    public int getRoleId() {
+        return roleId;
     }
 
+    public void setInstId(String instId) {
+        this.instId = instId;
+    }
     public void setEmail(String email) {this.email = email; }
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
     public void setVerifiedStatus(boolean verifiedStatus) {
         this.verifiedStatus = verifiedStatus;
@@ -82,20 +92,20 @@ public class User {
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
-    public void setUserRole(UserRole userRole) {
-        this.userRole = userRole;
+    public void setRoleId(int roleId) {
+        this.roleId = roleId;
     }
 
     @Override
     public String toString() {
         return "User{" +
                 "userId=" + userId +
+                ", instId='" + instId + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
                 ", verifiedStatus=" + verifiedStatus +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", userRole=" + userRole +
+                ", roleId=" + roleId +
                 '}';
     }
 }

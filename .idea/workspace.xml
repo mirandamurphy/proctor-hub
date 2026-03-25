@@ -9,18 +9,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="change user verification_status to update on instId instead of email">
-      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update UserDao to reflect change using only UserRole">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/EmailSender.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/UserRole.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/UserRole.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -99,6 +95,9 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar!/javax/servlet/http/HttpSession.class" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="JvmLoggingSettingsStorage">
+    <option name="loggerId" value="Slf4j" />
   </component>
   <component name="LogFilters">
     <option name="FILTER_ERRORS" value="false" />
@@ -414,31 +413,7 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="2173000" />
-    </task>
-    <task id="LOCAL-00080" summary="Fixes during meeting">
-      <option name="closed" value="true" />
-      <created>1772721174655</created>
-      <option name="number" value="00080" />
-      <option name="presentableId" value="LOCAL-00080" />
-      <option name="project" value="LOCAL" />
-      <updated>1772721174655</updated>
-    </task>
-    <task id="LOCAL-00081" summary="Fixes during meeting">
-      <option name="closed" value="true" />
-      <created>1772721197696</created>
-      <option name="number" value="00081" />
-      <option name="presentableId" value="LOCAL-00081" />
-      <option name="project" value="LOCAL" />
-      <updated>1772721197696</updated>
-    </task>
-    <task id="LOCAL-00082" summary="Update SQL statement in isValidInstitutionId()">
-      <option name="closed" value="true" />
-      <created>1772723321687</created>
-      <option name="number" value="00082" />
-      <option name="presentableId" value="LOCAL-00082" />
-      <option name="project" value="LOCAL" />
-      <updated>1772723321687</updated>
+      <workItem from="1774456185578" duration="4214000" />
     </task>
     <task id="LOCAL-00083" summary="Add hidden email field to allow verification status to update">
       <option name="closed" value="true" />
@@ -808,7 +783,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774455160982</updated>
     </task>
-    <option name="localTasksCounter" value="129" />
+    <task id="LOCAL-00129" summary="created new method in UserService for to validate inputs">
+      <option name="closed" value="true" />
+      <created>1774458517326</created>
+      <option name="number" value="00129" />
+      <option name="presentableId" value="LOCAL-00129" />
+      <option name="project" value="LOCAL" />
+      <updated>1774458517327</updated>
+    </task>
+    <task id="LOCAL-00130" summary="remove Role reference from User class to simplify, and only use UserRole">
+      <option name="closed" value="true" />
+      <created>1774458595396</created>
+      <option name="number" value="00130" />
+      <option name="presentableId" value="LOCAL-00130" />
+      <option name="project" value="LOCAL" />
+      <updated>1774458595396</updated>
+    </task>
+    <task id="LOCAL-00131" summary="update UserDao to reflect change using only UserRole">
+      <option name="closed" value="true" />
+      <created>1774458685098</created>
+      <option name="number" value="00131" />
+      <option name="presentableId" value="LOCAL-00131" />
+      <option name="project" value="LOCAL" />
+      <updated>1774458685098</updated>
+    </task>
+    <option name="localTasksCounter" value="132" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -826,9 +825,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fix Object reference names in User and UserRole, add extra getters for roleId, instId" />
-    <MESSAGE value="Remove user lists from Role, add toString()" />
-    <MESSAGE value="remove classes not needed (student, prof, dc)" />
     <MESSAGE value="reconnect to proper schema, add getEmailsByInstId()" />
     <MESSAGE value="add method to display all users in a list" />
     <MESSAGE value="generalize getUsersByRole() to allow roleName to be input" />
@@ -851,7 +847,10 @@
     <MESSAGE value="add fname/lname input to register.jsp" />
     <MESSAGE value="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId" />
     <MESSAGE value="change user verification_status to update on instId instead of email" />
-    <option name="LAST_COMMIT_MESSAGE" value="change user verification_status to update on instId instead of email" />
+    <MESSAGE value="created new method in UserService for to validate inputs" />
+    <MESSAGE value="remove Role reference from User class to simplify, and only use UserRole" />
+    <MESSAGE value="update UserDao to reflect change using only UserRole" />
+    <option name="LAST_COMMIT_MESSAGE" value="update UserDao to reflect change using only UserRole" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

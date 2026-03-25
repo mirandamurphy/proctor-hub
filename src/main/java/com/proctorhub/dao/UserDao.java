@@ -51,12 +51,12 @@ public class UserDao {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(INSERT_NEW_USER)) {
 
-            stmt.setString(1, user.getUserRole().getInstId());
+            stmt.setString(1, user.getInstId());
             stmt.setString(2, user.getEmail());
             stmt.setString(3, user.getFirstName());
             stmt.setString(4, user.getLastName());
             stmt.setString(5, user.getPasswordHash());
-            stmt.setInt(6, user.getUserRole().getRoleId());
+            stmt.setInt(6, user.getRoleId());
 
             int rowCount = stmt.executeUpdate();
             return rowCount > 0; // return true if insert was successful
@@ -141,11 +141,9 @@ public class UserDao {
 
             try(ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    UserRole userRole = new UserRole();
-                    userRole.setInstId(rs.getString("institution_id"));
 
                     User user = new User();
-                    user.setUserRole(userRole);
+                    user.setInstId(rs.getString("institution_id"));
                     user.setEmail(rs.getString("email"));
                     user.setFirstName(rs.getString("first_name"));
                     user.setLastName(rs.getString("last_name"));

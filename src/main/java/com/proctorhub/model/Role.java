@@ -18,6 +18,9 @@ public class Role {
 
     }
 
+    public Role(int roleId) {
+    }
+
     public int getRoleId() {
         return roleId;
     }

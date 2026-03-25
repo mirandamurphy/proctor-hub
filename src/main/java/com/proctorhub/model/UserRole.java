@@ -7,39 +7,40 @@ package com.proctorhub.model;
  */
 public class UserRole {
     private String instId;
-    private Role role;
+    private int roleId;
 
 
     public UserRole(){}
 
 
-    public UserRole(String instId, Role role){
+    public UserRole(String instId, int roleId){
         this.instId = instId;
-        this.role = role;
+        this.roleId = roleId;
     }
+
 
     public String getInstId() {
         return instId;
     }
-    public Role getRole() {
-        return role;
-    }
+
     public int getRoleId(){
-        return role.getRoleId();
+        return roleId;
     }
+
 
     public void setInstId(String instId) {
         this.instId = instId;
     }
-    public void setRole(Role role) {
-        this.role = role;
+
+    public void setRoleId(int roleId) {
+        this.roleId = roleId;
     }
 
     @Override
     public String toString() {
         return "UserRole{" +
                 "instId='" + instId + '\'' +
-                ", role=" + role +
+                ", roleId=" + roleId +
                 '}';
     }
 }

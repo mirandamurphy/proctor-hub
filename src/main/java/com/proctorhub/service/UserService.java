@@ -1,6 +1,7 @@
 package com.proctorhub.service;
 
 import com.proctorhub.BCrypt.BCrypt;
+import com.proctorhub.model.Role;
 import com.proctorhub.model.User;
 import com.proctorhub.model.UserRole;
 import com.proctorhub.dao.UserDao;
@@ -59,28 +60,24 @@ public class UserService implements AuthService {
         }
     }
 
-     public void createNewUser(String instId, String email, String firstName, String lastName, String password){
-        User user = new User(email, firstName, lastName, password);
+    // creates new user and gets roleId for instId entered
+     public void createNewUser(String instId, String email, String firstName, String lastName, String passwordHash){
         int roleId = userRoleDao.getRoleByInstId(instId);
-        user.setUserRole();
+        User user = new User(instId, email, firstName, lastName, passwordHash, roleId);
         userDao.insertNewUser(user);
      }
 
+
     public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
 
-        validateRegistrationInput(instId, email, password, confirmPassword);
+        validateRegistrationInput(instId, email, firstName, lastName, password, confirmPassword);
 
+        // hash password
         confirmPassword = null;
-        password = BCrypt.hashpw(password, BCrypt.gensalt());
+        String passwordHash = BCrypt.hashpw(password, BCrypt.gensalt());
+        password = null;
 
-
-        User user = new User(email, password, instId);
-
-
-        // assign role based on instId
-        Optional<UserRole> userRole = userRoleDao.getRoleForInstitutionId(user.getUserRole());
-        user.setUserRole(userRole.orElse(null));
-        userDao.createUser(user);
+        createNewUser(instId, email, firstName, lastName, passwordHash);
 
     }
 
