@@ -10,7 +10,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update order of methods">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -392,15 +396,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="12466000" />
-    </task>
-    <task id="LOCAL-00075" summary="Add /WEB-INF/ to beginning to register.jsp servlet">
-      <option name="closed" value="true" />
-      <created>1772653002910</created>
-      <option name="number" value="00075" />
-      <option name="presentableId" value="LOCAL-00075" />
-      <option name="project" value="LOCAL" />
-      <updated>1772653002910</updated>
+      <workItem from="1774386125452" duration="14853000" />
     </task>
     <task id="LOCAL-00076" summary="Fix LoginServlet to work with UserService class">
       <option name="closed" value="true" />
@@ -786,7 +782,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774450351320</updated>
     </task>
-    <option name="localTasksCounter" value="124" />
+    <task id="LOCAL-00124" summary="update order of methods">
+      <option name="closed" value="true" />
+      <created>1774450398768</created>
+      <option name="number" value="00124" />
+      <option name="presentableId" value="LOCAL-00124" />
+      <option name="project" value="LOCAL" />
+      <updated>1774450398768</updated>
+    </task>
+    <option name="localTasksCounter" value="125" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

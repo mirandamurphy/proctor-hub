@@ -82,7 +82,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e) {
-            LOG.error("SQL Exception while checking if email exists ", e);
+            LOG.error("SQL Exception while checking if email: {} exists ", email, e);
         }
         return false;
     }
@@ -105,7 +105,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e){
-            LOG.error("SQL Exception while getting user by email", e);
+            LOG.error("SQL Exception while getting user by email: {} ", email,  e);
         }
         return null;
     }
@@ -126,7 +126,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e) {
-            LOG.error("SQL exception while checking if login credentials exist ",  e);
+            LOG.error("SQL exception while checking if login credentials exist for email: {} ", email,  e);
         }
         return false;
     }
@@ -183,7 +183,7 @@ public class UserDao {
             }
 
         } catch (SQLException e) {
-            LOG.error("SQL exception while getting emails by instId ", e);
+            LOG.error("SQL exception while getting emails by instId: {} ", instId,  e);
         }
         return instIdToEmailMap;
     }
@@ -226,7 +226,7 @@ public class UserDao {
             stmt.execute();
 
         } catch (SQLException e) {
-            LOG.error("SQL exception while deleting user ", e);
+            LOG.error("SQL exception while deleting user by inst id: {} ", instId, e);
         }
     }
 

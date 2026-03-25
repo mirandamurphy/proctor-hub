@@ -1,75 +1,59 @@
 package com.proctorhub.dao;
-
-import com.proctorhub.model.UserRole;
-
 import com.proctorhub.data.MySQLConnection;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Optional;
 
 /**
  * @author Miranda
  */
 public class UserRoleDao {
 
-    /**
-     * Method to determine if the user entered institutionId at registration is in the database
-     *
-     * @param institutionId institutionId user entered at registration
-     * @return true if valid institutionId was entered
-     */
+    private static final Logger LOG = LoggerFactory.getLogger(UserRoleDao.class);
 
-    public boolean isValidInstitutionId(String institutionId) throws IllegalArgumentException{
-        final String VALIDATE_INST_ID_QUERY = "SELECT 1 FROM user_role WHERE institution_id = ?";
-        try (Connection connection = MySQLConnection.getConnectionToDatabase();
-             PreparedStatement statement = connection.prepareStatement(VALIDATE_INST_ID_QUERY)) {
+    // called during reg, checks if instId exists
+    private static final String DOES_INST_ID_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE institution_id = ?)";
+    private static final String GET_ROLE_ID_BY_INST_ID = "SELECT role_id FROM user_role WHERE institution_id = ?";
 
-            statement.setString(1, institutionId);
 
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.isBeforeFirst()) {
-                    return true;
+    //determine if the user entered institutionId at registration is in the database
+    public boolean doesInstIdExist(String instId) {
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(DOES_INST_ID_EXIST)) {
+
+            stmt.setString(1, instId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBoolean(1); // return true if instId exists
                 }
             }
-        } catch (ClassNotFoundException | SQLException exception) {
-            throw new DataAccessException("Error validating institution ID", exception);
+        } catch (SQLException e) {
+            LOG.error("SQL Exception while checking if instId: {} exists ", instId, e);
         }
         return false;
     }
 
+    // take user entered instId at reg and find role assigned in database
+    public int getRoleByInstId(String instId){
 
-    /**
-     * Method to get institution assigned user role based on institution id
-     *
-     * @param institutionId institutionId user entered at registration
-     * @return user role
-     */
-    public Optional<UserRole> getRoleByInstitutionId(String institutionId) throws DataAccessException {
-        final String ASSIGN_ROLE_QUERY = "SELECT ROLE_ID, institution_id, role_name FROM user_role WHERE INSTITUTION_ID = ?";
-        try (Connection connection = MySQLConnection.getConnectionToDatabase();
-             PreparedStatement statement = connection.prepareStatement(ASSIGN_ROLE_QUERY)) {
+        try (Connection connection = MySQLConnection.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(GET_ROLE_ID_BY_INST_ID)) {
 
-            statement.setString(1, institutionId);
-
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.next()) {
-
-                    return Optional.of(
-                            new UserRole(
-                                    resultSet.getString("institution_id"),
-                                    resultSet.getInt("role_id"),
-                                    resultSet.getString("role_name")
-                            )
-                    );
-                } return Optional.empty();
+            stmt.setString(1, instId);
+            try(ResultSet rs = stmt.executeQuery()) {
+                if(rs.next()){
+                    return rs.getInt("role_id");
+                }
             }
-        } catch (ClassNotFoundException | SQLException exception) {
-            throw new DataAccessException("Error retrieving role based on institution ID", exception);
+        } catch (SQLException e) {
+            LOG.error("SQL Exception while getting role by inst id {} ", instId,  e);
         }
+        return -1; // if no id found
     }
+
 }
 
 

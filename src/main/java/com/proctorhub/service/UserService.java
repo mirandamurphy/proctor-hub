@@ -25,7 +25,7 @@ public class UserService implements AuthService {
 
     public void registerUser(String instId, String email, String password, String confirmPassword) throws InvalidCredentialsException {
 
-        if (!userRoleDao.isValidInstitutionId(instId)) {
+        if (!userRoleDao.doesInstI(instId)) {
             throw new InvalidCredentialsException("Institution ID does not exist in system");
         }
 
@@ -51,7 +51,7 @@ public class UserService implements AuthService {
 
 
         // assign role based on instId
-        Optional<UserRole> userRole = userRoleDao.getRoleByInstitutionId(user.getUserRole());
+        Optional<UserRole> userRole = userRoleDao.getRoleForInstitutionId(user.getUserRole());
         user.setUserRole(userRole.orElse(null));
         userDao.createUser(user);
 
