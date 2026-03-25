@@ -73,7 +73,7 @@ class ValidationUtilsTest {
 
     @Test
     void doPasswordsMatch_validPasswordsThatMatchShouldReturnTrue() {
-        assertFalse(ValidationUtils.doPasswordsMatch("password", "password"));
+        assertTrue(ValidationUtils.doPasswordsMatch("password", "password"));
     }
 
     @Test

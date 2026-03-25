@@ -32,7 +32,7 @@ public class ValidationUtils {
         if(email == null){
             return false;
         }
-       String regexPattern = "^(.+)@(\\S+)$";
+       String regexPattern = "^[^\\s@]+@[^\\s@]+$";
        return Pattern.compile(regexPattern).matcher(email).matches();
    }
 
