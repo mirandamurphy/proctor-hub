@@ -25,7 +25,7 @@ public class UserDao {
     // called during reg, checks if email is already associated with an account
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
     // called during reg, inserts new user into database
-    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id) values (?, ?, ?, ?)";
+    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id, first_name, last_name) values (?, ?, ?, ?)";
     // called during account verification, updated status to verified
     private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE EMAIL = ?";
     // called during login, checks if credentials user entered are in the database
@@ -39,6 +39,9 @@ public class UserDao {
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
+    private static final String UPDATE_USER_PSWD = "UPDATE user SET password_hash = ? WHERE institution_id = ?";
+
+    private static final String DELETE_USER_BY_INST_ID = "DELETE FROM user WHERE institution_id = ?";
 
 
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
@@ -71,6 +74,8 @@ public class UserDao {
             stmt.setString(2, user.getPasswordHash());
             stmt.setInt(3, user.getRole().getRoleId());
             stmt.setString(4, user.getUserRole().getInstId());
+            stmt.setString(5, user.getFirstName());
+            stmt.setString(6, user.getLastName());
 
             int rowCount = stmt.executeUpdate();
             return rowCount > 0; // return true if insert was successful
@@ -198,6 +203,20 @@ public class UserDao {
         }
         return instIdToEmailMap;
     }
+
+    public void deleteUserByInstId(String instId){
+        try(Connection connection = MySQLConnection.getInstance().getConnection();
+        PreparedStatement stmt = connection.prepareStatement(DELETE_USER_BY_INST_ID)) {
+            logConnectionSuccessful();
+
+            stmt.setString(1, instId);
+            stmt.execute();
+
+        } catch (SQLException e) {
+            LOG.error("SQL exception while deleting user ", e);
+        }
+    }
+
 
 
     private static void logConnectionSuccessful() {
