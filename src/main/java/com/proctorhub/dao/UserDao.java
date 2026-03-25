@@ -32,6 +32,7 @@ public class UserDao {
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
     private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
+    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM USER WHERE email = ? AND password = ?";
 
     private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
 
@@ -109,9 +110,30 @@ public class UserDao {
                 }
             }
         } catch (SQLException e){
-            LOG.error("SQL Exception, error getting user by email", e);
+            LOG.error("SQL Exception while getting user by email", e);
         }
         return null;
+    }
+
+    public boolean doLoginCredentialsExist(String email, String password){
+        try(Connection connection = MySQLConnection.getInstance().getConnection();
+            PreparedStatement stmt = connection.prepareStatement(GET_USER_BY_LOGIN_CRED)){
+            logConnectionSuccessful();
+
+            stmt.setString(1, email);
+            stmt.setString(2, password);
+
+            try(ResultSet rs = stmt.executeQuery()){
+                if (rs.next()) {
+                    return rs.getBoolean(1); // returns true if login credentials exist in table
+                }
+            }
+        } catch (SQLException e) {
+            LOG.error("SQL exception while checking if login credentials exist ",  e);
+        }
+
+        // if there is no match, return false (not a valid user)
+        return false;
     }
 
     // displays filtered list of users by role
