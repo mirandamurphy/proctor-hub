@@ -9,14 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update UserDao to reflect change using only UserRole">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/EmailSender.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Update email code sending to be more realistic">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/UserRole.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/UserRole.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/AccountVerification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -413,23 +410,7 @@
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
       <workItem from="1774386125452" duration="18030000" />
-      <workItem from="1774456185578" duration="4214000" />
-    </task>
-    <task id="LOCAL-00083" summary="Add hidden email field to allow verification status to update">
-      <option name="closed" value="true" />
-      <created>1772729492330</created>
-      <option name="number" value="00083" />
-      <option name="presentableId" value="LOCAL-00083" />
-      <option name="project" value="LOCAL" />
-      <updated>1772729492331</updated>
-    </task>
-    <task id="LOCAL-00084" summary="Add HikariCP Maven dependency">
-      <option name="closed" value="true" />
-      <created>1774294773553</created>
-      <option name="number" value="00084" />
-      <option name="presentableId" value="LOCAL-00084" />
-      <option name="project" value="LOCAL" />
-      <updated>1774294773554</updated>
+      <workItem from="1774456185578" duration="5699000" />
     </task>
     <task id="LOCAL-00085" summary="Add double-check locking so it only locks 1x during creation instead of every time it is called">
       <option name="closed" value="true" />
@@ -807,7 +788,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774458685098</updated>
     </task>
-    <option name="localTasksCounter" value="132" />
+    <task id="LOCAL-00132" summary="update User and UserRole to have simple getter/setter, create methods in UserService for reg, input validation">
+      <option name="closed" value="true" />
+      <created>1774460488571</created>
+      <option name="number" value="00132" />
+      <option name="presentableId" value="LOCAL-00132" />
+      <option name="project" value="LOCAL" />
+      <updated>1774460488571</updated>
+    </task>
+    <task id="LOCAL-00133" summary="Update email code sending to be more realistic">
+      <option name="closed" value="true" />
+      <created>1774461023084</created>
+      <option name="number" value="00133" />
+      <option name="presentableId" value="LOCAL-00133" />
+      <option name="project" value="LOCAL" />
+      <updated>1774461023084</updated>
+    </task>
+    <option name="localTasksCounter" value="134" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -825,8 +822,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="reconnect to proper schema, add getEmailsByInstId()" />
-    <MESSAGE value="add method to display all users in a list" />
     <MESSAGE value="generalize getUsersByRole() to allow roleName to be input" />
     <MESSAGE value="update createUser() method to check return value of executeUpdate()" />
     <MESSAGE value="update exception handling with better logging, move SQL queries to top of class" />
@@ -850,7 +845,9 @@
     <MESSAGE value="created new method in UserService for to validate inputs" />
     <MESSAGE value="remove Role reference from User class to simplify, and only use UserRole" />
     <MESSAGE value="update UserDao to reflect change using only UserRole" />
-    <option name="LAST_COMMIT_MESSAGE" value="update UserDao to reflect change using only UserRole" />
+    <MESSAGE value="update User and UserRole to have simple getter/setter, create methods in UserService for reg, input validation" />
+    <MESSAGE value="Update email code sending to be more realistic" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update email code sending to be more realistic" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

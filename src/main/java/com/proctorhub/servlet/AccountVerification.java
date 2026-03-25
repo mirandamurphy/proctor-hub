@@ -1,6 +1,7 @@
 package com.proctorhub.servlet;
 
 import com.proctorhub.dao.UserDao;
+import com.proctorhub.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,17 +34,13 @@ public class AccountVerification extends HttpServlet {
 
         LOGGER.info("Email: {} Email Token: {}", email, emailToken);
 
-        UserDao userDao = new UserDao();
-
-        if(Objects.equals(enteredEmailToken, emailToken)){
-            LOGGER.info("[EMAIL TOKENS MATCH]: Email: {} Email Token: {} ", email, emailToken);
-            userDao.updateVerificationStatus(instId);
-            LOGGER.info("Verifying user with instId: {} and email: {} ", instId, email);
+        UserService userService = new UserService();
+        try{
+            userService.validateAccount(instId, enteredEmailToken, emailToken);
             resp.sendRedirect(req.getContextPath() + "/login");
-            LOGGER.info("[REDIRECT] to LoginServlet");
-        } else {
-            String displayMessage = "Invalid code";
-            req.getSession().setAttribute("displayMsg", displayMessage);
+        } catch (IllegalArgumentException e) {
+            LOGGER.error("IllegalArgumentException: ", e);
+            req.getSession().setAttribute("displayMsg", e);
             // TODO: something to generate new email token, button to click maybe?
             // String newEmailToken = AuthTokenGenerator.generateEmailToken();
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);

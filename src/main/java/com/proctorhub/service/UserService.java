@@ -11,6 +11,8 @@ import com.proctorhub.util.ValidationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Objects;
+
 
 /**
  * This class coordinates UserDao and UserRoleDao and holds business logic (validations)
@@ -65,6 +67,13 @@ public class UserService implements AuthService {
         }
     }
 
+    public void validateEmailTokenInput(String enteredEmailToken, String emailToken){
+        if(!Objects.equals(enteredEmailToken, emailToken)){
+            LOGGER.warn("Account verification tokens do not match");
+            throw new IllegalArgumentException("Code does not match");
+        }
+    }
+
     // creates new user and gets roleId for instId entered
      public void createNewUser(String instId, String email, String firstName, String lastName, String passwordHash){
         int roleId = userRoleDao.getRoleByInstId(instId);
@@ -83,7 +92,11 @@ public class UserService implements AuthService {
         password = null;
 
         createNewUser(instId, email, firstName, lastName, passwordHash);
+    }
 
+    public void validateAccount(String instId, String enteredToken, String emailToken){
+        validateEmailTokenInput(enteredToken, emailToken);
+        userDao.updateVerificationStatus(instId);
     }
 
     public User verifyLoginCredentials(String email, String password) throws InvalidCredentialsException {
