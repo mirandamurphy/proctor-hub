@@ -20,8 +20,8 @@ import java.util.Objects;
 public class UserService {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserService.class);
 
-    private UserDao userDao;
-    private UserRoleDao userRoleDao;
+    private final UserDao userDao;
+    private final UserRoleDao userRoleDao;
 
     public UserService(UserDao userDao, UserRoleDao userRoleDao) {
         this.userDao = userDao;
