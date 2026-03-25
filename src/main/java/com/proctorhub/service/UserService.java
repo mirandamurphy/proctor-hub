@@ -13,6 +13,7 @@ import java.util.Objects;
 
 /**
  * This class coordinates UserDao and UserRoleDao and holds business logic (validations)
+ *
  * @author Miranda
  */
 
@@ -22,36 +23,33 @@ public class UserService {
     private UserDao userDao;
     private UserRoleDao userRoleDao;
 
-    public UserService(UserDao userDao, UserRoleDao userRoleDao){
+    public UserService(UserDao userDao, UserRoleDao userRoleDao) {
         this.userDao = userDao;
         this.userRoleDao = userRoleDao;
     }
 
-    public UserService() {
-    }
-
-    private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
-        if(!userRoleDao.doesInstIdExist(instId)){
+    private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
+        if (!userRoleDao.doesInstIdExist(instId)) {
             LOGGER.warn("Registration attempt with invalid inst id");
             throw new IllegalArgumentException("Inst id does not exist");
         }
 
-        if(!ValidationUtils.emailPatternMatches(email)){
+        if (!ValidationUtils.emailPatternMatches(email)) {
             LOGGER.warn("Registration attempt with invalid email format");
             throw new IllegalArgumentException("Invalid email format");
         }
 
-        if(userDao.doesEmailExist(email)){
+        if (userDao.doesEmailExist(email)) {
             LOGGER.warn("Registration attempt with email already registered to an account");
             throw new IllegalArgumentException("Email already registered to an account");
         }
 
-        if(ValidationUtils.isNameNullOrEmpty(firstName)){
+        if (ValidationUtils.isNameNullOrEmpty(firstName)) {
             LOGGER.warn("Registration attempt with empty First Name");
             throw new IllegalArgumentException("First Name is empty");
         }
 
-        if(ValidationUtils.isNameNullOrEmpty(lastName)){
+        if (ValidationUtils.isNameNullOrEmpty(lastName)) {
             LOGGER.warn("Registration attempt with empty Last Name");
             throw new IllegalArgumentException("Last Name is empty");
         }
@@ -62,56 +60,56 @@ public class UserService {
         }
     }
 
-    public void validateEmailTokenInput(String enteredEmailToken, String emailToken){
-        if(!Objects.equals(enteredEmailToken, emailToken)){
+    public void validateEmailTokenInput(String enteredEmailToken, String emailToken) {
+        if (!Objects.equals(enteredEmailToken, emailToken)) {
             LOGGER.warn("Account verification tokens do not match");
             throw new IllegalArgumentException("Code does not match");
         }
     }
 
     // creates new user and gets roleId for instId entered
-     public void createNewUser(String instId, String email, String firstName, String lastName, String passwordHash){
+    public void createNewUser(String instId, String email, String firstName, String lastName, String passwordHash) {
         int roleId = userRoleDao.getRoleByInstId(instId);
         User user = new User(instId, email, firstName, lastName, passwordHash, roleId);
         userDao.insertNewUser(user);
-     }
+    }
 
-
-    public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword){
-
-        validateRegistrationInput(instId, email, firstName, lastName, password, confirmPassword);
-
+    public String hashPassword(String password, String confirmPassword){
         // hash password
         confirmPassword = null;
         String passwordHash = BCrypt.hashpw(password, BCrypt.gensalt());
         password = null;
-
-        createNewUser(instId, email, firstName, lastName, passwordHash);
+        return passwordHash;
     }
 
-    public void validateAccount(String instId, String enteredToken, String emailToken){
+    public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
+        validateRegistrationInput(instId, email, firstName, lastName, password, confirmPassword);
+
+    }
+
+    public void validateAccount(String instId, String enteredToken, String emailToken) {
         validateEmailTokenInput(enteredToken, emailToken);
         userDao.updateVerificationStatus(instId);
     }
 
-    public User verifyLoginCredentials(String email, String enteredPassword){
+    public User verifyLoginCredentials(String email, String enteredPassword) {
         if (!userDao.doesEmailExist(email)) {
             LOGGER.warn("Login attempt with email that does not exist in system");
             throw new IllegalArgumentException("Email does not exist in system");
         }
-    User user = userDao.getUserByEmail(email);
-    String passwordHash = user.getPasswordHash();
+        User user = userDao.getUserByEmail(email);
+        String passwordHash = user.getPasswordHash();
 
-    if(!BCrypt.checkpw(enteredPassword, passwordHash)) {
-        LOGGER.warn("Attempted login with passwords that do not match");
-        throw new IllegalArgumentException("Invalid password");
-    }
+        if (!BCrypt.checkpw(enteredPassword, passwordHash)) {
+            LOGGER.warn("Attempted login with passwords that do not match");
+            throw new IllegalArgumentException("Invalid password");
+        }
 
-    if(!user.getVerifiedStatus()) {
-        LOGGER.warn("Attempted login with an account that is not verified");
-        throw new IllegalArgumentException("Account is not verified. Please verify account by email.");
-    }
-    return user;
+        if (!user.getVerifiedStatus()) {
+            LOGGER.warn("Attempted login with an account that is not verified");
+            throw new IllegalArgumentException("Account is not verified. Please verify account by email.");
+        }
+        return user;
     }
 }
 
