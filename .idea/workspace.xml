@@ -9,7 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
     </list>
@@ -393,31 +393,7 @@
       <workItem from="1772837099977" duration="2783000" />
       <workItem from="1774292046063" duration="7621000" />
       <workItem from="1774352545031" duration="31151000" />
-      <workItem from="1774386125452" duration="9368000" />
-    </task>
-    <task id="LOCAL-00064" summary="Fix doesEmailExist() to only return true if email does exist in db, not if query executed">
-      <option name="closed" value="true" />
-      <created>1772649055286</created>
-      <option name="number" value="00064" />
-      <option name="presentableId" value="LOCAL-00064" />
-      <option name="project" value="LOCAL" />
-      <updated>1772649055286</updated>
-    </task>
-    <task id="LOCAL-00065" summary="Remove DAO instances from User">
-      <option name="closed" value="true" />
-      <created>1772649494606</created>
-      <option name="number" value="00065" />
-      <option name="presentableId" value="LOCAL-00065" />
-      <option name="project" value="LOCAL" />
-      <updated>1772649494606</updated>
-    </task>
-    <task id="LOCAL-00066" summary="Remove DAO instances from User">
-      <option name="closed" value="true" />
-      <created>1772649804646</created>
-      <option name="number" value="00066" />
-      <option name="presentableId" value="LOCAL-00066" />
-      <option name="project" value="LOCAL" />
-      <updated>1772649804646</updated>
+      <workItem from="1774386125452" duration="10513000" />
     </task>
     <task id="LOCAL-00067" summary="Update UserRoleDao to use new UserRole constructor">
       <option name="closed" value="true" />
@@ -787,7 +763,31 @@
       <option name="project" value="LOCAL" />
       <updated>1774446890024</updated>
     </task>
-    <option name="localTasksCounter" value="113" />
+    <task id="LOCAL-00113" summary="update logging for doesEmailExist() in UserDao to produce a better error msg">
+      <option name="closed" value="true" />
+      <created>1774447300525</created>
+      <option name="number" value="00113" />
+      <option name="presentableId" value="LOCAL-00113" />
+      <option name="project" value="LOCAL" />
+      <updated>1774447300525</updated>
+    </task>
+    <task id="LOCAL-00114" summary="change name of updateVerificationStatus()">
+      <option name="closed" value="true" />
+      <created>1774447583660</created>
+      <option name="number" value="00114" />
+      <option name="presentableId" value="LOCAL-00114" />
+      <option name="project" value="LOCAL" />
+      <updated>1774447583660</updated>
+    </task>
+    <task id="LOCAL-00115" summary="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does">
+      <option name="closed" value="true" />
+      <created>1774447807189</created>
+      <option name="number" value="00115" />
+      <option name="presentableId" value="LOCAL-00115" />
+      <option name="project" value="LOCAL" />
+      <updated>1774447807189</updated>
+    </task>
+    <option name="localTasksCounter" value="116" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -805,9 +805,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add shutdownDataSource() to be called to close entire connection pool" />
-    <MESSAGE value="Create Logger in AuthServiceDecorator" />
-    <MESSAGE value="change institutionId to instId" />
     <MESSAGE value="map out decorator pattern" />
     <MESSAGE value="add new DDL" />
     <MESSAGE value="Create two methods for generating secure, String auth tokens" />
@@ -830,7 +827,10 @@
     <MESSAGE value="update exception handling with better logging, move SQL queries to top of class" />
     <MESSAGE value="fix return on doesEmailExist()" />
     <MESSAGE value="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row" />
-    <option name="LAST_COMMIT_MESSAGE" value="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row" />
+    <MESSAGE value="update logging for doesEmailExist() in UserDao to produce a better error msg" />
+    <MESSAGE value="change name of updateVerificationStatus()" />
+    <MESSAGE value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
+    <option name="LAST_COMMIT_MESSAGE" value="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

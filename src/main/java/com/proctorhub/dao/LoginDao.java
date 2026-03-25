@@ -12,7 +12,7 @@ import java.sql.SQLException;
  */
 public class LoginDao {
 
-    private static final String LOGIN_QUERY = "SELECT * FROM USER WHERE email = ? AND password = ?";
+
 
 
 
