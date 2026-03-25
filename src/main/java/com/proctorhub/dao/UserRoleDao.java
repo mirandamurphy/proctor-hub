@@ -15,7 +15,7 @@ public class UserRoleDao {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserRoleDao.class);
 
     // called during reg, checks if instId exists
-    private static final String DOES_INST_ID_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE institution_id = ?)";
+    private static final String DOES_INST_ID_EXIST = "SELECT EXISTS(SELECT 1 FROM user_role WHERE institution_id = ?)";
     private static final String GET_ROLE_ID_BY_INST_ID = "SELECT role_id FROM user_role WHERE institution_id = ?";
 
 
