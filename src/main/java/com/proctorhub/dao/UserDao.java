@@ -1,11 +1,9 @@
 package com.proctorhub.dao;
 
 import com.proctorhub.model.User;
-import com.proctorhub.model.UserRole;
 import com.proctorhub.data.MySQLConnection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,8 +28,6 @@ public class UserDao {
     private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
     // called during login, checks if credentials user entered are in the database
     private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM user WHERE email = ? AND password_hash = ?";
-    // get password hash by email entered at login
-    private static final String GET_PSWD_HASH_BY_EMAIL = "SELECT password_hash FROM user WHERE email = ?";
     // filters users by role, to display list in JSP pages
     private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.first_name, user.last_name, user.institution_id FROM user " +
             "JOIN user_role ON user.institution_id = user_role.institution_id " +
@@ -110,7 +106,6 @@ public class UserDao {
         }
         return null;
     }
-
 
 
     // called during login, checks if credentials user entered are in the database

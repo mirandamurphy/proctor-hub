@@ -68,13 +68,17 @@ public class UserService {
     }
 
     // creates new user and gets roleId for instId entered
-    public void createNewUser(String instId, String email, String firstName, String lastName, String passwordHash) {
+    public boolean createNewUser(String instId, String email, String firstName, String lastName, String passwordHash) {
         int roleId = userRoleDao.getRoleByInstId(instId);
         User user = new User(instId, email, firstName, lastName, passwordHash, roleId);
-        userDao.insertNewUser(user);
+        if(userDao.insertNewUser(user)){
+            LOGGER.info("Successfully inserted new user with inst id: {} and email: {} ", instId, email);
+            return true;
+        }
+        return false;
     }
 
-    public String hashPassword(String password, String confirmPassword){
+    public String hashPassword(String password, String confirmPassword) {
         // hash password
         confirmPassword = null;
         String passwordHash = BCrypt.hashpw(password, BCrypt.gensalt());
@@ -93,23 +97,27 @@ public class UserService {
     }
 
     public User verifyLoginCredentials(String email, String enteredPassword) {
-        if (!userDao.doesEmailExist(email)) {
-            LOGGER.warn("Login attempt with email that does not exist in system");
+        User user = userDao.getUserByEmail(email);
+        if(user == null){
+            LOGGER.warn("Login attempt with email: {} that does not exist in system", email);
             throw new IllegalArgumentException("Email does not exist in system");
         }
-        User user = userDao.getUserByEmail(email);
-        String passwordHash = user.getPasswordHash();
 
-        if (!BCrypt.checkpw(enteredPassword, passwordHash)) {
+        validatePassword(enteredPassword, user.getPasswordHash());
+
+            if (!user.getVerifiedStatus()) {
+                LOGGER.warn("Attempted login with an account that is not verified");
+                throw new IllegalArgumentException("Account is not verified. Please verify account by email.");
+            }
+            return user;
+        }
+
+
+    public void validatePassword(String enteredPassword, String passwordHash) {
+        if (passwordHash == null || !BCrypt.checkpw(enteredPassword, passwordHash)) {
             LOGGER.warn("Attempted login with passwords that do not match");
-            throw new IllegalArgumentException("Invalid password");
+            throw new IllegalArgumentException("Invalid email or password");
         }
-
-        if (!user.getVerifiedStatus()) {
-            LOGGER.warn("Attempted login with an account that is not verified");
-            throw new IllegalArgumentException("Account is not verified. Please verify account by email.");
-        }
-        return user;
     }
 }
 

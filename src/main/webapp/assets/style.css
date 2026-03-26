@@ -78,7 +78,8 @@
 /* Body: Register and Login Page */
 
 body.login-page,
-body.register-page {
+body.register-page,
+body.verify-page {
     min-height: 100%;
     display: flex;
     flex-direction: column;
@@ -89,7 +90,8 @@ body.register-page {
 /** Wrappers **/
 
 .login-wrapper,
-.register-wrapper {
+.register-wrapper,
+.verify-wrapper {
     width: 100%;
     max-width: 24rem;
     margin-left: auto;
