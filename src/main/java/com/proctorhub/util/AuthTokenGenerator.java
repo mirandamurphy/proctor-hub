@@ -6,7 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Generates Authentication Tokens
+ * This class generates secure authentication tokens using Base64 Encoding
  * @author Miranda
  */
 public class AuthTokenGenerator {
@@ -19,9 +19,7 @@ public class AuthTokenGenerator {
         public static String generateURLToken () {
             byte[] randomBytes = new byte[20];
             secureRandom.nextBytes(randomBytes);
-            String urlToken = base64Encoder.encodeToString(randomBytes);
-            LOGGER.info("URL Token: {}", urlToken);
-            return urlToken;
+            return base64Encoder.encodeToString(randomBytes);
         }
 
         // generates a smaller String token that user can input to validate email/account

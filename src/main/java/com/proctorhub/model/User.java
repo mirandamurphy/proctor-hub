@@ -20,7 +20,7 @@ public class User {
 
     public User (){}
 
-    // User submitted registration but email verification not completed
+
     public User(String instId, String email, String firstName, String lastName, String passwordHash,  int roleId) {
         this.instId = instId;
         this.email = email;
@@ -30,14 +30,6 @@ public class User {
         this.roleId = roleId;
         this.verifiedStatus = false;
     }
-
-//    public User(String email, String firstName, String lastName, String passwordHash) {
-//        this.email = email;
-//        this.firstName = firstName;
-//        this.lastName = lastName;
-//        this.passwordHash = passwordHash;
-//        this.verifiedStatus = false;
-//    }
 
     public User(String email, String passwordHash, boolean verifiedStatus) {
         this.email = email;
@@ -65,9 +57,6 @@ public class User {
     }
     public String getLastName() {
         return lastName;
-    }
-    public boolean isVerifiedStatus() {
-        return verifiedStatus;
     }
     public int getRoleId() {
         return roleId;

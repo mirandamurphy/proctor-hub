@@ -24,10 +24,7 @@ public class UserDao {
     private static final String INSERT_NEW_USER = "INSERT INTO USER(institution_id, email, first_name, last_name,  password_hash, role_id) values (?, ?, ?, ?, ?, ?)";
     // called during reg, checks if email is already associated with an account
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
-    //
     private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
-    // called during login, checks if credentials user entered are in the database
-    private static final String GET_USER_BY_LOGIN_CRED = "SELECT * FROM user WHERE email = ? AND password_hash = ?";
     // filters users by role, to display list in JSP pages
     private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.first_name, user.last_name, user.institution_id FROM user " +
             "JOIN user_role ON user.institution_id = user_role.institution_id " +
@@ -41,10 +38,7 @@ public class UserDao {
     private static final String DELETE_USER_BY_INST_ID = "DELETE FROM user WHERE institution_id = ?";
 
 
-    private static final String GET_USER_BY_INST_ID = "SELECT * FROM user WHERE institution_id = ?";
 
-
-    // inserts a new user
     public boolean insertNewUser(User user) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(INSERT_NEW_USER)) {
@@ -66,7 +60,6 @@ public class UserDao {
     }
 
 
-    // called at registration and checks if email already exists in the database
     public boolean doesEmailExist(String email) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
@@ -108,27 +101,7 @@ public class UserDao {
     }
 
 
-    // called during login, checks if credentials user entered are in the database
-    public boolean doLoginCredentialsExist(String email, String password){
-        try(Connection connection = MySQLConnection.getInstance().getConnection();
-            PreparedStatement stmt = connection.prepareStatement(GET_USER_BY_LOGIN_CRED)){
-            logConnectionSuccessful();
-
-            stmt.setString(1, email);
-            stmt.setString(2, password);
-
-            try(ResultSet rs = stmt.executeQuery()){
-                if (rs.next()) {
-                    return rs.getBoolean(1); // returns true if login credentials exist in table
-                }
-            }
-        } catch (SQLException e) {
-            LOGGER.error("SQL exception while checking if login credentials exist for email: {} ", email,  e);
-        }
-        return false;
-    }
-
-    // displays filtered list of users by role
+    // displays filtered list of users by role, can be used in dashboard for accommodation or exam management
     public List<User> getUsersByRole(String roleName){
         List<User> users = new ArrayList<>();
         try(Connection connection = MySQLConnection.getInstance().getConnection();
@@ -184,22 +157,22 @@ public class UserDao {
     }
 
     // This method updates the verification status of a user account
-    public boolean updateVerificationStatus(String instId) {
+    public void updateVerificationStatus(String instId) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
 
             logConnectionSuccessful();
             stmt.setString(1, instId);
-            int rowCount = stmt.executeUpdate();
-            return rowCount > 0; // return true if update was successful
+            stmt.executeUpdate();
+//            int rowCount = stmt.executeUpdate();
 
         } catch (SQLException e) {
            LOGGER.error("SQL Exception while updating user verification status by inst id : {} ", instId, e);
         }
-        return false;
     }
 
+    // used for resetting user password
     public void updateUserPswd(String newPassword, String instId){
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_PSWD)){
@@ -212,6 +185,7 @@ public class UserDao {
         }
     }
 
+    // can be used by admin to delete user
     public void deleteUserByInstId(String instId){
         try(Connection connection = MySQLConnection.getInstance().getConnection();
         PreparedStatement stmt = connection.prepareStatement(DELETE_USER_BY_INST_ID)) {

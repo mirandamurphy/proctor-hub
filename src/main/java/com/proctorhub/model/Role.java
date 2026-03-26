@@ -1,7 +1,8 @@
 package com.proctorhub.model;
 
 /**
- * Role Entity
+ * Role entity
+ * Admin can add roles to system
  * @author Miranda
  */
 public class Role {

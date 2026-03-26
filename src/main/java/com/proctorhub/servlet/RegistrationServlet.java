@@ -8,13 +8,22 @@ import com.proctorhub.service.EmailService;
 import com.proctorhub.service.UserServiceFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+/**
+ * This Servlet allows users register for an account.
+ * If they have a valid institution id, they will receive an email
+ * that contains a verification token.
+ * If all registration inputs are valid, they will be redirected to
+ * the account-verification to enter the emailed token.
+ * A facade is used to simplify the interface the Servlet interacts with
+ * @author Miranda
+ */
 
 @WebServlet(urlPatterns = {"/register"})
 public class RegistrationServlet extends HttpServlet {
@@ -46,19 +55,11 @@ public class RegistrationServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
-        LOGGER.info("InstId: {}", instId);
-        LOGGER.info("Email: {}", email);
-
-
-
         try {
             String emailToken = facade.register(instId, email, firstName, lastName, password, confirmPassword);
             req.getSession().setAttribute("emailToken", emailToken);
-            LOGGER.info("Email token session attribute set to {}",  emailToken);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);
-
-            LOGGER.info("Email: {} Email Token: {}", email, emailToken);
 
             resp.sendRedirect(req.getContextPath() + "/account-verification");
 

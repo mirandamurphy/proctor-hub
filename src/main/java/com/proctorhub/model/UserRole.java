@@ -1,7 +1,9 @@
 package com.proctorhub.model;
 
 /**
- * UserRole Entity
+ * user_role entity
+ * Admin can add inst ids and assign them to roles
+ * To allow new users to create accounts
  * @author Miranda
  *
  */

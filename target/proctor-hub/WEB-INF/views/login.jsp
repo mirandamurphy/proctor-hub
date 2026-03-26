@@ -24,19 +24,12 @@
 
       <div class="login-wrapper">
 
-
-<%--        &lt;%&ndash; Check if user is logged in &ndash;%&gt;--%>
-<%--        <%--%>
-<%--          String email = (String) session.getAttribute("email");--%>
-<%--          if (email == null) {--%>
-<%--        %>--%>
-
     <% String displayMsg = (String) session.getAttribute("displayMsg");
         if (displayMsg != null) {
             session.removeAttribute("displayMsg"); %>
     <div class="displayMsg"><%= displayMsg %></div>
     <% } %>
-    
+
           <form method="post" action="<%= request.getContextPath() %>/login" class="login-form">
             <h2 class="form-title">Log In</h2>
             <div class="form-field">
@@ -47,19 +40,9 @@
             </div>
             <button class="btn-submit" type="submit">Login</button>
 
-<%--            <p>Forgot password? <a href="<%= request.getContextPath() %>/forgot" class="text-link">Reset Password</a></p>--%>
             <p>Don't have an account? <a href="<%= request.getContextPath() %>/register" class="text-link">Register</a></p>
 
           </form>
-
-<%--        <% } else {  %>--%>
-
-<%--          <form class="logout-form" method="post" action="<%= request.getContextPath() %>/logout">--%>
-<%--            <h2 class="mb-3">Welcome back!</h2>--%>
-<%--            <button class="btn-logout" type="submit">Logout</button>--%>
-<%--          </form>--%>
-
-<%--          <% } %>--%>
       </div>
 
     <footer class="footer">

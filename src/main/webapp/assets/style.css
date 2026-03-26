@@ -55,13 +55,6 @@ ul {
     color: #111827;
 }
 
-/*.nav-link--active {*/
-/*    color: #4f46e5;*/
-/*    font-weight: 600;*/
-/*}*/
-
-/* Proctor Hub Logo */
-
 .brand-logo {
     font-size: 1.125rem;
     font-weight: 700;
@@ -218,18 +211,6 @@ body.dashboard-page {
     background-color: #4338ca;
 }
 
-/*.cta-button {*/
-/*    background-color: #0ea5e9;*/
-/*    color: #ffffff;*/
-/*    padding: 0.75rem 1.5rem;*/
-/*}*/
-
-/*.cta-button:hover {*/
-/*    background-color: #0284c7;*/
-/*}*/
-
-/* MVP Features (Cards) */
-
 .feature-cards {
     display: flex;
     flex-wrap: wrap;
@@ -322,8 +303,8 @@ body.dashboard-page {
     transform: translateY(-3px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
-/* Display Messages to user */
 
+/* Error display messages to user */
 .displayMsg {
     text-align: center;
     font-size: 0.875rem;
@@ -331,8 +312,7 @@ body.dashboard-page {
     margin-bottom: 1rem;
 }
 
-
-/** Footer **/
+/* Footer */
 .footer {
     text-align: center;
     font-size: 0.875rem;

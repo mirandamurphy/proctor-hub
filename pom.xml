@@ -23,6 +23,7 @@
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
             <version>4.0.1</version>
+            <scope>provided</scope>
         </dependency>
 
         <dependency>
@@ -62,15 +63,18 @@
 
 
     <build>
-        <finalName>proctor-hub</finalName>
+        <finalName>proctorhub</finalName>
         <plugins>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.3.2</version>
+
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                     <webResources>
+
                         <resource>
                             <directory>src/main/java</directory>
                             <targetPath>WEB-INF/source</targetPath>
@@ -81,11 +85,9 @@
                     </webResources>
                 </configuration>
             </plugin>
+
+
         </plugins>
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-            </resource>
-        </resources>
+
     </build>
 </project>

@@ -7,7 +7,6 @@ import com.proctorhub.service.UserService;
 import com.proctorhub.service.UserServiceFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -15,6 +14,13 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+/**
+ * This Servlet allows a user to verify their account by entering the email token sent to them.
+ * If they enter the correct token, their account is authenticated and they can now log in
+ * and access secure dashboard page.
+ * A facade is used to simplify the interface the Servlet interacts with
+ * @author Miranda
+ */
 @WebServlet(name = "account-verification", urlPatterns = {"/account-verification"})
 public class ActVerificationServlet extends HttpServlet {
 
@@ -39,25 +45,17 @@ public class ActVerificationServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
         String enteredEmailToken = req.getParameter("enteredEmailToken");
-        LOGGER.info("Email token entered from form {}", enteredEmailToken);
         String emailToken = req.getSession().getAttribute("emailToken").toString();
-        LOGGER.info("Email token from session attribute {}",  emailToken);
         String email = req.getSession().getAttribute("email").toString();
-        LOGGER.info("Email from session attribute {}",  email);
         String instId = req.getSession().getAttribute("instId").toString();
-        LOGGER.info("InstId from session attribute {}",  instId);
 
-        LOGGER.info("Email: {} Token emailed to User: {} Token user entered in form: {}", email, emailToken, enteredEmailToken);
 
         try{
             facade.verifyAccount(instId, enteredEmailToken, emailToken);
-            LOGGER.info("InstId: {} Entered Email Token: {} Email Token Sent to User: {} ", email, enteredEmailToken, emailToken);
             resp.sendRedirect(req.getContextPath() + "/login");
         } catch (IllegalArgumentException e) {
             LOGGER.error("IllegalArgumentException: ", e);
             req.getSession().setAttribute("displayMsg", e.getMessage());
-            // TODO: something to generate new email token, button to click maybe?
-            // String newEmailToken = AuthTokenGenerator.generateEmailToken();
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
         }
     }

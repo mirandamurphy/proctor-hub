@@ -19,9 +19,26 @@
           <option name="name" value="proctor_hub@localhost (DDL)" />
           <option name="dbmsName" value="MYSQL" />
           <option name="urls">
-            <array />
+            <array>
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/course.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/exam.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/role.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/user.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/user_role.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/dc_info_view.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/professor_info_view.sql" />
+              <option value="file://$USER_HOME$/Desktop/OOP Design Patterns/Group Project/MVP2/student_info_view.sql" />
+            </array>
           </option>
-          <option name="outLayout" value="File per object by schema.groovy" />
+          <option name="outPath" value="C:\Users\gator\Desktop\OOP Design Patterns\Group Project\MVP2" />
+          <option name="outLayout" value="File per object.groovy" />
+          <option name="scriptOptions">
+            <map>
+              <entry key="CreateIfNotExists" value="1" />
+              <entry key="IgnoreDefiner" value="1" />
+            </map>
+          </option>
         </State>
       </list>
     </option>

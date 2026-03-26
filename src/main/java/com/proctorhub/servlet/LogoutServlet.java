@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 /**
+ * This Servlet will be used to allow a user to logout securely
  * @author Miranda
  */
 @WebServlet(urlPatterns = "/logout")

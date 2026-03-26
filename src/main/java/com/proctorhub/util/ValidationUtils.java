@@ -1,17 +1,12 @@
 package com.proctorhub.util;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.util.regex.Pattern;
 
 /**
+ * This class handles general user registration and login validations
  * @author Miranda
  */
 public class ValidationUtils {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(ValidationUtils.class);
-
 
     public static boolean isPasswordNullOrEmpty(String str) {
         return (str == null || str.trim().isEmpty());
@@ -32,7 +27,4 @@ public class ValidationUtils {
        String regexPattern = "^[^\\s@]+@[^\\s@]+$";
        return Pattern.compile(regexPattern).matcher(email).matches();
    }
-
-
-
 }

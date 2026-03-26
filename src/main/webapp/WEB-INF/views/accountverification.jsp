@@ -32,12 +32,10 @@
     <form method="post" action="<%= request.getContextPath() %>/account-verification" class="verify-form">
 
        <h2 class="form-title">Verify your account</h2>
-        <p class="form-subtitle">We sent a confirmation code to your email.</p>
+        <p class="form-subtitle">Please enter the verification code sent to your email</p>
 
         <div class="form-field">
-
             <input type="text" name="enteredEmailToken" placeholder="Verification Code" required />
-
         </div>
 
             <input type="hidden" name="email" value="<%= session.getAttribute("email") %>" />

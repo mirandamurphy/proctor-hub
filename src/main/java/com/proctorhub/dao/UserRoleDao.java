@@ -14,12 +14,9 @@ public class UserRoleDao {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(UserRoleDao.class);
 
-    // called during reg, checks if instId exists
     private static final String DOES_INST_ID_EXIST = "SELECT EXISTS(SELECT 1 FROM user_role WHERE institution_id = ?)";
     private static final String GET_ROLE_ID_BY_INST_ID = "SELECT role_id FROM user_role WHERE institution_id = ?";
 
-
-    //determine if the user entered institutionId at registration is in the database
     public boolean doesInstIdExist(String instId) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(DOES_INST_ID_EXIST)) {
@@ -35,8 +32,6 @@ public class UserRoleDao {
         }
         return false;
     }
-
-    // take user entered instId at reg and find role assigned in database
     public int getRoleByInstId(String instId){
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();

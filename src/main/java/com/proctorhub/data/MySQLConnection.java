@@ -9,8 +9,9 @@ import java.sql.SQLException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
+ * Connects to MySQL database and creates a connection pool of size 20
  * @author Miranda
- * Connects to MySQL database and creates a connection pool of size 10
+ *
  */
 public class MySQLConnection implements ConnectionPool {
 
@@ -20,12 +21,10 @@ public class MySQLConnection implements ConnectionPool {
     private static final String URL = "jdbc:mysql://localhost:3306/proctor_hub";
     private volatile static MySQLConnection INSTANCE;
     private final HikariDataSource dataSource;
-    private final int MAX_POOL_SIZE = 10;
+    private final int MAX_POOL_SIZE = 20;
     private final AtomicBoolean isShutdown = new AtomicBoolean();
     private static final Logger LOGGER = LoggerFactory.getLogger(MySQLConnection.class);
 
-
-    // Double-Checked Locking Singleton
     public static MySQLConnection getInstance(){
         if (INSTANCE == null){
             synchronized (MySQLConnection.class){
@@ -36,7 +35,6 @@ public class MySQLConnection implements ConnectionPool {
         }
         return INSTANCE;
     }
-
 
     private MySQLConnection(){
         HikariConfig config = new HikariConfig();
@@ -51,19 +49,6 @@ public class MySQLConnection implements ConnectionPool {
     @Override
     public Connection getConnection() throws SQLException {
         return dataSource.getConnection();
-    }
-
-    // to be called after every query to give connection back to pool
-    // do not need if using try-with-resources
-    @Override
-    public void releaseConnection(Connection connection) {
-        try{
-            if(connection != null && !connection.isClosed()){
-                connection.close();
-            }
-        } catch (SQLException e) {
-            LOGGER.error("SQL Exception: ", e);
-        }
     }
 
     // to be called to close entire connection pool at end of app

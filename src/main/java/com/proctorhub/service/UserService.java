@@ -65,6 +65,7 @@ public class UserService {
             LOGGER.warn("Account verification tokens do not match");
             throw new IllegalArgumentException("Code does not match");
         }
+        LOGGER.info("Email tokens match, entered token: {}, sent token: {}: ", enteredEmailToken, emailToken);
     }
 
     // creates new user and gets roleId for instId entered

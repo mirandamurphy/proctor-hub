@@ -8,6 +8,11 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
+/** This servlet allows authenticated users to access secure dashboard page
+ * The page allows users to access the features they have permission for.
+ * @author Miranda
+ */
+
 @WebServlet(urlPatterns = "/dashboard")
 public class DashboardServlet extends HttpServlet {
     @Override

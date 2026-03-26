@@ -14,6 +14,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+/**
+ * This Servlet allows users to log in to their account.
+ * If they are an authenticated user, they will be redirected to the dashboard
+ * A facade is used to simplify the interface the Servlet interacts with
+ * @author Miranda
+ */
 
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {

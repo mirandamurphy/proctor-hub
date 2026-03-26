@@ -3,10 +3,13 @@ package com.proctorhub.service;
 import com.proctorhub.model.User;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Unified interface for user registration and login for client
+ * @author Miranda
+ */
 
 public class UserServiceFacade {
 
-    //TODO: Password reset and Logout
     private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(UserServiceFacade.class);
     private final UserService userService;
     private final EmailService emailService;
