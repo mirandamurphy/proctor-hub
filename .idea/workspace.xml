@@ -9,22 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="MVP 2.0 submission">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add back executeUpdate in updateVerificationStatus() in UserDao">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/proctorhub.sql" beforeDir="false" afterPath="$PROJECT_DIR$/proctorhub.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserRoleDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserRoleDao.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/service/UserService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LoginServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LoginServlet.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LogoutServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LogoutServlet.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/ValidationUtils.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/ValidationUtils.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/lib/javax.servlet-api-4.0.1.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -468,23 +457,7 @@
       <workItem from="1774456185578" duration="21849000" />
       <workItem from="1774478226144" duration="11302000" />
       <workItem from="1774525155180" duration="10470000" />
-      <workItem from="1774535735707" duration="14525000" />
-    </task>
-    <task id="LOCAL-00117" summary="delete LoginDao and add to UserDao, update method name, logging">
-      <option name="closed" value="true" />
-      <created>1774448999394</created>
-      <option name="number" value="00117" />
-      <option name="presentableId" value="LOCAL-00117" />
-      <option name="project" value="LOCAL" />
-      <updated>1774448999394</updated>
-    </task>
-    <task id="LOCAL-00118" summary="update comment on method">
-      <option name="closed" value="true" />
-      <created>1774449063815</created>
-      <option name="number" value="00118" />
-      <option name="presentableId" value="LOCAL-00118" />
-      <option name="project" value="LOCAL" />
-      <updated>1774449063815</updated>
+      <workItem from="1774535735707" duration="19464000" />
     </task>
     <task id="LOCAL-00119" summary="update SQL query to password_hash">
       <option name="closed" value="true" />
@@ -862,7 +835,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774546774821</updated>
     </task>
-    <option name="localTasksCounter" value="166" />
+    <task id="LOCAL-00166" summary="add back executeUpdate in updateVerificationStatus() in UserDao">
+      <option name="closed" value="true" />
+      <created>1774552028337</created>
+      <option name="number" value="00166" />
+      <option name="presentableId" value="LOCAL-00166" />
+      <option name="project" value="LOCAL" />
+      <updated>1774552028337</updated>
+    </task>
+    <task id="LOCAL-00167" summary="add back executeUpdate in updateVerificationStatus() in UserDao">
+      <option name="closed" value="true" />
+      <created>1774552289680</created>
+      <option name="number" value="00167" />
+      <option name="presentableId" value="LOCAL-00167" />
+      <option name="project" value="LOCAL" />
+      <updated>1774552289680</updated>
+    </task>
+    <option name="localTasksCounter" value="168" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -880,7 +869,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="implement facade in ActVerificationServlet" />
     <MESSAGE value="implement facade in RegistrationServlet" />
     <MESSAGE value="fix redirect if failed login to send back to login page not to dashboard" />
     <MESSAGE value="add logout" />
@@ -905,7 +893,8 @@
     <MESSAGE value="update dashboard.jsp css" />
     <MESSAGE value="login works, add session to dashboard.jsp" />
     <MESSAGE value="MVP 2.0 submission" />
-    <option name="LAST_COMMIT_MESSAGE" value="MVP 2.0 submission" />
+    <MESSAGE value="add back executeUpdate in updateVerificationStatus() in UserDao" />
+    <option name="LAST_COMMIT_MESSAGE" value="add back executeUpdate in updateVerificationStatus() in UserDao" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

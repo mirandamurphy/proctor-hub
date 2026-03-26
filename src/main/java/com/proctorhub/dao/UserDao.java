@@ -165,7 +165,6 @@ public class UserDao {
             logConnectionSuccessful();
             stmt.setString(1, instId);
             stmt.executeUpdate();
-//            int rowCount = stmt.executeUpdate();
 
         } catch (SQLException e) {
            LOGGER.error("SQL Exception while updating user verification status by inst id : {} ", instId, e);
