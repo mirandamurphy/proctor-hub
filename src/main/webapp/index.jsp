@@ -23,12 +23,13 @@
     <div class="page-header">
         <h1 class="page-heading">Proctor Hub</h1>
         <p class="page-subheading">Making exam booking easy!</p>
+        <a href="<%= request.getContextPath() %>/register" class="btn-submit">Register Now!</a>
     </div>
 
 </div>
 
 <div class="dashboard-content">
-    <a href="<%= request.getContextPath() %>/register" class="nav-link">Register Now!</a>
+
 </div>
 
 <div class="footer">

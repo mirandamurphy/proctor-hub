@@ -9,13 +9,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="clean up CSS, add DashboardServlet, debug login 404 error">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="updated verifyLoginCredentials() and validatePassword() in UserService, change validatePassword() to boolean because throwing exception and remove redundant db calls from verifyLoginCredentials()">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserServiceFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserServiceFacade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/service/UserService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -454,15 +453,7 @@
       <workItem from="1774386125452" duration="18030000" />
       <workItem from="1774456185578" duration="21849000" />
       <workItem from="1774478226144" duration="11302000" />
-      <workItem from="1774525155180" duration="2934000" />
-    </task>
-    <task id="LOCAL-00108" summary="generalize getUsersByRole() to allow roleName to be input">
-      <option name="closed" value="true" />
-      <created>1774391014270</created>
-      <option name="number" value="00108" />
-      <option name="presentableId" value="LOCAL-00108" />
-      <option name="project" value="LOCAL" />
-      <updated>1774391014270</updated>
+      <workItem from="1774525155180" duration="3607000" />
     </task>
     <task id="LOCAL-00109" summary="update createUser() method to check return value of executeUpdate()">
       <option name="closed" value="true" />
@@ -848,7 +839,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774489518884</updated>
     </task>
-    <option name="localTasksCounter" value="157" />
+    <task id="LOCAL-00157" summary="updated verifyLoginCredentials() and validatePassword() in UserService, change validatePassword() to boolean because throwing exception and remove redundant db calls from verifyLoginCredentials()">
+      <option name="closed" value="true" />
+      <created>1774528198716</created>
+      <option name="number" value="00157" />
+      <option name="presentableId" value="LOCAL-00157" />
+      <option name="project" value="LOCAL" />
+      <updated>1774528198718</updated>
+    </task>
+    <option name="localTasksCounter" value="158" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -866,7 +865,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="update User and UserRole to have simple getter/setter, create methods in UserService for reg, input validation" />
     <MESSAGE value="Update email code sending to be more realistic" />
     <MESSAGE value="implement UserService in AccountVerification servlet" />
     <MESSAGE value="refactor login validation methods" />
@@ -891,7 +889,8 @@
     <MESSAGE value="move index.jsp outside of views" />
     <MESSAGE value="add password input styling to css" />
     <MESSAGE value="clean up CSS, add DashboardServlet, debug login 404 error" />
-    <option name="LAST_COMMIT_MESSAGE" value="clean up CSS, add DashboardServlet, debug login 404 error" />
+    <MESSAGE value="updated verifyLoginCredentials() and validatePassword() in UserService, change validatePassword() to boolean because throwing exception and remove redundant db calls from verifyLoginCredentials()" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated verifyLoginCredentials() and validatePassword() in UserService, change validatePassword() to boolean because throwing exception and remove redundant db calls from verifyLoginCredentials()" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

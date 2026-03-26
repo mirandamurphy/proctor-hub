@@ -8,10 +8,10 @@
               driverClassName="com.mysql.cj.jdbc.Driver"
               url="jdbc:mysql://localhost::3306/proctor_hub"/>
 
-    <Realm className="org.apache.catalina.realm.DataSourceRealm"
-           dataSourceName="jdbc/proctor_hub"
-           userTable="user" userNameCol="email" userCredCol="password"
-           userRoleTable="user_role" roleNameCol="role_name"/>
+<!--    <Realm className="org.apache.catalina.realm.DataSourceRealm"-->
+<!--           dataSourceName="jdbc/proctor_hub"-->
+<!--           userTable="user" userNameCol="email" userCredCol="password"-->
+<!--           userRoleTable="user_role" roleNameCol="role_name"/>-->
 
 </Context>
 
