@@ -61,7 +61,7 @@
 
     <section class="card">
       <h2>View My Bookings</h2>
-      <form method="get" action="<%= request.getContextPath() %>/my-bookings" class="row">
+      <form method="get" action="<%= request.getContextPath() %>/my-bookings" class="form-field">
         <input type="text" name="studentId" placeholder="Enter Student ID" required />
         <button type="submit">View</button>
       </form>

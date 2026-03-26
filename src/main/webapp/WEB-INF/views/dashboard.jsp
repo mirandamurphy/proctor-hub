@@ -18,27 +18,40 @@ Landing page for registered users
 %>
 <html>
 <head>
+    <meta charset="UTF-8" />
     <title>Dashboard</title>
     <link rel="stylesheet" href="<%= request.getContextPath() %>assets/style.css" />
 </head>
-<body>
+
+<body class="dashboard-page">
 
 <nav class="navbar">
-    <div class="nav-container">
-        <a href="<%= request.getContextPath() %>/" class="logo">Proctor Hub</a>
+    <div class="nav-inner">
+        <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
+        <ul class="nav-links">
+            <li><a href="<%= request.getContextPath() %>/" class="nav-link nav-link--active">Home</a></li>
+            <li><a href="<%= request.getContextPath() %>/logout" class="nav-link">Logout</a></li>
+        </ul>
     </div>
 </nav>
 
-<div class="container">
-    <h2 class="addname">Dashboard</h2>
-    <h2 class="mb-3">Dashboard</h2>
+<div class="dashboard-wrapper">
 
-    <p>Welcome, <%= email %>!</p>
-    <p>This is a landing page for registered users. You will be able to access role-specific features such as creating and booking exams, assigning accommodations.</p>
-    <p><a href="<%= request.getContextPath() %>/logout">Logout</a></p>
+    <div class="page-header">
+        <h1 class="page-heading">Dashboard</h1>
+        <p class="page-subheading">Welcome back, <%= email %>!</p>
+    </div>
 
-    <p><a href="<%= request.getContextPath() %>/login">Please log in to access the dashboard</a></p>
+    <div class="dashboard-content">
+        <p>Welcome!</p>
+        <p>This is your landing page. You will be able to access role-specific features such as creating and booking exams and assigning accommodations.</p>
+    </div>
 
 </div>
+
+<footer class="footer">
+    Proctor Hub
+</footer>
+
 </body>
 </html>

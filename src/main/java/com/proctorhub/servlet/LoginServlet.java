@@ -43,10 +43,10 @@ public class LoginServlet extends HttpServlet {
        try{
            User user = facade.login(email, password);
            session.setAttribute("user", user);
-           resp.sendRedirect(req.getContextPath() + "/dashboard.jsp" + user);
+           resp.sendRedirect(req.getContextPath() + "/dashboard");
         } catch (IllegalArgumentException e) {
            req.getSession().setAttribute("displayMsg", e.getMessage());
-           resp.sendRedirect(req.getContextPath() + "/login.jsp");
+           resp.sendRedirect(req.getContextPath() + "/login");
        }
        }
     }

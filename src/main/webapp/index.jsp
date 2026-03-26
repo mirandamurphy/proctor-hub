@@ -6,27 +6,29 @@
     <title>ProctorHub</title>
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css"/>
 </head>
-<body>
-<nav>
-    <div class="nav-container">
-        <a href="<%= request.getContextPath() %>/" class="logo">Proctor Hub</a>
-    </div>
-    <div class="navbar">
-        <ul>
-            <li><a href="<%= request.getContextPath() %>/register" class="link">Register</a></li>
-            <li><a href="<%= request.getContextPath() %>/login" class="link">Login</a></li>
+<body class="dashboard-page">
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
+        <ul class="nav-links">
+            <li><a href="<%= request.getContextPath() %>/" class="nav-link">Home</a></li>
+            <li><a href="<%= request.getContextPath() %>/login" class="nav-link nav-link">Login</a></li>
+            <li><a href="<%= request.getContextPath() %>/register" class="nav-link">Register</a></li>
         </ul>
     </div>
 </nav>
 
-<div class="cta" id="Home">
-    <div class="side1">
-        <h1>Proctor Hub</h1>
-        <h2>Making exam booking easy!</h2>
-        <button>
-            <a href="<%= request.getContextPath() %>/register" class="link">Register Now!</a>
-        </button>
+<div class="dashboard-wrapper">
+    <div class="page-header">
+        <h1 class="page-heading">Proctor Hub</h1>
+        <p class="page-subheading">Making exam booking easy!</p>
     </div>
+
+</div>
+
+<div class="dashboard-content">
+    <a href="<%= request.getContextPath() %>/register" class="nav-link">Register Now!</a>
 </div>
 
 <div class="footer">
