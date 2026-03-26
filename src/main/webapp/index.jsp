@@ -6,7 +6,7 @@
     <title>ProctorHub</title>
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css"/>
 </head>
-<body class="dashboard-page">
+<body class="landing-page">
 
 <nav class="navbar">
     <div class="nav-inner">
@@ -19,14 +19,19 @@
     </div>
 </nav>
 
-<div class="dashboard-wrapper">
-    <div class="page-header">
-        <h1 class="page-heading">Proctor Hub</h1>
-        <p class="page-subheading">Making exam booking easy!</p>
+<section class="hero">
+    <h1 class="page-heading">Proctor Hub</h1>
+    <p>Making exam booking easy! Register now!</p>
         <a href="<%= request.getContextPath() %>/register" class="btn-submit">Register Now!</a>
-    </div>
 
-</div>
+    <ul class="hero-features">
+        <li>Easy online registration</li>
+        <li>Secure exam management</li>
+        <li>Streamlined accommodation management</li>
+        <li>Book instantly</li>
+    </ul>
+
+</section>
 
 <div class="dashboard-content">
 
