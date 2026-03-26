@@ -10,18 +10,18 @@
 <body class="verify-page">
 <nav class="navbar">
     <div class="nav-container">
-        <a href="<%= request.getContextPath() %>/" class="logo">Proctor Hub</a>
+        <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
     </div>
 </nav>
 
 <nav class="navbar">
     <div class="nav-inner">
         <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
-        <ul class="nav-links">
-            <li><a href="<%= request.getContextPath() %>/" class="nav-link">Home</a></li>
-            <li><a href="<%= request.getContextPath() %>/login" class="nav-link">Login</a></li>
-            <li><a href="<%= request.getContextPath() %>/register" class="nav-link">Register</a></li>
-        </ul>
+<%--        <ul class="nav-links">--%>
+<%--            <li><a href="<%= request.getContextPath() %>/" class="nav-link">Home</a></li>--%>
+<%--            <li><a href="<%= request.getContextPath() %>/login" class="nav-link">Login</a></li>--%>
+<%--            <li><a href="<%= request.getContextPath() %>/register" class="nav-link">Register</a></li>--%>
+<%--        </ul>--%>
     </div>
 </nav>
 
@@ -36,15 +36,19 @@
         <% } %>
 
     <form method="post" action="<%= request.getContextPath() %>/account-verification" class="verify-form">
-        <h2 class="form-title">Verify your account</h2>
-        <p class="form-subtitle">We sent a confirmation code to your email. Enter it below to verify your account.</p>
+
+       <h2 class="form-title">Verify your account</h2>
+        <p class="form-subtitle">We sent a confirmation code to your email. Enter it below.</p>
 
         <div class="form-field">
-            <label> <input type="text" name="enteredEmailToken" placeholder="Verification Code" required /></label>
+
+            <input type="text" name="enteredEmailToken" placeholder="Verification Code" required />
+
+        </div>
+
             <input type="hidden" name="email" value="<%= session.getAttribute("email") %>" />
             <input type="hidden" name="instId" value="<%= session.getAttribute("instId") %>" />
             <input type="hidden" name="instId" value="<%= session.getAttribute("emailToken") %>" />
-        </div>
 
         <button class="btn-submit" type="submit">Confirm</button>
 

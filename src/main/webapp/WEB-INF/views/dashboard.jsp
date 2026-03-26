@@ -43,11 +43,15 @@ Landing page for registered users
     </div>
 
     <div class="dashboard-content">
-        <p>Welcome!</p>
-        <p>This is your landing page. You will be able to access role-specific features such as creating and booking exams and assigning accommodations.</p>
+        <p>Welcome! Access your role-specific features below:</p>
+        <div class="feature-cards">
+            <div class="card">Create Exams</div>
+            <div class="card">Book Exams</div>
+            <div class="card">Assign Accommodations</div>
+        </div>
     </div>
-
 </div>
+
 
 <footer class="footer">
     Proctor Hub

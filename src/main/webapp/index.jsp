@@ -21,7 +21,7 @@
 
 <section class="hero">
     <h1 class="page-heading">Proctor Hub</h1>
-    <p>Making exam booking easy! Register now!</p>
+    <p class="page-subheading">Making exam booking easy! Register now!</p>
         <a href="<%= request.getContextPath() %>/register" class="btn-submit">Register Now!</a>
 
     <ul class="hero-features">
@@ -33,9 +33,7 @@
 
 </section>
 
-<div class="dashboard-content">
 
-</div>
 
 <div class="footer">
     <footer>
