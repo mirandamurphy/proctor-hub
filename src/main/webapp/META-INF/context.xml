@@ -6,13 +6,25 @@
               username="ph_user"
               password="CST8288"
               driverClassName="com.mysql.cj.jdbc.Driver"
-              url="jdbc:mysql://localhost::3306/proctor_hub"/>
+              url="jdbc:mysql://localhost:3306/proctor_hub"
+              maxTotal="20"
+              maxIdle="10"
+              minIdle="2"
+              maxWaitMillis="10000"
+              testOnBorrow="true"
+              validationQuery="SELECT 1"
+              removeAbandonedOnBorrow="true"
+              removeAbandonedTimeout="60"
+              logAbandoned="true"
+              />
 
-<!--    <Realm className="org.apache.catalina.realm.DataSourceRealm"-->
+
+<!--[OPTIONAL] if we want Tomcat to handle login automatically via web.xml security-constraints-->
+<!--    <Realm className=" org.apache.catalina.realm.DataSourceRealm "-->
 <!--           dataSourceName="jdbc/proctor_hub"-->
 <!--           userTable="user" userNameCol="email" userCredCol="password"-->
 <!--           userRoleTable="user_role" roleNameCol="role_name"/>-->
 
-</Context>
 
+</Context>
 

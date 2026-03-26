@@ -47,7 +47,7 @@ ul {
 .nav-link {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #6b7280;
+    color: #1e1e1e;
     text-decoration: none;
 }
 
@@ -138,10 +138,12 @@ body.dashboard-page {
     width: 100%;
     max-width: 28rem;
     margin: 2rem auto;
-    padding: 2rem;
+    padding: 2.5rem;
     background-color: #ffffff;
     border-radius: 0.75rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    flex: 1;
+    align-self: center;
 }
 
 .login-form,
@@ -178,12 +180,16 @@ body.dashboard-page {
 }
 
 .form-field input {
-    border: 1px solid #d1d5db;
+    border: 2px solid #d1d5db;
     border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.65rem 0.75rem;
     font-size: 0.875rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s,  box-shadow 0.2s;
+}
+
+.form-field input::placeholder {
+    color: #9ca3af;
 }
 
 .form-field input:focus {
@@ -194,7 +200,6 @@ body.dashboard-page {
 
 .btn-submit,
 .cta-button {
-    display: inline-block;
     font-weight: 600;
     border-radius: 0.5rem;
     text-decoration: none;
@@ -205,12 +210,12 @@ body.dashboard-page {
 .btn-submit {
     background-color: #4f46e5;
     color: #ffffff;
-    padding: 0.5rem 1rem;
+    padding: 0.65rem 1rem;
     width: 100%;
 }
 
 .btn-submit:hover {
-    background-color: #6366f1;
+    background-color: #4338ca;
 }
 
 .cta-button {
@@ -221,7 +226,6 @@ body.dashboard-page {
 
 .cta-button:hover {
     background-color: #0284c7;
-    transform: translateY(-2px);
 }
 
 /* MVP Features (Cards) */
@@ -254,19 +258,70 @@ body.dashboard-page {
 
 /* Hero Section */
 
+.hero .announcement-wrapper {
+    display: inline-flex;
+}
+
+.hero .announcement {
+    position: relative;
+    align-self: center;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: #4b5563;
+    border: 1px solid #4338ca;
+    transition: border-color 0.2s;
+    background-color: #9ca3af;
+}
+
+.hero .announcement:hover {
+    border-color: rgba(0,0,0,0.2);
+}
+
 .hero {
     text-align: center;
     padding: 3rem 1.5rem;
 }
 
-.hero-features {
-    margin-top: 2rem;
-    list-style-type: disc;
-    padding-left: 1.5rem;
-    display: inline-block;
-    text-align: left;
+.hero h1.page-heading {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1rem;
 }
 
+.hero p.page-subheading {
+    font-size: 48px;
+    color: #1e1e1e;
+    margin-bottom: 1.5rem;
+}
+
+.hero ul.feature-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.hero ul.feature-cards li {
+    background-color: #ffffff;
+    border-radius: 0.7rem;
+    box-shadow: 0 6px 6px rgba(0,0,0,0.05);
+    padding: 1rem 1.5rem;
+    min-width: 200px;
+    max-width: 250px;
+    text-align: center;
+    font-weight: 500;
+    color: #111827;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero ul.feature-cards li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
 /* Display Messages to user */
 
 .displayMsg {

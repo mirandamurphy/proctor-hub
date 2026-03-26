@@ -1,0 +1,4 @@
+com\proctorhub\util\AuthTokenGeneratorTest.class
+com\proctorhub\util\ValidationUtilsTest.class
+com\proctorhub\service\EmailServiceTest.class
+com\proctorhub\data\MySQLConnectionTest.class

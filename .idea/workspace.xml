@@ -9,19 +9,45 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update css for hero section on landing page, add features">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update css">
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/Accommodation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/AccountsServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/AssignAccommodationServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/BookExamServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/Booking.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/CancelBookingServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/DashboardServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/DataStore.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/Exam.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/ExamBean.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/ExamDao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/ForgotPasswordServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/HomePageServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/MyBookingsServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/ResetServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/accounts.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/bookings.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/forgot.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/index.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/old-home.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/other/reset.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/webapp/META-INF/context.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/views/bookings.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/views/home.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/web.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/webapp/assets/style.css" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -134,7 +160,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Downloaded.Files.Path.Enabled": "false",
-    "JUnit.AuthTokenGeneratorTest.executor": "Coverage",
+    "JUnit.AuthTokenGeneratorTest.executor": "Run",
     "JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime.executor": "Run",
     "JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor": "Debug",
     "JUnit.EmailServiceTest.executor": "Debug",
@@ -145,7 +171,10 @@
     "Maven.proctor-hub [clean].executor": "Run",
     "Maven.proctor-hub [compile].executor": "Run",
     "Maven.proctor-hub [deploy].executor": "Run",
+    "Maven.proctor-hub [org.apache.maven.plugins:maven-deploy-plugin:3.1.2:help].executor": "Run",
     "Maven.proctor-hub [package].executor": "Run",
+    "Maven.proctor-hub [test].executor": "Run",
+    "Maven.proctor-hub [validate].executor": "Run",
     "Maven.proctor-hub [verify].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.audit_code.executor": "Run",
@@ -158,7 +187,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Tomcat Server.Tomcat 9.0.115.executor": "Debug",
+    "Tomcat Server.Tomcat 9.0.115.executor": "Run",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit3": "junit.framework.TestCase",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
@@ -168,7 +197,7 @@
     "extract.method.default.visibility": "private",
     "git-widget-placeholder": "bug/logoutjsp",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system",
+    "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system/src/main/webapp",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -189,13 +218,14 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\src\main\java\com\proctorhub\BCrypt" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\.idea" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\java\other" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp\assets" />
-      <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\java\other" />
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system" />
       <recent name="C:\Users\gator\IdeaProjects\exam-booking-system\test" />
     </key>
@@ -398,9 +428,9 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.AuthTokenGeneratorTest" />
         <item itemvalue="JUnit.EmailServiceTest" />
         <item itemvalue="JUnit.EmailServiceTest.sendVerificationEmail_validEmailShouldReturnToken" />
-        <item itemvalue="JUnit.AuthTokenGeneratorTest" />
         <item itemvalue="JUnit.ValidationUtilsTest" />
         <item itemvalue="JUnit.ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue" />
       </list>
@@ -459,15 +489,8 @@
       <workItem from="1774386125452" duration="18030000" />
       <workItem from="1774456185578" duration="21849000" />
       <workItem from="1774478226144" duration="11302000" />
-      <workItem from="1774525155180" duration="8441000" />
-    </task>
-    <task id="LOCAL-00111" summary="fix return on doesEmailExist()">
-      <option name="closed" value="true" />
-      <created>1774392173997</created>
-      <option name="number" value="00111" />
-      <option name="presentableId" value="LOCAL-00111" />
-      <option name="project" value="LOCAL" />
-      <updated>1774392173997</updated>
+      <workItem from="1774525155180" duration="10470000" />
+      <workItem from="1774535735707" duration="4104000" />
     </task>
     <task id="LOCAL-00112" summary="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row">
       <option name="closed" value="true" />
@@ -853,7 +876,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774530065301</updated>
     </task>
-    <option name="localTasksCounter" value="160" />
+    <task id="LOCAL-00160" summary="update css">
+      <option name="closed" value="true" />
+      <created>1774533755200</created>
+      <option name="number" value="00160" />
+      <option name="presentableId" value="LOCAL-00160" />
+      <option name="project" value="LOCAL" />
+      <updated>1774533755200</updated>
+    </task>
+    <option name="localTasksCounter" value="161" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -871,7 +902,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="refactor login validation methods" />
     <MESSAGE value="add tests for ValidationUtils" />
     <MESSAGE value="update regrex pattern to fix issue of allowing spaces before domain identified when running tests" />
     <MESSAGE value="update urlToken test to check if it is URL safe after test failed, test now passes" />
@@ -896,7 +926,8 @@
     <MESSAGE value="updated verifyLoginCredentials() and validatePassword() in UserService, change validatePassword() to boolean because throwing exception and remove redundant db calls from verifyLoginCredentials()" />
     <MESSAGE value="update stylesheet for index.jsp, make register cta button clickable" />
     <MESSAGE value="update css for hero section on landing page, add features" />
-    <option name="LAST_COMMIT_MESSAGE" value="update css for hero section on landing page, add features" />
+    <MESSAGE value="update css" />
+    <option name="LAST_COMMIT_MESSAGE" value="update css" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -911,6 +942,11 @@
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <watches-manager>
+      <configuration name="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory">
+        <watch expression="s" language="JAVA" />
+      </configuration>
+    </watches-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

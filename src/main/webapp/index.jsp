@@ -20,20 +20,23 @@
 </nav>
 
 <section class="hero">
-    <h1 class="page-heading">Proctor Hub</h1>
-    <p class="page-subheading">Making exam booking easy! Register now!</p>
-        <a href="<%= request.getContextPath() %>/register" class="btn-submit">Register Now!</a>
+    <div class="announcement-wrapper">
+        <div class="announcement">
+            Announcing our beta launch!
+        </div>
+    </div>
 
-    <ul class="hero-features">
+    <p class="page-subheading">Streamlined exam booking</p>
+        <a href="<%= request.getContextPath() %>/register" class="btn-submit">Register now</a>
+
+    <ul class="feature-cards">
         <li>Easy online registration</li>
         <li>Secure exam management</li>
         <li>Streamlined accommodation management</li>
         <li>Book instantly</li>
     </ul>
 
-</section>
-
-
+    </section>
 
 <div class="footer">
     <footer>
