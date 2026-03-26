@@ -9,45 +9,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update css">
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/Accommodation.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/AccountsServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/AssignAccommodationServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/BookExamServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/Booking.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/CancelBookingServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/DashboardServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/DataStore.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/Exam.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/ExamBean.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/ExamDao.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/ForgotPasswordServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/HomePageServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/MyBookingsServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/ResetServlet.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/accounts.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/bookings.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/forgot.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/index.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/old-home.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/other/reset.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="css updates">
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/META-INF/context.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/views/bookings.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/views/home.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/WEB-INF/web.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/webapp/assets/style.css" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -490,15 +458,7 @@
       <workItem from="1774456185578" duration="21849000" />
       <workItem from="1774478226144" duration="11302000" />
       <workItem from="1774525155180" duration="10470000" />
-      <workItem from="1774535735707" duration="4104000" />
-    </task>
-    <task id="LOCAL-00112" summary="update DOES_EMAIL_EXIST query in UserDao to user EXISTS instead of COUNT to stop scanning after it finds 1 row">
-      <option name="closed" value="true" />
-      <created>1774446890024</created>
-      <option name="number" value="00112" />
-      <option name="presentableId" value="LOCAL-00112" />
-      <option name="project" value="LOCAL" />
-      <updated>1774446890024</updated>
+      <workItem from="1774535735707" duration="4707000" />
     </task>
     <task id="LOCAL-00113" summary="update logging for doesEmailExist() in UserDao to produce a better error msg">
       <option name="closed" value="true" />
@@ -884,7 +844,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774533755200</updated>
     </task>
-    <option name="localTasksCounter" value="161" />
+    <task id="LOCAL-00161" summary="css updates">
+      <option name="closed" value="true" />
+      <created>1774539898169</created>
+      <option name="number" value="00161" />
+      <option name="presentableId" value="LOCAL-00161" />
+      <option name="project" value="LOCAL" />
+      <updated>1774539898170</updated>
+    </task>
+    <option name="localTasksCounter" value="162" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -902,7 +870,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add tests for ValidationUtils" />
     <MESSAGE value="update regrex pattern to fix issue of allowing spaces before domain identified when running tests" />
     <MESSAGE value="update urlToken test to check if it is URL safe after test failed, test now passes" />
     <MESSAGE value="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests" />
@@ -927,7 +894,8 @@
     <MESSAGE value="update stylesheet for index.jsp, make register cta button clickable" />
     <MESSAGE value="update css for hero section on landing page, add features" />
     <MESSAGE value="update css" />
-    <option name="LAST_COMMIT_MESSAGE" value="update css" />
+    <MESSAGE value="css updates" />
+    <option name="LAST_COMMIT_MESSAGE" value="css updates" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -23,9 +23,7 @@
     </nav>
 
       <div class="login-wrapper">
-        <div class="page-header">
-          <h1 class="page-heading">Welcome Back</h1>
-        </div>
+
 
 <%--        &lt;%&ndash; Check if user is logged in &ndash;%&gt;--%>
 <%--        <%--%>

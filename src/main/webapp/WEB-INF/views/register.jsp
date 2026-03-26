@@ -21,9 +21,7 @@
   </nav>
 
   <div class="register-wrapper">
-    <div class="page-header">
-      <h1 class="page-heading">Proctor Hub</h1>
-    </div>
+
 
     <% String displayMsg = (String) session.getAttribute("displayMsg");
        if (displayMsg != null) { %>

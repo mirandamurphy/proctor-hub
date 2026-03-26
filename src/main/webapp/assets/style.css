@@ -269,10 +269,10 @@ body.dashboard-page {
     padding: 0.25rem 0.75rem;
     font-size: 0.875rem;
     line-height: 1.5rem;
-    color: #4b5563;
+    color: #696969;
     border: 1px solid #4338ca;
     transition: border-color 0.2s;
-    background-color: #9ca3af;
+    background-color: #ffffff;
 }
 
 .hero .announcement:hover {
