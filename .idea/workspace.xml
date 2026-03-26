@@ -9,13 +9,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="css updates">
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/accountverification.jsp" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="update dashboard.jsp css">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/assets/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -458,23 +458,7 @@
       <workItem from="1774456185578" duration="21849000" />
       <workItem from="1774478226144" duration="11302000" />
       <workItem from="1774525155180" duration="10470000" />
-      <workItem from="1774535735707" duration="4707000" />
-    </task>
-    <task id="LOCAL-00113" summary="update logging for doesEmailExist() in UserDao to produce a better error msg">
-      <option name="closed" value="true" />
-      <created>1774447300525</created>
-      <option name="number" value="00113" />
-      <option name="presentableId" value="LOCAL-00113" />
-      <option name="project" value="LOCAL" />
-      <updated>1774447300525</updated>
-    </task>
-    <task id="LOCAL-00114" summary="change name of updateVerificationStatus()">
-      <option name="closed" value="true" />
-      <created>1774447583660</created>
-      <option name="number" value="00114" />
-      <option name="presentableId" value="LOCAL-00114" />
-      <option name="project" value="LOCAL" />
-      <updated>1774447583660</updated>
+      <workItem from="1774535735707" duration="5682000" />
     </task>
     <task id="LOCAL-00115" summary="change name of createUser() to insertNewUser() in UserDao and update SQL query name to match to better represent what method/query does">
       <option name="closed" value="true" />
@@ -852,7 +836,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774539898170</updated>
     </task>
-    <option name="localTasksCounter" value="162" />
+    <task id="LOCAL-00162" summary="add right css to accountverification.jsp">
+      <option name="closed" value="true" />
+      <created>1774540615326</created>
+      <option name="number" value="00162" />
+      <option name="presentableId" value="LOCAL-00162" />
+      <option name="project" value="LOCAL" />
+      <updated>1774540615326</updated>
+    </task>
+    <task id="LOCAL-00163" summary="update dashboard.jsp css">
+      <option name="closed" value="true" />
+      <created>1774540823462</created>
+      <option name="number" value="00163" />
+      <option name="presentableId" value="LOCAL-00163" />
+      <option name="project" value="LOCAL" />
+      <updated>1774540823462</updated>
+    </task>
+    <option name="localTasksCounter" value="164" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -870,8 +870,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="update regrex pattern to fix issue of allowing spaces before domain identified when running tests" />
-    <MESSAGE value="update urlToken test to check if it is URL safe after test failed, test now passes" />
     <MESSAGE value="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests" />
     <MESSAGE value="finish adding tests for EmailService, all tests pass" />
     <MESSAGE value="implement facade in ActVerificationServlet" />
@@ -895,7 +893,9 @@
     <MESSAGE value="update css for hero section on landing page, add features" />
     <MESSAGE value="update css" />
     <MESSAGE value="css updates" />
-    <option name="LAST_COMMIT_MESSAGE" value="css updates" />
+    <MESSAGE value="add right css to accountverification.jsp" />
+    <MESSAGE value="update dashboard.jsp css" />
+    <option name="LAST_COMMIT_MESSAGE" value="update dashboard.jsp css" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

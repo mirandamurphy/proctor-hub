@@ -30,11 +30,13 @@
 <%--          String email = (String) session.getAttribute("email");--%>
 <%--          if (email == null) {--%>
 <%--        %>--%>
-          <% String displayMsg = (String) session.getAttribute("displayMsg");
-            if (displayMsg != null) {
-              session.removeAttribute("displayMsg");%>
-          <div class="displayMsg"><%= displayMsg %></div>
-          <% } %>
+
+    <% String displayMsg = (String) session.getAttribute("displayMsg");
+        if (displayMsg != null) {
+            session.removeAttribute("displayMsg"); %>
+    <div class="displayMsg"><%= displayMsg %></div>
+    <% } %>
+
           <form method="post" action="<%= request.getContextPath() %>/login" class="login-form">
             <h2 class="form-title">Log In</h2>
             <div class="form-field">

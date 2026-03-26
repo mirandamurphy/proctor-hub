@@ -1,6 +1,4 @@
-<%--
-Landing page for registered users
---%>
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%
@@ -20,7 +18,7 @@ Landing page for registered users
 <head>
     <meta charset="UTF-8" />
     <title>Dashboard</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>assets/style.css" />
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
 </head>
 
 <body class="dashboard-page">
@@ -29,7 +27,7 @@ Landing page for registered users
     <div class="nav-inner">
         <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
         <ul class="nav-links">
-            <li><a href="<%= request.getContextPath() %>/" class="nav-link nav-link--active">Home</a></li>
+            <li><a href="<%= request.getContextPath() %>/" class="nav-link">Home</a></li>
             <li><a href="<%= request.getContextPath() %>/logout" class="nav-link">Logout</a></li>
         </ul>
     </div>
@@ -43,7 +41,7 @@ Landing page for registered users
     </div>
 
     <div class="dashboard-content">
-        <p>Welcome! Access your role-specific features below:</p>
+        <p>Access your role-specific features below:</p>
         <div class="feature-cards">
             <div class="card">Create Exams</div>
             <div class="card">Book Exams</div>

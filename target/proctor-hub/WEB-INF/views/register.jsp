@@ -22,10 +22,10 @@
 
   <div class="register-wrapper">
 
-
     <% String displayMsg = (String) session.getAttribute("displayMsg");
-       if (displayMsg != null) { %>
-      <div class="displayMsg"><%= displayMsg %></div>
+      if (displayMsg != null) { %>
+    <div class="displayMsg"><%= displayMsg %></div>
+    <% session.removeAttribute("displayMsg"); %>
     <% } %>
 
     <form method="post" action="<%= request.getContextPath() %>/register" class="register-form">
