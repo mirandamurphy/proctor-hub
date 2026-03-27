@@ -1,17 +1,41 @@
-# exam-booking-system
-student exam booking system
-README.md: This is the first file visitors to your repository will see, so it is critical to include in your repository. It should describe what your project does, how to use the repository, and any configuration needed. Additionally, a good README includes the mission of the project, what it aims to do, and why it exists. Lastly, be sure to describe how and by whom the project is maintained.
+# PROCTOR HUB 
 
+### HIGH LEVEL REQUIREMENTS 
 
-Secure Web Pages:
-<br>
-<li> Dashboard: Personalized landing page for registered users, allows navigation to role enabled features listed below </li>
-<li> Create Exam </li>
-<li> Book Exam </li>
-<li> Assign Accommodation </li>
-<li> View Accommodation </li>
+<b> User Authentication </b> 
 
-Unsecure Web Pages:
-<li> Index (Home page) </li>
-<li> Login </li>
-<li> Register </li>
+The system must verify user identity via login credentials, assign roles (Student, Professor, Counsellor, Admin) based on institutional ID, and grant access only to role-enabled features. 
+
+### CORE FEATURES
+
+<b>Registration:</b>
+
+PR0001 - User registers with credentials and ID number 
+
+PR0002 - System validates ID 
+
+PR0003 - System assigns role based on ID 
+
+PR0004 - System sends email verification link 
+
+PR0005 - User verifies email 
+
+PR0006 - System activates account  
+
+<b>Login:</b>
+
+PR0007 - User enters credentials 
+
+PR0008 - System authenticates User 
+
+PR0009 - System grants role-based access 
+
+<b>Password Recovery:</b>
+
+PR0010 - User requests password reset 
+
+PR0011 - System emails reset link 
+
+PR0012 - User submits new password 
+
+PR0013 - System updates password 
