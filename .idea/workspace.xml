@@ -9,11 +9,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="add back executeUpdate in updateVerificationStatus() in UserDao">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="sql file (with inserts) added">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/proctorhub.sql" beforeDir="false" afterPath="$PROJECT_DIR$/proctorhub.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/META-INF/MANIFEST.MF" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/BCrypt/BCrypt.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserDao.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/dao/UserRoleDao.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/service/UserService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LoginServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/servlet/LogoutServlet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/classes/com/proctorhub/util/ValidationUtils.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/lib/mysql-connector-j-8.1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/lib/protobuf-java-3.21.9.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/accountverification.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/dashboard.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/login.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/views/register.jsp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/WEB-INF/web.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/proctor-hub/assets/style.css" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,7 +66,7 @@
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="bug/logoutjsp" />
+        <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -74,22 +88,22 @@
     }
   ]
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/mirandamurphy/exam-booking-system.git&quot;,
-    &quot;accountId&quot;: &quot;b9d2f28a-28b8-43c9-8599-79b74eb652b2&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/mirandamurphy/proctor-hub.git",
+    "accountId": "b9d2f28a-28b8-43c9-8599-79b74eb652b2"
   },
-  &quot;recentNewPullRequestHead&quot;: {
-    &quot;server&quot;: {
-      &quot;useHttp&quot;: false,
-      &quot;host&quot;: &quot;github.com&quot;,
-      &quot;port&quot;: null,
-      &quot;suffix&quot;: null
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
     },
-    &quot;owner&quot;: &quot;mirandamurphy&quot;,
-    &quot;repository&quot;: &quot;exam-booking-system&quot;
+    "owner": "mirandamurphy",
+    "repository": "exam-booking-system"
   }
-}</component>
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar!/javax/servlet/http/HttpSession.class" root0="SKIP_INSPECTION" />
@@ -161,7 +175,7 @@
     "database.data.extractors.current.id": "SQL-Insert-Multirow.sql.groovy",
     "datagrid.heatmap.switchedByDefault": "false",
     "extract.method.default.visibility": "private",
-    "git-widget-placeholder": "mvp2",
+    "git-widget-placeholder": "rebase",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/gator/IdeaProjects/WEB_APPS/ProctorHub/exam-booking-system/src/main/webapp",
     "list.type.of.created.stylesheet": "CSS",
@@ -173,7 +187,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "database.query.execution",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -420,6 +434,9 @@
       </set>
     </attachedChunks>
   </component>
+  <component name="SvnConfiguration">
+    <configuration>C:\Users\gator\AppData\Roaming\Subversion</configuration>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="" />
@@ -457,15 +474,10 @@
       <workItem from="1774456185578" duration="21849000" />
       <workItem from="1774478226144" duration="11302000" />
       <workItem from="1774525155180" duration="10470000" />
-      <workItem from="1774535735707" duration="19464000" />
-    </task>
-    <task id="LOCAL-00119" summary="update SQL query to password_hash">
-      <option name="closed" value="true" />
-      <created>1774449114979</created>
-      <option name="number" value="00119" />
-      <option name="presentableId" value="LOCAL-00119" />
-      <option name="project" value="LOCAL" />
-      <updated>1774449114979</updated>
+      <workItem from="1774535735707" duration="19771000" />
+      <workItem from="1774558346899" duration="131000" />
+      <workItem from="1774625021547" duration="113000" />
+      <workItem from="1774646142228" duration="1351000" />
     </task>
     <task id="LOCAL-00120" summary="update comments">
       <option name="closed" value="true" />
@@ -851,7 +863,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774552289680</updated>
     </task>
-    <option name="localTasksCounter" value="168" />
+    <task id="LOCAL-00168" summary="sql file (with inserts) added">
+      <option name="closed" value="true" />
+      <created>1774557371167</created>
+      <option name="number" value="00168" />
+      <option name="presentableId" value="LOCAL-00168" />
+      <option name="project" value="LOCAL" />
+      <updated>1774557371167</updated>
+    </task>
+    <option name="localTasksCounter" value="169" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -869,7 +889,9 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="implement facade in RegistrationServlet" />
+    <ignored-roots>
+      <path value="$PROJECT_DIR$" />
+    </ignored-roots>
     <MESSAGE value="fix redirect if failed login to send back to login page not to dashboard" />
     <MESSAGE value="add logout" />
     <MESSAGE value="fix tests, cleaned project due to error of referencing old RegisterServlet" />
@@ -894,7 +916,8 @@
     <MESSAGE value="login works, add session to dashboard.jsp" />
     <MESSAGE value="MVP 2.0 submission" />
     <MESSAGE value="add back executeUpdate in updateVerificationStatus() in UserDao" />
-    <option name="LAST_COMMIT_MESSAGE" value="add back executeUpdate in updateVerificationStatus() in UserDao" />
+    <MESSAGE value="sql file (with inserts) added" />
+    <option name="LAST_COMMIT_MESSAGE" value="sql file (with inserts) added" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
