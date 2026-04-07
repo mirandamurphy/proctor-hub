@@ -23,7 +23,7 @@
 
     <div class="page-header">
         <h1 class="page-heading">Dashboard</h1>
-        <p class="page-subheading">Welcome back, <%= request.getAttribute("firstName") %>!</p>
+        <p class="welcome-message">Welcome back, <%=  request.getAttribute("firstName")  %>!</p>
     </div>
 
     <div class="dashboard-content">

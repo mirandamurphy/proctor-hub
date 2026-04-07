@@ -21,12 +21,12 @@ public class UserDao {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserDao.class);
 
     // called during reg, inserts new user into database
-    private static final String INSERT_NEW_USER = "INSERT INTO USER(institution_id, email, first_name, last_name,  password_hash, role_id) values (?, ?, ?, ?, ?, ?)";
+    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";
     // called during reg, checks if email is already associated with an account
     private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
-    private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash , verified_status FROM user WHERE email = ? ";
+    private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash, verified_status, role_id, institution_id, first_name, last_name FROM user WHERE email = ? ";
     // filters users by role, to display list in JSP pages
-    private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.first_name, user.last_name, user.institution_id FROM user " +
+    private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.institution_id, user.first_name, user.last_name FROM user " +
             "JOIN user_role ON user.institution_id = user_role.institution_id " +
             "JOIN proctor_hub.role on user.role_id = role.role_id " +
             "WHERE role.role_name = ? " +
@@ -43,12 +43,15 @@ public class UserDao {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(INSERT_NEW_USER)) {
 
-            stmt.setString(1, user.getInstId());
-            stmt.setString(2, user.getEmail());
-            stmt.setString(3, user.getFirstName());
-            stmt.setString(4, user.getLastName());
-            stmt.setString(5, user.getPasswordHash());
-            stmt.setInt(6, user.getRoleId());
+
+            stmt.setString(1, user.getEmail());
+            stmt.setString(2, user.getPasswordHash());
+            stmt.setInt(3, user.getRoleId());
+            stmt.setString(4, user.getInstId());
+            stmt.setString(5, user.getFirstName());
+            stmt.setString(6, user.getLastName());
+
+            LOGGER.info("Inserting user with instId={} and roleId={}", user.getInstId(), user.getRoleId());
 
             int rowCount = stmt.executeUpdate();
             return rowCount > 0; // return true if insert was successful
@@ -87,11 +90,15 @@ public class UserDao {
 
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    return new User(
-                            rs.getString("email"),
-                            rs.getString("password_hash"),
-                            rs.getBoolean("verified_status")
-                    );
+                    User user = new User();
+                    user.setEmail(rs.getString("email"));
+                    user.setPasswordHash(rs.getString("password_hash"));
+                    user.setVerifiedStatus(rs.getBoolean("verified_status"));
+                    user.setRoleId(rs.getInt("role_id"));
+                    user.setInstId(rs.getString("institution_id"));
+                    user.setFirstName(rs.getString("first_name"));
+                    user.setLastName(rs.getString("last_name"));
+                    return user;
                 }
             }
         } catch (SQLException e){
@@ -114,8 +121,8 @@ public class UserDao {
                 while (rs.next()) {
 
                     User user = new User();
-                    user.setInstId(rs.getString("institution_id"));
                     user.setEmail(rs.getString("email"));
+                    user.setInstId(rs.getString("institution_id"));
                     user.setFirstName(rs.getString("first_name"));
                     user.setLastName(rs.getString("last_name"));
                     users.add(user);
@@ -156,7 +163,6 @@ public class UserDao {
         return instIdToEmailMap;
     }
 
-    // This method updates the verification status of a user account
     public void updateVerificationStatus(String instId) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();

@@ -9,10 +9,30 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response">
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="move session cleanup from verify.jsp to VerifyServlet">
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/BCryptTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/UserServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dbnavigator.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dbnavigator.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/footer.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/footer.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/verify.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/verify.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,11 +46,11 @@
         <option value="Python Script" />
         <option value="JUnit3 Test Class" />
         <option value="Exception" />
-        <option value="JUnit5 Test Class" />
         <option value="Interface" />
         <option value="CSS File" />
-        <option value="Class" />
         <option value="Jsp File" />
+        <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
@@ -137,10 +157,13 @@
     "JUnit.AuthTokenGeneratorTest.executor": "Run",
     "JUnit.AuthTokenGeneratorTest.generateEmailToken_shouldReturnDifferentValuesEachTime.executor": "Run",
     "JUnit.AuthTokenGeneratorTest.generateURLToken_shouldReturnNonNullNonEmptyString.executor": "Debug",
-    "JUnit.EmailServiceTest.executor": "Debug",
+    "JUnit.BCryptTest.checkPw_enteringDifferentPasswordsShouldReturnFalse.executor": "Run",
+    "JUnit.BCryptTest.checkPw_enteringTheSamePasswordShouldReturnTrue.executor": "Run",
+    "JUnit.EmailServiceTest.executor": "Run",
     "JUnit.EmailServiceTest.sendVerificationEmail_validEmailShouldReturnToken.executor": "Debug",
+    "JUnit.UserServiceTest.validateRegistrationInput_InvalidInstIdShouldThrowException.executor": "Run",
     "JUnit.ValidationUtilsTest.emailTestUsingRegex.executor": "Run",
-    "JUnit.ValidationUtilsTest.executor": "Coverage",
+    "JUnit.ValidationUtilsTest.executor": "Run",
     "JUnit.ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue.executor": "Profiler#1",
     "Maven.proctor-hub [clean].executor": "Run",
     "Maven.proctor-hub [compile].executor": "Run",
@@ -227,7 +250,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.AuthTokenGeneratorTest">
+  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.115">
     <configuration name="AuthTokenGeneratorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
@@ -243,7 +266,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="EmailServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="BCryptTest.checkPw_enteringDifferentPasswordsShouldReturnFalse" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
@@ -252,8 +275,41 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="com.proctorhub.service" />
-      <option name="MAIN_CLASS_NAME" value="com.proctorhub.service.EmailServiceTest" />
-      <option name="TEST_OBJECT" value="class" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.service.BCryptTest" />
+      <option name="METHOD_NAME" value="checkPw_enteringDifferentPasswordsShouldReturnFalse" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BCryptTest.checkPw_enteringTheSamePasswordShouldReturnTrue" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="proctor-hub" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.proctorhub.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.proctorhub.service" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.service.BCryptTest" />
+      <option name="METHOD_NAME" value="checkPw_enteringTheSamePasswordShouldReturnTrue" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserServiceTest.validateRegistrationInput_InvalidInstIdShouldThrowException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="proctor-hub" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.proctorhub.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.proctorhub.service" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.service.UserServiceTest" />
+      <option name="METHOD_NAME" value="validateRegistrationInput_InvalidInstIdShouldThrowException" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -269,22 +325,6 @@
       <option name="PACKAGE_NAME" value="com.proctorhub.util" />
       <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
       <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="proctor-hub" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.proctorhub.util.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
-      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
-      <option name="METHOD_NAME" value="isPasswordNullOrEmpty_nullShouldReturnTrue" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -377,17 +417,19 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.BCryptTest.checkPw_enteringDifferentPasswordsShouldReturnFalse" />
+      <item itemvalue="JUnit.BCryptTest.checkPw_enteringTheSamePasswordShouldReturnTrue" />
+      <item itemvalue="JUnit.UserServiceTest.validateRegistrationInput_InvalidInstIdShouldThrowException" />
       <item itemvalue="JUnit.AuthTokenGeneratorTest" />
-      <item itemvalue="JUnit.EmailServiceTest" />
       <item itemvalue="JUnit.ValidationUtilsTest" />
-      <item itemvalue="JUnit.ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue" />
       <item itemvalue="Tomcat Server.Tomcat 9.0.115" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.ValidationUtilsTest.isPasswordNullOrEmpty_nullShouldReturnTrue" />
+        <item itemvalue="JUnit.UserServiceTest.validateRegistrationInput_InvalidInstIdShouldThrowException" />
+        <item itemvalue="JUnit.BCryptTest.checkPw_enteringDifferentPasswordsShouldReturnFalse" />
+        <item itemvalue="JUnit.BCryptTest.checkPw_enteringTheSamePasswordShouldReturnTrue" />
         <item itemvalue="JUnit.ValidationUtilsTest" />
-        <item itemvalue="JUnit.EmailServiceTest" />
         <item itemvalue="JUnit.AuthTokenGeneratorTest" />
       </list>
     </recent_temporary>
@@ -461,15 +503,7 @@
       <workItem from="1775330992131" duration="246000" />
       <workItem from="1775331384109" duration="88000" />
       <workItem from="1775562430905" duration="6778000" />
-      <workItem from="1775569252673" duration="15802000" />
-    </task>
-    <task id="LOCAL-00126" summary="add fname/lname input to register.jsp">
-      <option name="closed" value="true" />
-      <created>1774454033042</created>
-      <option name="number" value="00126" />
-      <option name="presentableId" value="LOCAL-00126" />
-      <option name="project" value="LOCAL" />
-      <updated>1774454033042</updated>
+      <workItem from="1775569252673" duration="35366000" />
     </task>
     <task id="LOCAL-00127" summary="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId">
       <option name="closed" value="true" />
@@ -855,7 +889,15 @@
       <option name="project" value="LOCAL" />
       <updated>1775584800900</updated>
     </task>
-    <option name="localTasksCounter" value="175" />
+    <task id="LOCAL-00175" summary="move session cleanup from verify.jsp to VerifyServlet">
+      <option name="closed" value="true" />
+      <created>1775585195602</created>
+      <option name="number" value="00175" />
+      <option name="presentableId" value="LOCAL-00175" />
+      <option name="project" value="LOCAL" />
+      <updated>1775585195602</updated>
+    </task>
+    <option name="localTasksCounter" value="176" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -873,7 +915,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="update register() in UserServiceFacade to insert hashed pswd into db" />
     <MESSAGE value="add correct jsp mapping" />
     <MESSAGE value="delete logout.jsp as it was redundant" />
     <MESSAGE value="add cache control back to dashboard.jsp" />
@@ -898,7 +939,8 @@
     <MESSAGE value="remove print to console for mock email to remove duplicate code" />
     <MESSAGE value="add extract footer, use include directive in JSP's" />
     <MESSAGE value="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response" />
-    <option name="LAST_COMMIT_MESSAGE" value="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response" />
+    <MESSAGE value="move session cleanup from verify.jsp to VerifyServlet" />
+    <option name="LAST_COMMIT_MESSAGE" value="move session cleanup from verify.jsp to VerifyServlet" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -911,12 +953,27 @@
           <properties class="java.lang.IllegalArgumentException" package="java.lang" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.sql.SQLIntegrityConstraintViolationException" package="java.sql" />
+          <option name="timeStamp" value="8" />
+        </breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java</url>
+          <line>117</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
       <configuration name="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory">
         <watch expression="s" language="JAVA" />
       </configuration>
+      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="117">
+        <watch expression="  return user" />
+      </inline-watch>
+      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="105">
+        <watch expression=" User user = userDao.getUserByEmail(email);&#10;" />
+      </inline-watch>
     </watches-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">

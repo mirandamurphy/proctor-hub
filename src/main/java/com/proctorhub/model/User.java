@@ -1,12 +1,18 @@
 package com.proctorhub.model;
 
 
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
 /**
  * User Entity
  * @author Miranda
  */
 
-public class User {
+public class User implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int userId;
     private String instId;
@@ -16,25 +22,33 @@ public class User {
     private String firstName;
     private String lastName;
     private int roleId;
+    private LocalDateTime createdAt; // MySQL adds timestamp
+
 
 
     public User (){}
 
 
-    public User(String instId, String email, String firstName, String lastName, String passwordHash,  int roleId) {
-        this.instId = instId;
+    // create new user
+    public User(String email, String passwordHash, int roleId, String instId, String firstName, String lastName ) {
         this.email = email;
+        this.passwordHash = passwordHash;
+        this.verifiedStatus = false;
+        this.roleId = roleId;
+        this.instId = instId;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.passwordHash = passwordHash;
-        this.roleId = roleId;
-        this.verifiedStatus = false;
     }
 
-    public User(String email, String passwordHash, boolean verifiedStatus) {
+    // user login
+    public User(String email, String passwordHash, boolean verifiedStatus, int roleId, String instId,  String firstName, String lastName) {
         this.email = email;
         this.passwordHash = passwordHash;
         this.verifiedStatus = verifiedStatus;
+        this.roleId = roleId;
+        this.instId = instId;
+        this.firstName = firstName;
+        this.lastName = lastName;
     }
 
     public int getUserId() {
@@ -62,6 +76,10 @@ public class User {
         return roleId;
     }
 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
     public void setInstId(String instId) {
         this.instId = instId;
     }
@@ -85,16 +103,22 @@ public class User {
         this.roleId = roleId;
     }
 
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
     @Override
     public String toString() {
         return "User{" +
                 "userId=" + userId +
                 ", instId='" + instId + '\'' +
                 ", email='" + email + '\'' +
+                ", passwordHash='" + passwordHash + '\'' +
                 ", verifiedStatus=" + verifiedStatus +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", roleId=" + roleId +
+                ", createdAt=" + createdAt +
                 '}';
     }
 }

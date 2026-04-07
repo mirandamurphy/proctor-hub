@@ -1,6 +1,5 @@
 package com.proctorhub.service;
 
-import com.proctorhub.model.User;
 import org.slf4j.LoggerFactory;
 
 /**
@@ -19,11 +18,10 @@ public class RegistrationFacade {
         this.emailService = emailService;
     }
 
-    public String register(String instId, String email, String firstName, String lastName,
-                         String password, String confirmPassword){
-        userService.validateRegistration(instId, email, firstName, lastName, password, confirmPassword);
+    public String register(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
+        userService.validateRegistration(email, password, confirmPassword, instId, firstName, lastName);
         String passwordHash =  userService.hashPassword(password);
-        if(userService.createNewUser(instId, email, firstName, lastName, passwordHash)) {
+        if(userService.createNewUser(email, passwordHash, instId, firstName, lastName)) {
             return emailService.sendVerificationEmail(email);
         }
         LOGGER.error("New user was not created because createNewUser() in UserDao returned false for instId: {} email: {}", instId, email);

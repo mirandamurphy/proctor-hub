@@ -32,6 +32,7 @@ public class UserRoleDao {
         }
         return false;
     }
+
     public int getRoleByInstId(String instId){
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();

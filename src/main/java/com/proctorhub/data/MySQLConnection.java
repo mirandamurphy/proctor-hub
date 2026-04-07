@@ -19,11 +19,21 @@ public class MySQLConnection implements ConnectionPool {
     private static final String UNAME = "ph_user";
     private static final String PASSWORD = "CST8288";
     private static final String URL = "jdbc:mysql://localhost:3306/proctor_hub";
+    private static final Logger LOGGER = LoggerFactory.getLogger(MySQLConnection.class);
     private volatile static MySQLConnection INSTANCE;
     private final HikariDataSource dataSource;
-    private final int MAX_POOL_SIZE = 20;
     private final AtomicBoolean isShutdown = new AtomicBoolean();
-    private static final Logger LOGGER = LoggerFactory.getLogger(MySQLConnection.class);
+
+    private MySQLConnection(){
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl(URL);
+        config.setUsername(UNAME);
+        config.setPassword(PASSWORD);
+        config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        int MAX_POOL_SIZE = 20;
+        config.setMaximumPoolSize(MAX_POOL_SIZE);
+        this.dataSource = new HikariDataSource(config);
+    }
 
     public static MySQLConnection getInstance(){
         if (INSTANCE == null){
@@ -36,25 +46,10 @@ public class MySQLConnection implements ConnectionPool {
         return INSTANCE;
     }
 
-    private MySQLConnection(){
-        HikariConfig config = new HikariConfig();
-        config.setJdbcUrl(URL);
-        config.setUsername(UNAME);
-        config.setPassword(PASSWORD);
-        config.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        config.setMaximumPoolSize(MAX_POOL_SIZE);
-        this.dataSource = new HikariDataSource(config);
-    }
-
     @Override
     public Connection getConnection() throws SQLException {
         return dataSource.getConnection();
     }
 
-    @Override
-    public void shutdownDataSource(){
-        if(isShutdown.compareAndSet(false, true)){
-            dataSource.close();
-        }
-    }
+
 }

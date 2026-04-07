@@ -22,18 +22,19 @@
 <section class="hero">
     <div class="announcement-wrapper">
         <div class="announcement">
-            Announcing our beta launch!
+            Now in beta! Your exam, your way.
         </div>
     </div>
 
-    <p class="page-subheading">Streamlined exam booking</p>
-        <a href="<%= request.getContextPath() %>/register" class="btn-submit">Register now</a>
+    <p class="page-subheading">Exam booking made simple, for everyone. <br>
+    <span>One platform for students, professors, and disability counselors.</span></p>
+        <a href="<%= request.getContextPath() %>/register" class="btn-cta">Register now</a>
 
     <ul class="feature-cards">
-        <li>Easy online registration</li>
-        <li>Secure exam management</li>
-        <li>Streamlined accommodation management</li>
-        <li>Book instantly</li>
+        <li> Professors post exams</li>
+        <li> Students pick their slot</li>
+        <li> Counselors upload accommodations</li>
+        <li> Auto-applied at booking</li>
     </ul>
 
     </section>

@@ -1,6 +1,7 @@
 package com.proctorhub.servlet;
 
 import java.io.IOException;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -14,12 +15,19 @@ import javax.servlet.http.HttpSession;
 @WebServlet(urlPatterns = "/logout")
 public class LogoutServlet extends HttpServlet {
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
 
-        HttpSession session = req.getSession();
-        session.removeAttribute("email");
-        session.invalidate();
-        resp.sendRedirect(req.getContextPath()+ "/login");
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        req.getSession().invalidate();
+
+        // set cache headers before forwarding
+        resp.setHeader("Cache-Control", "no-cache, no-store, must-revalidate" );
+        resp.setHeader("Pragma", "no-cache");
+        resp.setHeader("Expires", "0");
+
+        resp.sendRedirect(req.getContextPath()+ "/index.jsp");
+       
     }
+
 }

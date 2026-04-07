@@ -23,6 +23,8 @@ public class UserService {
     private final UserDao userDao;
     private final UserRoleDao userRoleDao;
 
+
+
     public UserService(UserDao userDao, UserRoleDao userRoleDao) {
         this.userDao = userDao;
         this.userRoleDao = userRoleDao;
@@ -31,12 +33,12 @@ public class UserService {
     private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
         if (!userRoleDao.doesInstIdExist(instId)) {
             LOGGER.warn("Registration attempt with invalid inst id");
-            throw new IllegalArgumentException("Institution ID is invalid. Please try again.");
+            throw new IllegalArgumentException("Institution ID is invalid");
         }
 
         if (!ValidationUtils.emailPatternMatches(email)) {
             LOGGER.warn("Registration attempt with invalid email format");
-            throw new IllegalArgumentException("Email is invalid. Please try again.");
+            throw new IllegalArgumentException("Email is invalid");
         }
 
         if (userDao.doesEmailExist(email)) {
@@ -68,9 +70,15 @@ public class UserService {
         LOGGER.info("Token entered by user matches generated token");
     }
 
-    public boolean createNewUser(String instId, String email, String firstName, String lastName, String passwordHash) {
+    public boolean createNewUser(String email, String passwordHash, String instId, String firstName, String lastName) {
         int roleId = userRoleDao.getRoleByInstId(instId);
-        User user = new User(instId, email, firstName, lastName, passwordHash, roleId);
+        User user = new User();
+        user.setEmail(email);
+        user.setPasswordHash(passwordHash);
+        user.setInstId(instId);
+        user.setRoleId(roleId);
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
         if (userDao.insertNewUser(user)) {
             LOGGER.info("Successfully inserted new user with inst id: {} and email: {} ", instId, email);
             return true;
@@ -84,7 +92,7 @@ public class UserService {
         return password;
     }
 
-    public void validateRegistration(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
+    public void validateRegistration(String email, String password, String confirmPassword, String instId, String firstName, String lastName) {
         validateRegistrationInput(instId, email, firstName, lastName, password, confirmPassword);
 
     }
@@ -96,26 +104,27 @@ public class UserService {
 
     public User verifyLoginCredentials(String email, String enteredPassword) {
         User user = userDao.getUserByEmail(email);
-        if (user == null) {
-            LOGGER.warn("Login attempt with email: {} that does not exist in system", email);
-            throw new IllegalArgumentException("Email is not associated with an account.\nPlease try again or register for an account.");
+
+        if ((user == null) || (!validatePassword(enteredPassword, user.getPasswordHash()))){
+            LOGGER.warn("Login attempt with email: {} that does not exist in system or passwords that do not match", email);
+            throw new IllegalArgumentException("An incorrect email or password was entered");
         }
-
-        validatePassword(enteredPassword, user.getPasswordHash());
-
         if (!user.getVerifiedStatus()) {
             LOGGER.warn("Attempted login with an account that is not verified");
             throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
         }
+
+        LOGGER.info(user.toString());
         return user;
     }
 
 
-    public void validatePassword(String enteredPassword, String passwordHash) {
-        if (passwordHash == null || !BCrypt.checkpw(enteredPassword, passwordHash)) {
+    public boolean validatePassword(String enteredPassword, String passwordHash) {
+        if ((passwordHash == null) || !BCrypt.checkpw(enteredPassword, passwordHash)) {
             LOGGER.warn("Attempted login with passwords that do not match");
-            throw new IllegalArgumentException("Invalid email or password");
+            throw new IllegalArgumentException("An incorrect email or password was entered");
         }
+        return true;
     }
 }
 

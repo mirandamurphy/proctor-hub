@@ -57,7 +57,7 @@ public class VerifyServlet extends HttpServlet {
             if("resend".equals(action)) {
                 token = facade.resendToken(email);
                 req.getSession().setAttribute("token", token);
-                req.getSession().setAttribute("alertMessage", "Verification code resent. Please check your email.");
+                req.setAttribute("alertMessage", "Verification code resent. Please check your email.");
                 req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
                 return;
             }

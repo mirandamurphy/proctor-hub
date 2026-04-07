@@ -1,3 +1,5 @@
-<footer class="footer">
-    Proctor Hub
-</footer>
+<div class="footer">
+    <footer>
+        <p>Proctor Hub</p>
+    </footer>
+</div>
