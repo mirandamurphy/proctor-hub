@@ -18,11 +18,11 @@ public class EmailService {
             throw new IllegalArgumentException("Invalid email");
         }
 
-        String emailToken = AuthTokenGenerator.generateEmailToken();
+        String token = AuthTokenGenerator.generateEmailToken();
         LOGGER.info("[SYSTEM] Sending verification to email to {} .... ", email);
         LOGGER.info("---------------------------------------------------------");
-        LOGGER.info("[MOCK EMAIL] To: {} \n From: ProctorHub \n Your verification code is: {} \n Please enter this to verify your account.", email, emailToken);
-        return emailToken;
+        LOGGER.info("[MOCK EMAIL] To: {} \n From: ProctorHub \n Your verification code is: {} \n Please enter this to verify your account.", email, token);
+        return token;
     }
 
 }

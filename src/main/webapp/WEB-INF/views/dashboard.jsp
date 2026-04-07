@@ -43,9 +43,7 @@
 </div>
 
 
-<footer class="footer">
-    Proctor Hub
-</footer>
+<%@ include file="footer.jsp"%>
 
 </body>
 </html>

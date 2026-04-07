@@ -2,9 +2,9 @@ package com.proctorhub.servlet;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.model.User;
-import com.proctorhub.service.EmailService;
+import com.proctorhub.service.AuthFacade;
 import com.proctorhub.service.UserService;
-import com.proctorhub.service.UserServiceFacade;
+import com.proctorhub.service.RegistrationFacade;
 
 import java.io.IOException;
 import javax.servlet.ServletException;
@@ -24,15 +24,14 @@ import javax.servlet.http.HttpSession;
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-    private UserServiceFacade facade;
+    private AuthFacade authFacade;
 
     @Override
     public void init(){
         UserDao userDao = new UserDao();
         UserRoleDao userRoleDao = new UserRoleDao();
         UserService userService = new UserService(userDao, userRoleDao);
-        EmailService emailService = new EmailService();
-        facade = new UserServiceFacade(userService, emailService);
+        authFacade = new AuthFacade(userService);
     }
 
     @Override
@@ -47,7 +46,7 @@ public class LoginServlet extends HttpServlet {
         String password = req.getParameter("password");
 
         try {
-            User user = facade.login(email, password);
+            User user = authFacade.login(email, password);
             session.setAttribute("user", user);
             resp.sendRedirect(req.getContextPath() + "/dashboard");
         } catch (IllegalArgumentException e) {

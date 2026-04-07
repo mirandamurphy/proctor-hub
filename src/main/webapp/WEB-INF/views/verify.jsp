@@ -14,7 +14,7 @@
 <div class="verify-wrapper">
 
         <%
-            String alertMessage = (String) request.getAttribute("alertMessage");
+            String alertMessage = (String) request.getSession().getAttribute("alertMessage");
             if (alertMessage != null && !alertMessage.isEmpty()) {
         %>
         <div class="alert-container">
@@ -23,6 +23,7 @@
         </div>
         <%
             }
+            session.removeAttribute("token");
         %>
 
     <form method="post" action="<%= request.getContextPath() %>/verify" class="verify-form">
@@ -36,7 +37,7 @@
 
             <input type="hidden" name="email" value="<%= session.getAttribute("email") %>" />
             <input type="hidden" name="instId" value="<%= session.getAttribute("instId") %>" />
-            <input type="hidden" name="emailToken" value="<%= session.getAttribute("emailToken") %>" />
+            <input type="hidden" name="token" value="<%= session.getAttribute("token") %>" />
 
         <button class="btn-submit" type="submit">Verify</button>
     </form>
@@ -50,9 +51,8 @@
 
     </div>
 
-    <footer class="footer">
-        Proctor Hub
-    </footer>
+
+<%@ include file="footer.jsp"%>
 
 </body>
 </html>

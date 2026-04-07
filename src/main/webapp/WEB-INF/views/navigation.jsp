@@ -1,12 +1,3 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/style.css" />
-    <title></title>
-</head>
-<body>
-
 <nav class="navbar">
     <div class="nav-inner">
         <h1 class="brand-logo">Proctor Hub</h1>
@@ -18,5 +9,3 @@
     </div>
 </nav>
 
-</body>
-</html>

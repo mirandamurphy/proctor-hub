@@ -39,16 +39,16 @@ class AuthTokenGeneratorTest {
 
     @Test
     void generateEmailToken_shouldReturnDifferentValuesEachTime() {
-        String emailToken1 = AuthTokenGenerator.generateEmailToken();
-        String emailToken2 = AuthTokenGenerator.generateEmailToken();
-        assertNotEquals(emailToken1, emailToken2);
+        String token1 = AuthTokenGenerator.generateEmailToken();
+        String token2 = AuthTokenGenerator.generateEmailToken();
+        assertNotEquals(token1, token2);
     }
 
     @Test
     void generateEmailToken_shouldBeValidBase64Encoding(){
-        String emailToken = AuthTokenGenerator.generateEmailToken();
+        String token = AuthTokenGenerator.generateEmailToken();
         assertDoesNotThrow(() -> {
-            java.util.Base64.getDecoder().decode(emailToken);
+            java.util.Base64.getDecoder().decode(token);
         });
     }
 }

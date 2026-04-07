@@ -5,7 +5,7 @@ import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.service.UserService;
 import com.proctorhub.service.EmailService;
-import com.proctorhub.service.UserServiceFacade;
+import com.proctorhub.service.RegistrationFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
@@ -29,7 +29,7 @@ import javax.servlet.http.HttpServletResponse;
 public class RegistrationServlet extends HttpServlet {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationServlet.class);
-    private UserServiceFacade facade;
+    private RegistrationFacade facade;
 
     @Override
     public void init(){
@@ -37,7 +37,7 @@ public class RegistrationServlet extends HttpServlet {
         UserRoleDao userRoleDao = new UserRoleDao();
         UserService userService = new UserService(userDao, userRoleDao);
         EmailService emailService = new EmailService();
-        facade = new UserServiceFacade(userService, emailService);
+        facade = new RegistrationFacade(userService, emailService);
     }
 
     @Override
@@ -56,8 +56,8 @@ public class RegistrationServlet extends HttpServlet {
         String confirmPassword = req.getParameter("confirmPassword");
 
         try {
-            String emailToken = facade.register(instId, email, firstName, lastName, password, confirmPassword);
-            req.getSession().setAttribute("emailToken", emailToken);
+            String token = facade.register(instId, email, firstName, lastName, password, confirmPassword);
+            req.getSession().setAttribute("token", token);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);
 
