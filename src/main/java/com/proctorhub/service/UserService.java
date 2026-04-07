@@ -65,17 +65,17 @@ public class UserService {
             LOGGER.warn("Account verification tokens do not match");
             throw new IllegalArgumentException("Incorrect code. \nPlease request a new one.");
         }
-        LOGGER.info("Email tokens match, entered token: {}, sent token: {}: ", enteredToken, token);
+        LOGGER.info("Token entered by user matches generated token");
     }
 
-    // creates new user and gets roleId for instId entered
     public boolean createNewUser(String instId, String email, String firstName, String lastName, String passwordHash) {
         int roleId = userRoleDao.getRoleByInstId(instId);
         User user = new User(instId, email, firstName, lastName, passwordHash, roleId);
-        if(userDao.insertNewUser(user)){
+        if (userDao.insertNewUser(user)) {
             LOGGER.info("Successfully inserted new user with inst id: {} and email: {} ", instId, email);
             return true;
         }
+        LOGGER.warn("Insertion failed for user with inst id: {} and email {} ", instId, email);
         return false;
     }
 
@@ -84,7 +84,7 @@ public class UserService {
         return password;
     }
 
-    public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
+    public void validateRegistration(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
         validateRegistrationInput(instId, email, firstName, lastName, password, confirmPassword);
 
     }
@@ -96,19 +96,19 @@ public class UserService {
 
     public User verifyLoginCredentials(String email, String enteredPassword) {
         User user = userDao.getUserByEmail(email);
-        if(user == null){
+        if (user == null) {
             LOGGER.warn("Login attempt with email: {} that does not exist in system", email);
             throw new IllegalArgumentException("Email is not associated with an account.\nPlease try again or register for an account.");
         }
 
         validatePassword(enteredPassword, user.getPasswordHash());
 
-            if (!user.getVerifiedStatus()) {
-                LOGGER.warn("Attempted login with an account that is not verified");
-                throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
-            }
-            return user;
+        if (!user.getVerifiedStatus()) {
+            LOGGER.warn("Attempted login with an account that is not verified");
+            throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
         }
+        return user;
+    }
 
 
     public void validatePassword(String enteredPassword, String passwordHash) {

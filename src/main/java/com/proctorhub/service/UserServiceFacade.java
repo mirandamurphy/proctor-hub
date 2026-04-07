@@ -25,13 +25,13 @@ public class UserServiceFacade {
 
     public String register(String instId, String email, String firstName, String lastName,
                          String password, String confirmPassword){
-        userService.registerUser(instId, email, firstName, lastName, password, confirmPassword);
+        userService.validateRegistration(instId, email, firstName, lastName, password, confirmPassword);
         String passwordHash =  userService.hashPassword(password);
         if(userService.createNewUser(instId, email, firstName, lastName, passwordHash)) {
             return emailService.sendVerificationEmail(email);
         }
         LOGGER.error("New user was not created because createNewUser() in UserDao returned false for instId: {} email: {}", instId, email);
-        return null;
+        throw new IllegalArgumentException("Failed to create new user");
     }
 
     public void verifyAccount(String instId, String enteredToken, String emailToken){
