@@ -51,7 +51,6 @@ public class MySQLConnection implements ConnectionPool {
         return dataSource.getConnection();
     }
 
-    // to be called to close entire connection pool at end of app
     @Override
     public void shutdownDataSource(){
         if(isShutdown.compareAndSet(false, true)){

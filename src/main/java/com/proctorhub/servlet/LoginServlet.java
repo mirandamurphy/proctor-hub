@@ -43,17 +43,17 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession(true);
-       String email = req.getParameter("email");
-       String password = req.getParameter("password");
+        String email = req.getParameter("email");
+        String password = req.getParameter("password");
 
-       try{
-           User user = facade.login(email, password);
-           session.setAttribute("user", user);
-           resp.sendRedirect(req.getContextPath() + "/dashboard");
+        try {
+            User user = facade.login(email, password);
+            session.setAttribute("user", user);
+            resp.sendRedirect(req.getContextPath() + "/dashboard");
         } catch (IllegalArgumentException e) {
-           req.getSession().setAttribute("displayMsg", e.getMessage());
-           resp.sendRedirect(req.getContextPath() + "/login");
-       }
-       }
+            req.setAttribute("alertMessage", e.getMessage());
+            req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
+        }
     }
+}
 

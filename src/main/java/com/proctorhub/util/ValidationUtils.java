@@ -17,7 +17,11 @@ public class ValidationUtils {
     }
 
     public static boolean doPasswordsMatch(String password, String confirmPassword){
-        return !isPasswordNullOrEmpty(password) && password.equals(confirmPassword);
+        if(!isPasswordNullOrEmpty(password) && password.equals(confirmPassword)){
+            confirmPassword = null;
+            return true;
+        }
+       return false;
    }
 
    public static boolean emailPatternMatches(String email){

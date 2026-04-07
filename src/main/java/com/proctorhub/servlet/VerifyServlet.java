@@ -21,10 +21,10 @@ import java.io.IOException;
  * A facade is used to simplify the interface the Servlet interacts with
  * @author Miranda
  */
-@WebServlet(name = "account-verification", urlPatterns = {"/account-verification"})
-public class ActVerificationServlet extends HttpServlet {
+@WebServlet(urlPatterns = {"/verify"})
+public class VerifyServlet extends HttpServlet {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(ActVerificationServlet.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(VerifyServlet.class);
     private UserServiceFacade facade;
 
     @Override
@@ -38,25 +38,35 @@ public class ActVerificationServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.getRequestDispatcher("/WEB-INF/views/accountverification.jsp").forward(req, resp);
+        req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        String enteredEmailToken = req.getParameter("enteredEmailToken");
-        String emailToken = req.getSession().getAttribute("emailToken").toString();
-        String email = req.getSession().getAttribute("email").toString();
-        String instId = req.getSession().getAttribute("instId").toString();
+        String action = req.getParameter("action");
+        String token = (String) req.getSession().getAttribute("emailToken");
+        String enteredToken = req.getParameter("enteredToken");
+        String email = (String) req.getSession().getAttribute("email");
+        String instId = (String) req.getSession().getAttribute("instId");
+
 
 
         try{
-            facade.verifyAccount(instId, enteredEmailToken, emailToken);
+            // resend email token
+            if("resend".equals(action)) {
+                token = facade.resendToken(email);
+                req.setAttribute("alertMessage", "Verification code resent. Please check your email.");
+                req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
+                return;
+            }
+            // normal verification
+            facade.verifyAccount(instId, enteredToken, token);
             resp.sendRedirect(req.getContextPath() + "/login");
         } catch (IllegalArgumentException e) {
             LOGGER.error("IllegalArgumentException: ", e);
-            req.getSession().setAttribute("displayMsg", e.getMessage());
-            req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
+            req.setAttribute("alertMessage", e.getMessage());
+            req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
         }
     }
 }

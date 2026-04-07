@@ -61,11 +61,10 @@ public class RegistrationServlet extends HttpServlet {
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);
 
-            resp.sendRedirect(req.getContextPath() + "/account-verification");
+            resp.sendRedirect(req.getContextPath() + "/verify");
 
         } catch (IllegalArgumentException e) {
-            req.getSession().setAttribute("displayMsg", e.getMessage());
-            LOGGER.error("IllegalArgumentException: ", e);
+            req.setAttribute("alertMessage", e.getMessage());
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
 
         }

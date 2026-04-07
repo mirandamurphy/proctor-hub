@@ -31,12 +31,12 @@ public class UserService {
     private void validateRegistrationInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
         if (!userRoleDao.doesInstIdExist(instId)) {
             LOGGER.warn("Registration attempt with invalid inst id");
-            throw new IllegalArgumentException("Inst id does not exist");
+            throw new IllegalArgumentException("Institution ID is invalid. Please try again.");
         }
 
         if (!ValidationUtils.emailPatternMatches(email)) {
             LOGGER.warn("Registration attempt with invalid email format");
-            throw new IllegalArgumentException("Invalid email format");
+            throw new IllegalArgumentException("Email is invalid. Please try again.");
         }
 
         if (userDao.doesEmailExist(email)) {
@@ -46,12 +46,12 @@ public class UserService {
 
         if (ValidationUtils.isNameNullOrEmpty(firstName)) {
             LOGGER.warn("Registration attempt with empty First Name");
-            throw new IllegalArgumentException("First Name is empty");
+            throw new IllegalArgumentException("You must enter a first name");
         }
 
         if (ValidationUtils.isNameNullOrEmpty(lastName)) {
             LOGGER.warn("Registration attempt with empty Last Name");
-            throw new IllegalArgumentException("Last Name is empty");
+            throw new IllegalArgumentException("You must enter a last name");
         }
 
         if (!ValidationUtils.doPasswordsMatch(password, confirmPassword)) {
@@ -60,12 +60,12 @@ public class UserService {
         }
     }
 
-    public void validateEmailTokenInput(String enteredEmailToken, String emailToken) {
-        if (!Objects.equals(enteredEmailToken, emailToken)) {
+    public void validateEmailTokenInput(String enteredToken, String token) {
+        if (!Objects.equals(enteredToken, token)) {
             LOGGER.warn("Account verification tokens do not match");
-            throw new IllegalArgumentException("Code does not match");
+            throw new IllegalArgumentException("Incorrect code. \nPlease request a new one.");
         }
-        LOGGER.info("Email tokens match, entered token: {}, sent token: {}: ", enteredEmailToken, emailToken);
+        LOGGER.info("Email tokens match, entered token: {}, sent token: {}: ", enteredToken, token);
     }
 
     // creates new user and gets roleId for instId entered
@@ -79,12 +79,9 @@ public class UserService {
         return false;
     }
 
-    public String hashPassword(String password, String confirmPassword) {
-        // hash password
-        confirmPassword = null;
-        String passwordHash = BCrypt.hashpw(password, BCrypt.gensalt());
-        password = null;
-        return passwordHash;
+    public String hashPassword(String password) {
+        password = BCrypt.hashpw(password, BCrypt.gensalt());
+        return password;
     }
 
     public void registerUser(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
@@ -92,8 +89,8 @@ public class UserService {
 
     }
 
-    public void validateAccount(String instId, String enteredToken, String emailToken) {
-        validateEmailTokenInput(enteredToken, emailToken);
+    public void validateAccount(String instId, String enteredToken, String token) {
+        validateEmailTokenInput(enteredToken, token);
         userDao.updateVerificationStatus(instId);
     }
 
@@ -101,14 +98,14 @@ public class UserService {
         User user = userDao.getUserByEmail(email);
         if(user == null){
             LOGGER.warn("Login attempt with email: {} that does not exist in system", email);
-            throw new IllegalArgumentException("Email does not exist in system");
+            throw new IllegalArgumentException("Email is not associated with an account.\nPlease try again or register for an account.");
         }
 
         validatePassword(enteredPassword, user.getPasswordHash());
 
             if (!user.getVerifiedStatus()) {
                 LOGGER.warn("Attempted login with an account that is not verified");
-                throw new IllegalArgumentException("Account is not verified. Please verify account by email.");
+                throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
             }
             return user;
         }

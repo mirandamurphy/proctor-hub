@@ -13,11 +13,17 @@
 
       <div class="login-wrapper">
 
-    <% String displayMsg = (String) session.getAttribute("displayMsg");
-        if (displayMsg != null) {
-            session.removeAttribute("displayMsg"); %>
-    <div class="displayMsg"><%= displayMsg %></div>
-    <% } %>
+          <%
+              String alertMessage = (String) request.getAttribute("alertMessage");
+              if (alertMessage != null && !alertMessage.isEmpty()) {
+          %>
+          <div class="alert-container">
+              <p class="alert-message">
+                  <%= alertMessage %> </p>
+          </div>
+          <%
+              }
+          %>
 
           <form method="post" action="<%= request.getContextPath() %>/login" class="login-form">
             <h2 class="form-title">Log In</h2>

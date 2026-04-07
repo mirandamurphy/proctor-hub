@@ -13,11 +13,17 @@
 
   <div class="register-wrapper">
 
-    <% String displayMsg = (String) session.getAttribute("displayMsg");
-      if (displayMsg != null) { %>
-    <div class="displayMsg"><%= displayMsg %></div>
-    <% session.removeAttribute("displayMsg"); %>
-    <% } %>
+      <%
+          String alertMessage = (String) request.getAttribute("alertMessage");
+          if (alertMessage != null && !alertMessage.isEmpty()) {
+      %>
+      <div class="alert-container">
+          <p class="alert-message">
+              <%= alertMessage %> </p>
+      </div>
+      <%
+          }
+      %>
 
     <form method="post" action="<%= request.getContextPath() %>/register" class="register-form">
 

@@ -147,19 +147,29 @@ body.dashboard-page {
     gap: 1rem;
 }
 
+
 .form-title {
     font-size: 1.5rem;
     font-weight: 700;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.alert-message {
+    color: #4338ca;
     text-align: center;
 }
 
 .form-subtitle {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     text-align: center;
-    color: #6b7280;
+    color: rgb(30, 30, 30);
     margin-bottom: 1.5rem;
 }
+
+/* Display messages to user */
+
+
 
 .form-field {
     display: inline-flex;
@@ -191,13 +201,15 @@ body.dashboard-page {
 
 /* Buttons */
 
+
 .btn-submit,
 .cta-button {
     font-weight: 500;
     border-radius: 0.5rem;
+    border-style: none;
     text-decoration: none;
-    transition: all 0.2s ease;
-    cursor: pointer;
+
+
 }
 
 .btn-submit {
@@ -304,13 +316,7 @@ body.dashboard-page {
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* Error display messages to user */
-.displayMsg {
-    text-align: center;
-    font-size: 0.875rem;
-    color: #dc2626;
-    margin-bottom: 1rem;
-}
+
 
 /* Footer */
 .footer {
