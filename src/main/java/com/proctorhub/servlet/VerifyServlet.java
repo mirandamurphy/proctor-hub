@@ -38,6 +38,7 @@ public class VerifyServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.getSession().removeAttribute("token");
         req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
     }
 

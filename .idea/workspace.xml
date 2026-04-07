@@ -9,23 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="remove print to console for mock email to remove duplicate code">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AuthFacade.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/footer.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dbnavigator.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dbnavigator.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserServiceFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/register.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/verify.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/verify.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/EmailServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/EmailServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/AuthTokenGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/AuthTokenGeneratorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -474,23 +461,7 @@
       <workItem from="1775330992131" duration="246000" />
       <workItem from="1775331384109" duration="88000" />
       <workItem from="1775562430905" duration="6778000" />
-      <workItem from="1775569252673" duration="14071000" />
-    </task>
-    <task id="LOCAL-00124" summary="update order of methods">
-      <option name="closed" value="true" />
-      <created>1774450398768</created>
-      <option name="number" value="00124" />
-      <option name="presentableId" value="LOCAL-00124" />
-      <option name="project" value="LOCAL" />
-      <updated>1774450398768</updated>
-    </task>
-    <task id="LOCAL-00125" summary="update UserRoleDao, check if instId exists and get roleId">
-      <option name="closed" value="true" />
-      <created>1774453001176</created>
-      <option name="number" value="00125" />
-      <option name="presentableId" value="LOCAL-00125" />
-      <option name="project" value="LOCAL" />
-      <updated>1774453001176</updated>
+      <workItem from="1775569252673" duration="15802000" />
     </task>
     <task id="LOCAL-00126" summary="add fname/lname input to register.jsp">
       <option name="closed" value="true" />
@@ -868,7 +839,23 @@
       <option name="project" value="LOCAL" />
       <updated>1775581395375</updated>
     </task>
-    <option name="localTasksCounter" value="173" />
+    <task id="LOCAL-00173" summary="add extract footer, use include directive in JSP's">
+      <option name="closed" value="true" />
+      <created>1775583446578</created>
+      <option name="number" value="00173" />
+      <option name="presentableId" value="LOCAL-00173" />
+      <option name="project" value="LOCAL" />
+      <updated>1775583446578</updated>
+    </task>
+    <task id="LOCAL-00174" summary="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response">
+      <option name="closed" value="true" />
+      <created>1775584800900</created>
+      <option name="number" value="00174" />
+      <option name="presentableId" value="LOCAL-00174" />
+      <option name="project" value="LOCAL" />
+      <updated>1775584800900</updated>
+    </task>
+    <option name="localTasksCounter" value="175" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -886,8 +873,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fix User constructor to insert proper values" />
-    <MESSAGE value="add index.jsp to re-reroute launch to register.jsp" />
     <MESSAGE value="update register() in UserServiceFacade to insert hashed pswd into db" />
     <MESSAGE value="add correct jsp mapping" />
     <MESSAGE value="delete logout.jsp as it was redundant" />
@@ -911,7 +896,9 @@
     <MESSAGE value="update alert messages in JSP to display" />
     <MESSAGE value="update register() in UserServiceFacade to throw Exception instead of return null to provide more info if something goes wrong" />
     <MESSAGE value="remove print to console for mock email to remove duplicate code" />
-    <option name="LAST_COMMIT_MESSAGE" value="remove print to console for mock email to remove duplicate code" />
+    <MESSAGE value="add extract footer, use include directive in JSP's" />
+    <MESSAGE value="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response" />
+    <option name="LAST_COMMIT_MESSAGE" value="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

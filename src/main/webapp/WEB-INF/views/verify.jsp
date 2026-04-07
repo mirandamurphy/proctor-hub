@@ -23,7 +23,6 @@
         </div>
         <%
             }
-            session.removeAttribute("token");
         %>
 
     <form method="post" action="<%= request.getContextPath() %>/verify" class="verify-form">
