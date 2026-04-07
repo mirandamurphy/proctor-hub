@@ -18,7 +18,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>Dashboard</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/style.css" />
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/style.css" />
 </head>
 
 <body class="dashboard-page">
