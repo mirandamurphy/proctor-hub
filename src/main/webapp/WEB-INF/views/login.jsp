@@ -9,18 +9,7 @@
 
 <body class="login-page">
 
-  <nav class="navbar">
-    <div class="nav-inner">
-
-      <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
-
-      <ul class="nav-links">
-        <li><a href="<%= request.getContextPath() %>/" class="nav-link">Home</a></li>
-        <li><a href="<%= request.getContextPath() %>/login" class="nav-link">Login</a></li>
-        <li><a href="<%= request.getContextPath() %>/register" class="nav-link">Register</a></li>
-      </ul>
-    </div>
-    </nav>
+ <%@ include file="navigation.jsp"%>
 
       <div class="login-wrapper">
 

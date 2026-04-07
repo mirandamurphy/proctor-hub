@@ -23,15 +23,7 @@
 
 <body class="dashboard-page">
 
-<nav class="navbar">
-    <div class="nav-inner">
-        <a href="<%= request.getContextPath() %>/" class="brand-logo">Proctor Hub</a>
-        <ul class="nav-links">
-            <li><a href="<%= request.getContextPath() %>/" class="nav-link">Home</a></li>
-            <li><a href="<%= request.getContextPath() %>/logout" class="nav-link">Logout</a></li>
-        </ul>
-    </div>
-</nav>
+<%@ include file="navigation.jsp"%>
 
 <div class="dashboard-wrapper">
 
