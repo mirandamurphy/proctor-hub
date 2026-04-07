@@ -19,10 +19,9 @@ public class EmailService {
         }
 
         String emailToken = AuthTokenGenerator.generateEmailToken();
-        LOGGER.info("Sending email to {} .... ", email);
-        LOGGER.info("Email Token: {} please enter this to verify your account.", emailToken);
-        System.out.println("System sending email to " + email);
-        System.out.println("To: " + email + "\n Your verification code is: " + emailToken);
+        LOGGER.info("[SYSTEM] Sending verification to email to {} .... ", email);
+        LOGGER.info("---------------------------------------------------------");
+        LOGGER.info("[MOCK EMAIL] To: {} \n From: ProctorHub \n Your verification code is: {} \n Please enter this to verify your account.", email, emailToken);
         return emailToken;
     }
 
