@@ -7,12 +7,6 @@
     response.setHeader("Pragma", "no-cache");
     response.setHeader("Expires", "0");
 
-    // redirect to login page if not logged in
-    String email = (String) session.getAttribute("email");
-    if (email == null) {
-        response.sendRedirect(request.getContextPath() + "/login");
-        return;
-    }
 %>
 <html>
 <head>
@@ -29,7 +23,7 @@
 
     <div class="page-header">
         <h1 class="page-heading">Dashboard</h1>
-        <p class="page-subheading">Welcome back, <%= email %>!</p>
+        <p class="page-subheading">Welcome back, <%= request.getAttribute("firstName") %>!</p>
     </div>
 
     <div class="dashboard-content">
