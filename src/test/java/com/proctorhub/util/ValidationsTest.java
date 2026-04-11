@@ -57,57 +57,57 @@ class ValidationsTest {
     }
 
     @Test
-    void doPasswordsMatch_nullPasswordsThatMatchShouldReturnFalse() {
-        assertFalse(Validations.doPasswordsMatch(null, null));
+    void passwordsThatMatchShouldReturnFalse() {
+        assertFalse(Validations.passwordsMatch(null, null));
     }
 
     @Test
-    void doPasswordsMatch_emptyPasswordsThatMatchShouldReturnFalse() {
-        assertFalse(Validations.doPasswordsMatch("", ""));
+    void passwordsThatMatchShouldReturnFalse() {
+        assertFalse(Validations.passwordsMatch("", ""));
     }
 
     @Test
-     void doPasswordsMatch_emptyPasswordsWithSpacesThatMatchShouldReturnFalse() {
-        assertFalse(Validations.doPasswordsMatch("  ", "  "));
+     void passwordsWithSpacesThatMatchShouldReturnFalse() {
+        assertFalse(Validations.passwordsMatch("  ", "  "));
     }
 
     @Test
-    void doPasswordsMatch_validPasswordsThatMatchShouldReturnTrue() {
-        assertTrue(Validations.doPasswordsMatch("password", "password"));
+    void passwordsThatMatchShouldReturnTrue() {
+        assertTrue(Validations.passwordsMatch("password", "password"));
     }
 
     @Test
-    void emailPatternMatches_emptyEmailShouldReturnFalse() {
-        assertFalse(Validations.emailPatternMatches(""));
+    void emailPatternMatches_emptyEmailShouldReturnFalsePattern() {
+        assertFalse(Validations.emailMatchesPattern(""));
     }
 
     @Test
-    void emailPatternMatches_nullEmailShouldReturnFalse() {
-        assertFalse(Validations.emailPatternMatches(null));
+    void emailPatternMatches_nullEmailShouldReturnFalsePattern() {
+        assertFalse(Validations.emailMatchesPattern(null));
     }
 
     @Test
-    void emailPatternMatches_emailWithoutAtSignShouldReturnFalse() {
-        assertFalse(Validations.emailPatternMatches("testexample.com"));
+    void emailPatternMatches_emailWithoutAtSignShouldReturnFalsePattern() {
+        assertFalse(Validations.emailMatchesPattern("testexample.com"));
     }
 
     @Test
-    void emailPatternMatches_emailWithoutEmailDomainShouldReturnFalse() {
-        assertFalse(Validations.emailPatternMatches("test@"));
+    void emailPatternMatches_emailWithoutEmailDomainShouldReturnFalsePattern() {
+        assertFalse(Validations.emailMatchesPattern("test@"));
     }
 
     @Test
-    void emailPatternMatches_emailWithoutUsernameShouldReturnFalse() {
-        assertFalse(Validations.emailPatternMatches("@example.com"));
+    void emailPatternMatches_emailWithoutUsernameShouldReturnFalsePattern() {
+        assertFalse(Validations.emailMatchesPattern("@example.com"));
     }
 
     @Test
-    void emailPatternMatches_emailWithSpacesShouldReturnFalse() {
-        assertFalse(Validations.emailPatternMatches("test @example.com"));
+    void emailPatternMatches_emailWithSpacesShouldReturnFalsePattern() {
+        assertFalse(Validations.emailMatchesPattern("test @example.com"));
     }
 
     @Test
-    void emailPatternMatches_validEmailShouldReturnTrue() {
-        assertTrue(Validations.emailPatternMatches("test@example.com"));
+    void emailPatternMatches_validEmailShouldReturnTruePattern() {
+        assertTrue(Validations.emailMatchesPattern("test@example.com"));
     }
 }

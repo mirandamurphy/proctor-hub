@@ -54,7 +54,7 @@ public class RegistrationServlet extends HttpServlet {
         String confirmPassword = req.getParameter("confirmPassword");
 
         try {
-            String token = facade.registerUser(email, password, confirmPassword, instId, firstName, lastName);
+            String token = facade.register(email, password, confirmPassword, instId, firstName, lastName);
             req.getSession().setAttribute("token", token);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);

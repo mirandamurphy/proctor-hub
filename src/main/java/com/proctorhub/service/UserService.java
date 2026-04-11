@@ -29,7 +29,7 @@ public class UserService {
             throw new IllegalArgumentException("Institution ID is invalid");
         }
 
-        if (!Validations.emailPatternMatches(email)) {
+        if (!Validations.emailMatchesPattern(email)) {
             LOGGER.warn("Registration attempt with invalid email format");
             throw new IllegalArgumentException("Email is invalid");
         }
@@ -49,7 +49,7 @@ public class UserService {
             throw new IllegalArgumentException("You must enter a last name");
         }
 
-        if (!Validations.doPasswordsMatch(password, confirmPassword)) {
+        if (!Validations.passwordsMatch(password, confirmPassword)) {
             LOGGER.warn("Registration attempt with passwords that do not match");
             throw new IllegalArgumentException("Passwords do not match");
         }
@@ -63,7 +63,7 @@ public class UserService {
     }
 
     public boolean createUser(String email, String passwordHash, String instId, String firstName, String lastName) {
-        int roleId = userRoleDao.getRoleByInstId(instId);
+        int roleId = userRoleDao.getRoleId(instId);
         User user = new UserBuilder().addEmail(email).addPasswordHash(passwordHash).addFirstName(firstName).addLastName(lastName).addRoleId(roleId).build();
         if (userDao.insertNewUser(user)) {
             LOGGER.info("Successfully inserted new user with inst id: {} and email: {} ", instId, email);
@@ -83,7 +83,7 @@ public class UserService {
 
     }
 
-    public void verifyUserAccount(String instId, String enteredToken, String token) {
+    public void authenticateAccount(String instId, String enteredToken, String token) {
         validateEmailTokenInput(enteredToken, token);
         userDao.updateVerificationStatus(instId);
     }

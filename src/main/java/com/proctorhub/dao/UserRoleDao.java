@@ -33,7 +33,7 @@ public class UserRoleDao {
         return false;
     }
 
-    public int getRoleByInstId(String instId){
+    public int getRoleId(String instId){
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(SELECT_ROLE_ID_BY_INSTITUTION_ID)) {

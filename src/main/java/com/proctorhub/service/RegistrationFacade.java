@@ -19,7 +19,7 @@ public class RegistrationFacade {
         this.emailService = emailService;
     }
 
-    public String registerUser(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
+    public String register(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
         userService.validateRegistration(email, password, confirmPassword, instId, firstName, lastName);
         String passwordHash =  userService.hashPassword(password);
         if(userService.createUser(email, passwordHash, instId, firstName, lastName)) {
@@ -30,7 +30,7 @@ public class RegistrationFacade {
     }
 
     public void verifyAccount(String instId, String enteredToken, String token){
-        userService.verifyUserAccount(instId, enteredToken, token);
+        userService.authenticateAccount(instId, enteredToken, token);
     }
 
     public String resendToken(String email){

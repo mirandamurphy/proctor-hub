@@ -52,8 +52,6 @@ public class VerifyServlet extends HttpServlet {
         String email = (String) req.getSession().getAttribute("email");
         String instId = (String) req.getSession().getAttribute("instId");
 
-
-
         try{
             if("resend".equals(action)) {
                 token = facade.resendToken(email);

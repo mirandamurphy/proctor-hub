@@ -10,7 +10,6 @@ public class AccountFacade {
         this.userService = userService;
     }
 
-
     public User login(String email, String password){
         return userService.authenticateLogin(email, password);
     }
