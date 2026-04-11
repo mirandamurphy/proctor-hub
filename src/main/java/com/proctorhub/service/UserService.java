@@ -12,12 +12,6 @@ import org.slf4j.LoggerFactory;
 import java.util.Objects;
 
 
-/**
- * This class coordinates UserDao and UserRoleDao and holds business logic (validations)
- *
- * @author Miranda
- */
-
 public class UserService {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserService.class);
 
@@ -66,7 +60,6 @@ public class UserService {
             LOGGER.warn("Account verification tokens do not match");
             throw new IllegalArgumentException("Incorrect code. \nPlease request a new one.");
         }
-        LOGGER.info("Token entered by user matches generated token");
     }
 
     public boolean createUser(String email, String passwordHash, String instId, String firstName, String lastName) {
@@ -107,7 +100,7 @@ public class UserService {
             throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
         }
 
-        LOGGER.info("Login successful for userId={}, email={}", user.getUserId(), user.getEmail());
+        LOGGER.info("Login successful for instId={} email={}", user.getInstId(), user.getEmail());
         return user;
     }
 

@@ -6,8 +6,6 @@ import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.service.UserService;
 import com.proctorhub.service.EmailService;
 import com.proctorhub.service.RegistrationFacade;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -28,7 +26,6 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(urlPatterns = {"/register"})
 public class RegistrationServlet extends HttpServlet {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationServlet.class);
     private RegistrationFacade facade;
 
     @Override

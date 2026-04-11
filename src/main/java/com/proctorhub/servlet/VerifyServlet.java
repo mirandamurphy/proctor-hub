@@ -16,7 +16,7 @@ import java.io.IOException;
 
 /**
  * This Servlet allows a user to verify their account by entering the email token sent to them.
- * If they enter the correct token, their account is authenticated and they can now log in
+ * If they enter the correct token, their account is authenticated, and they can now log in
  * and access secure dashboard page.
  * A facade is used to simplify the interface the Servlet interacts with
  * @author Miranda

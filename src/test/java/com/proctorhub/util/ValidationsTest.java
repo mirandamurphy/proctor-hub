@@ -67,7 +67,7 @@ class ValidationsTest {
     }
 
     @Test
-    void doPasswordsMatch_emptyPasswordsWithSpacesThatMatchShouldReturnFalse() {
+     void doPasswordsMatch_emptyPasswordsWithSpacesThatMatchShouldReturnFalse() {
         assertFalse(Validations.doPasswordsMatch("  ", "  "));
     }
 
