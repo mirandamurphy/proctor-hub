@@ -1,7 +1,7 @@
 package com.proctorhub.service;
 
 import com.proctorhub.util.AuthTokenGenerator;
-import com.proctorhub.util.ValidationUtils;
+import com.proctorhub.util.Validations;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,7 +13,7 @@ public class EmailService {
     private static final Logger LOGGER = LoggerFactory.getLogger(EmailService.class);
 
     public String sendVerificationEmail(String email) {
-        if (!ValidationUtils.emailPatternMatches(email)) {
+        if (!Validations.emailPatternMatches(email)) {
             LOGGER.warn("Attempted to generate email token for email: {} that is invalid ", email);
             throw new IllegalArgumentException("Invalid email");
         }

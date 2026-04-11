@@ -28,7 +28,8 @@ public class VerifyServlet extends HttpServlet {
     private RegistrationFacade facade;
 
     @Override
-    public void init(){
+    public void init() throws ServletException {
+        super.init();
         UserDao userDao = new UserDao();
         UserRoleDao userRoleDao = new UserRoleDao();
         UserService userService = new UserService(userDao, userRoleDao);

@@ -2,11 +2,8 @@ package com.proctorhub.data;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Connects to MySQL database and creates a connection pool of size 20
@@ -15,14 +12,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class MySQLConnection implements ConnectionPool {
 
-    //TODO: Move credentials to property file or environment variables (need to look into)
+
     private static final String UNAME = "ph_user";
     private static final String PASSWORD = "CST8288";
     private static final String URL = "jdbc:mysql://localhost:3306/proctor_hub";
-    private static final Logger LOGGER = LoggerFactory.getLogger(MySQLConnection.class);
     private volatile static MySQLConnection INSTANCE;
     private final HikariDataSource dataSource;
-    private final AtomicBoolean isShutdown = new AtomicBoolean();
 
     private MySQLConnection(){
         HikariConfig config = new HikariConfig();

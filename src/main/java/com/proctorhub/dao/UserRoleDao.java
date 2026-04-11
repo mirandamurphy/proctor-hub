@@ -14,12 +14,12 @@ public class UserRoleDao {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(UserRoleDao.class);
 
-    private static final String DOES_INST_ID_EXIST = "SELECT EXISTS(SELECT 1 FROM user_role WHERE institution_id = ?)";
-    private static final String GET_ROLE_ID_BY_INST_ID = "SELECT role_id FROM user_role WHERE institution_id = ?";
+    private static final String SELECT_INST_ID_EXISTS = "SELECT EXISTS(SELECT 1 FROM user_role WHERE institution_id = ?)";
+    private static final String SELECT_ROLE_ID_BY_INSTITUTION_ID = "SELECT role_id FROM user_role WHERE institution_id = ?";
 
     public boolean doesInstIdExist(String instId) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(DOES_INST_ID_EXIST)) {
+             PreparedStatement stmt = connection.prepareStatement(SELECT_INST_ID_EXISTS)) {
 
             stmt.setString(1, instId);
             try (ResultSet rs = stmt.executeQuery()) {
@@ -36,7 +36,7 @@ public class UserRoleDao {
     public int getRoleByInstId(String instId){
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(GET_ROLE_ID_BY_INST_ID)) {
+             PreparedStatement stmt = connection.prepareStatement(SELECT_ROLE_ID_BY_INSTITUTION_ID)) {
 
             stmt.setString(1, instId);
             try(ResultSet rs = stmt.executeQuery()) {

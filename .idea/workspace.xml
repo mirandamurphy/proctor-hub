@@ -9,30 +9,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="move session cleanup from verify.jsp to VerifyServlet">
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/BCryptTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/UserServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dbnavigator.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dbnavigator.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="manual UI testing complete">
+      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AuthFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AuthFacade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/META-INF/context.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/dashboard.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/footer.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/footer.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/verify.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/views/verify.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/Validations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationsTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,6 +51,9 @@
   <component name="FindBugs-IDEA-Workspace">
     <exportBugCollectionDirectory>C:\Users\gator</exportBugCollectionDirectory>
   </component>
+  <component name="GHAISettings"><![CDATA[{
+  "automaticallyGenerateSummary": false
+}]]></component>
   <component name="Git.Rebase.Settings">
     <option name="NEW_BASE" value="main" />
   </component>
@@ -119,6 +116,9 @@
     <setting file="file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar!/javax/servlet/http/HttpSession.class" root0="SKIP_INSPECTION" />
   </component>
+  <component name="JavaCoverageOptionsProvider">
+    <option name="myTestTracking" value="true" />
+  </component>
   <component name="JspContextManager">
     <jsp-to-context jsp-file="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/navigation.jsp" context-file="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/login.jsp" />
   </component>
@@ -137,7 +137,7 @@
     <urls />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
     <option name="showPreview" value="true" />
   </component>
   <component name="ProjectColorInfo">{
@@ -204,7 +204,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "project.propCompiler",
+    "settings.editor.selected.configurable": "ml.llm.LLMThirdPartyAiProvidersConfigurable",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -213,6 +213,11 @@
     ]
   }
 }]]></component>
+  <component name="QodanaReportsService">
+    <option name="descriptions">
+      <ReportDescription localRun="true" path="C:\Users\gator\AppData\Local\Temp\qodana_output\qodana.sarif.json" reportGuid="5094c439-14e3-48c9-a344-d7d65a34cb93" reportId="exam-booking-system/qodana/2026-04-11" />
+    </option>
+  </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp" />
@@ -314,7 +319,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ValidationUtilsTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ValidationsTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
@@ -323,7 +328,7 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="com.proctorhub.util" />
-      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationsTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -417,11 +422,11 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.ValidationsTest" />
       <item itemvalue="JUnit.BCryptTest.checkPw_enteringDifferentPasswordsShouldReturnFalse" />
       <item itemvalue="JUnit.BCryptTest.checkPw_enteringTheSamePasswordShouldReturnTrue" />
       <item itemvalue="JUnit.UserServiceTest.validateRegistrationInput_InvalidInstIdShouldThrowException" />
       <item itemvalue="JUnit.AuthTokenGeneratorTest" />
-      <item itemvalue="JUnit.ValidationUtilsTest" />
       <item itemvalue="Tomcat Server.Tomcat 9.0.115" />
     </list>
     <recent_temporary>
@@ -429,7 +434,7 @@
         <item itemvalue="JUnit.UserServiceTest.validateRegistrationInput_InvalidInstIdShouldThrowException" />
         <item itemvalue="JUnit.BCryptTest.checkPw_enteringDifferentPasswordsShouldReturnFalse" />
         <item itemvalue="JUnit.BCryptTest.checkPw_enteringTheSamePasswordShouldReturnTrue" />
-        <item itemvalue="JUnit.ValidationUtilsTest" />
+        <item itemvalue="JUnit.ValidationsTest" />
         <item itemvalue="JUnit.AuthTokenGeneratorTest" />
       </list>
     </recent_temporary>
@@ -503,15 +508,9 @@
       <workItem from="1775330992131" duration="246000" />
       <workItem from="1775331384109" duration="88000" />
       <workItem from="1775562430905" duration="6778000" />
-      <workItem from="1775569252673" duration="35366000" />
-    </task>
-    <task id="LOCAL-00127" summary="Update RegisterServlet to handle exception, log msg to user, set session attribute for instId">
-      <option name="closed" value="true" />
-      <created>1774454854001</created>
-      <option name="number" value="00127" />
-      <option name="presentableId" value="LOCAL-00127" />
-      <option name="project" value="LOCAL" />
-      <updated>1774454854002</updated>
+      <workItem from="1775569252673" duration="35383000" />
+      <workItem from="1775933307334" duration="2484000" />
+      <workItem from="1775935877289" duration="2429000" />
     </task>
     <task id="LOCAL-00128" summary="change user verification_status to update on instId instead of email">
       <option name="closed" value="true" />
@@ -897,7 +896,15 @@
       <option name="project" value="LOCAL" />
       <updated>1775585195602</updated>
     </task>
-    <option name="localTasksCounter" value="176" />
+    <task id="LOCAL-00176" summary="manual UI testing complete">
+      <option name="closed" value="true" />
+      <created>1775604903459</created>
+      <option name="number" value="00176" />
+      <option name="presentableId" value="LOCAL-00176" />
+      <option name="project" value="LOCAL" />
+      <updated>1775604903459</updated>
+    </task>
+    <option name="localTasksCounter" value="177" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -915,7 +922,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add correct jsp mapping" />
     <MESSAGE value="delete logout.jsp as it was redundant" />
     <MESSAGE value="add cache control back to dashboard.jsp" />
     <MESSAGE value="create landing page" />
@@ -940,7 +946,8 @@
     <MESSAGE value="add extract footer, use include directive in JSP's" />
     <MESSAGE value="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response" />
     <MESSAGE value="move session cleanup from verify.jsp to VerifyServlet" />
-    <option name="LAST_COMMIT_MESSAGE" value="move session cleanup from verify.jsp to VerifyServlet" />
+    <MESSAGE value="manual UI testing complete" />
+    <option name="LAST_COMMIT_MESSAGE" value="manual UI testing complete" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -957,22 +964,17 @@
           <properties class="java.sql.SQLIntegrityConstraintViolationException" package="java.sql" />
           <option name="timeStamp" value="8" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java</url>
-          <line>117</line>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
       <configuration name="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory">
         <watch expression="s" language="JAVA" />
       </configuration>
-      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="117">
-        <watch expression="  return user" />
-      </inline-watch>
       <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="105">
         <watch expression=" User user = userDao.getUserByEmail(email);&#10;" />
+      </inline-watch>
+      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="117">
+        <watch expression="  return user" />
       </inline-watch>
     </watches-manager>
   </component>

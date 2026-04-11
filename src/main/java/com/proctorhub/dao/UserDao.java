@@ -6,9 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.sql.*;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 
 /**
@@ -20,29 +18,24 @@ public class UserDao {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(UserDao.class);
 
-    // called during reg, inserts new user into database
-    private static final String INSERT_NEW_USER = "INSERT INTO USER(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";
-    // called during reg, checks if email is already associated with an account
-    private static final String DOES_EMAIL_EXIST = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
-    private static final String GET_USER_BY_EMAIL = "SELECT email, password_hash, verified_status, role_id, institution_id, first_name, last_name FROM user WHERE email = ? ";
-    // filters users by role, to display list in JSP pages
-    private static final String FILTER_USERS_BY_ROLE = "SELECT user.email, user.institution_id, user.first_name, user.last_name FROM user " +
+    // MODIFY QUERIES
+    private static final String INSERT_USER = "INSERT INTO user(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";
+    private static final String UPDATE_USER_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE institution_id = ?";
+    private static final String UPDATE_USER_PASSWORD = "UPDATE user SET password_hash = ? WHERE institution_id = ?";
+    private static final String DELETE_USER_BY_INST_ID = "DELETE FROM user WHERE institution_id = ?";
+
+    // READ QUERIES
+    private static final String SELECT_EMAIL_EXISTS = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
+    private static final String SELECT_USER_BY_EMAIL = "SELECT email, password_hash, verified_status, role_id, institution_id, first_name, last_name FROM user WHERE email = ? ";
+    private static final String SELECT_USERS_BY_ROLE = "SELECT user.email, user.institution_id, user.first_name, user.last_name FROM user " +
             "JOIN user_role ON user.institution_id = user_role.institution_id " +
             "JOIN proctor_hub.role on user.role_id = role.role_id " +
             "WHERE role.role_name = ? " +
             "ORDER BY user.last_name DESC";
-    private static final String GET_EMAILS_BY_INST_ID = "SELECT email, institution_id from user WHERE institution_id = ?";
-    // called during account verification, updated status to verified
-    private static final String UPDATE_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE institution_id = ?";
-    private static final String UPDATE_USER_PSWD = "UPDATE user SET password_hash = ? WHERE institution_id = ?";
-    private static final String DELETE_USER_BY_INST_ID = "DELETE FROM user WHERE institution_id = ?";
-
-
 
     public boolean insertNewUser(User user) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(INSERT_NEW_USER)) {
-
+             PreparedStatement stmt = connection.prepareStatement(INSERT_USER)) {
 
             stmt.setString(1, user.getEmail());
             stmt.setString(2, user.getPasswordHash());
@@ -62,11 +55,10 @@ public class UserDao {
         return false;
     }
 
-
     public boolean doesEmailExist(String email) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(DOES_EMAIL_EXIST)) {
+             PreparedStatement stmt = connection.prepareStatement(SELECT_EMAIL_EXISTS)) {
 
             stmt.setString(1, email);
             try(ResultSet rs = stmt.executeQuery()) {
@@ -83,9 +75,8 @@ public class UserDao {
     public User getUserByEmail(String email) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(GET_USER_BY_EMAIL)) {
+             PreparedStatement stmt = connection.prepareStatement(SELECT_USER_BY_EMAIL)) {
 
-            logConnectionSuccessful();
             stmt.setString(1, email);
 
             try (ResultSet rs = stmt.executeQuery()) {
@@ -112,9 +103,8 @@ public class UserDao {
     public List<User> getUsersByRole(String roleName){
         List<User> users = new ArrayList<>();
         try(Connection connection = MySQLConnection.getInstance().getConnection();
-            PreparedStatement stmt = connection.prepareStatement(FILTER_USERS_BY_ROLE)) {
+            PreparedStatement stmt = connection.prepareStatement(SELECT_USERS_BY_ROLE)) {
 
-            logConnectionSuccessful();
             stmt.setString(1, roleName);
 
             try(ResultSet rs = stmt.executeQuery()) {
@@ -135,40 +125,11 @@ public class UserDao {
         return users;
     }
 
-    // used to retrieve instId and email for quick lookup
-    public Map<String, String> getEmailsByInstId(String instId){
-        Map<String, String> instIdToEmailMap = new HashMap<>();
-
-        try(Connection connection = MySQLConnection.getInstance().getConnection();
-            PreparedStatement stmt = connection.prepareStatement(GET_EMAILS_BY_INST_ID)) {
-
-            logConnectionSuccessful();
-            stmt.setString(1, instId);
-            ResultSet rs = stmt.executeQuery();
-
-            while(rs.next()){
-                instIdToEmailMap.put(
-                        rs.getString("institution_id"), // key
-                        rs.getString("email") // value
-                );
-
-                LOGGER.info("Added entry -> InstId: {} Email: {}",
-                        rs.getString("institution_id"),
-                        rs.getString("email"));
-            }
-
-        } catch (SQLException e) {
-            LOGGER.error("SQL exception while getting emails by instId: {} ", instId,  e);
-        }
-        return instIdToEmailMap;
-    }
-
     public void updateVerificationStatus(String instId) {
 
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(UPDATE_VERIFICATION_STATUS)) {
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_VERIFICATION_STATUS)) {
 
-            logConnectionSuccessful();
             stmt.setString(1, instId);
             stmt.executeUpdate();
 
@@ -180,7 +141,7 @@ public class UserDao {
     // used for resetting user password
     public void updateUserPswd(String newPassword, String instId){
         try (Connection connection = MySQLConnection.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_PSWD)){
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_PASSWORD)){
 
                  stmt.setString(1, newPassword);
                  stmt.setString(2, instId);
@@ -194,7 +155,6 @@ public class UserDao {
     public void deleteUserByInstId(String instId){
         try(Connection connection = MySQLConnection.getInstance().getConnection();
         PreparedStatement stmt = connection.prepareStatement(DELETE_USER_BY_INST_ID)) {
-            logConnectionSuccessful();
 
             stmt.setString(1, instId);
             stmt.execute();
@@ -204,9 +164,6 @@ public class UserDao {
         }
     }
 
-    private static void logConnectionSuccessful() {
-        LOGGER.info("Connection successfully acquired from the pool!");
-    }
 
 }
 

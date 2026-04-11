@@ -4,7 +4,7 @@ import com.proctorhub.BCrypt.BCrypt;
 import com.proctorhub.model.User;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
-import com.proctorhub.util.ValidationUtils;
+import com.proctorhub.util.Validations;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,7 +36,7 @@ public class UserService {
             throw new IllegalArgumentException("Institution ID is invalid");
         }
 
-        if (!ValidationUtils.emailPatternMatches(email)) {
+        if (!Validations.emailPatternMatches(email)) {
             LOGGER.warn("Registration attempt with invalid email format");
             throw new IllegalArgumentException("Email is invalid");
         }
@@ -46,17 +46,17 @@ public class UserService {
             throw new IllegalArgumentException("Email already registered to an account");
         }
 
-        if (ValidationUtils.isNameNullOrEmpty(firstName)) {
+        if (Validations.isNameNullOrEmpty(firstName)) {
             LOGGER.warn("Registration attempt with empty First Name");
             throw new IllegalArgumentException("You must enter a first name");
         }
 
-        if (ValidationUtils.isNameNullOrEmpty(lastName)) {
+        if (Validations.isNameNullOrEmpty(lastName)) {
             LOGGER.warn("Registration attempt with empty Last Name");
             throw new IllegalArgumentException("You must enter a last name");
         }
 
-        if (!ValidationUtils.doPasswordsMatch(password, confirmPassword)) {
+        if (!Validations.doPasswordsMatch(password, confirmPassword)) {
             LOGGER.warn("Registration attempt with passwords that do not match");
             throw new IllegalArgumentException("Passwords do not match");
         }
@@ -70,7 +70,7 @@ public class UserService {
         LOGGER.info("Token entered by user matches generated token");
     }
 
-    public boolean createNewUser(String email, String passwordHash, String instId, String firstName, String lastName) {
+    public boolean createUser(String email, String passwordHash, String instId, String firstName, String lastName) {
         int roleId = userRoleDao.getRoleByInstId(instId);
         User user = new User();
         user.setEmail(email);
@@ -97,12 +97,12 @@ public class UserService {
 
     }
 
-    public void validateAccount(String instId, String enteredToken, String token) {
+    public void verifyUserAccount(String instId, String enteredToken, String token) {
         validateEmailTokenInput(enteredToken, token);
         userDao.updateVerificationStatus(instId);
     }
 
-    public User verifyLoginCredentials(String email, String enteredPassword) {
+    public User authenticateLogin(String email, String enteredPassword) {
         User user = userDao.getUserByEmail(email);
 
         if ((user == null) || (!validatePassword(enteredPassword, user.getPasswordHash()))){
@@ -114,7 +114,7 @@ public class UserService {
             throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
         }
 
-        LOGGER.info(user.toString());
+        LOGGER.info("Login successful for userId={}, email={}", user.getUserId(), user.getEmail());
         return user;
     }
 

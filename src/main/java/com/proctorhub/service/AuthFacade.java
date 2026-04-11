@@ -12,7 +12,7 @@ public class AuthFacade {
     }
 
     public User login(String email, String password){
-        return userService.verifyLoginCredentials(email, password);
+        return userService.authenticateLogin(email, password);
     }
 
 }

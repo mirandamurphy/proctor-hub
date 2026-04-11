@@ -6,7 +6,9 @@ import java.util.regex.Pattern;
  * This class handles general user registration and login validations
  * @author Miranda
  */
-public class ValidationUtils {
+public class Validations {
+
+    private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+$");
 
     public static boolean isPasswordNullOrEmpty(String str) {
         return (str == null || str.trim().isEmpty());
@@ -25,10 +27,6 @@ public class ValidationUtils {
    }
 
    public static boolean emailPatternMatches(String email){
-        if(email == null){
-            return false;
-        }
-       String regexPattern = "^[^\\s@]+@[^\\s@]+$";
-       return Pattern.compile(regexPattern).matcher(email).matches();
+       return email != null && EMAIL.matcher(email).matches();
    }
 }

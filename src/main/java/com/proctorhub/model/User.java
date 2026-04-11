@@ -113,7 +113,6 @@ public class User implements Serializable {
                 "userId=" + userId +
                 ", instId='" + instId + '\'' +
                 ", email='" + email + '\'' +
-                ", passwordHash='" + passwordHash + '\'' +
                 ", verifiedStatus=" + verifiedStatus +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +

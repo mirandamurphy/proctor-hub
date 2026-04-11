@@ -21,7 +21,7 @@ public class RegistrationFacade {
     public String register(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
         userService.validateRegistration(email, password, confirmPassword, instId, firstName, lastName);
         String passwordHash =  userService.hashPassword(password);
-        if(userService.createNewUser(email, passwordHash, instId, firstName, lastName)) {
+        if(userService.createUser(email, passwordHash, instId, firstName, lastName)) {
             return emailService.sendVerificationEmail(email);
         }
         LOGGER.error("New user was not created because createNewUser() in UserDao returned false for instId: {} email: {}", instId, email);
@@ -29,7 +29,7 @@ public class RegistrationFacade {
     }
 
     public void verifyAccount(String instId, String enteredToken, String token){
-        userService.validateAccount(instId, enteredToken, token);
+        userService.verifyUserAccount(instId, enteredToken, token);
     }
 
     public String resendToken(String email){
