@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 public class RegistrationFacade {
 
     private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(RegistrationFacade.class);
+
     private final UserService userService;
     private final EmailService emailService;
 
@@ -18,7 +19,7 @@ public class RegistrationFacade {
         this.emailService = emailService;
     }
 
-    public String register(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
+    public String registerUser(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
         userService.validateRegistration(email, password, confirmPassword, instId, firstName, lastName);
         String passwordHash =  userService.hashPassword(password);
         if(userService.createUser(email, passwordHash, instId, firstName, lastName)) {

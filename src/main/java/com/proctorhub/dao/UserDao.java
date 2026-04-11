@@ -2,6 +2,7 @@ package com.proctorhub.dao;
 
 import com.proctorhub.model.User;
 import com.proctorhub.data.MySQLConnection;
+import com.proctorhub.model.UserBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.sql.*;
@@ -81,15 +82,7 @@ public class UserDao {
 
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    User user = new User();
-                    user.setEmail(rs.getString("email"));
-                    user.setPasswordHash(rs.getString("password_hash"));
-                    user.setVerifiedStatus(rs.getBoolean("verified_status"));
-                    user.setRoleId(rs.getInt("role_id"));
-                    user.setInstId(rs.getString("institution_id"));
-                    user.setFirstName(rs.getString("first_name"));
-                    user.setLastName(rs.getString("last_name"));
-                    return user;
+                    return new UserBuilder().addEmail(rs.getString("email")).addPasswordHash(rs.getString("password_hash")).addVerifiedStatus(rs.getBoolean("verified_status")).addRoleId(rs.getInt("role_id")).addInstId(rs.getString("institution_id")).addFirstName(rs.getString("first_name")).addLastName(rs.getString("last_name")).build();
                 }
             }
         } catch (SQLException e){
@@ -107,14 +100,11 @@ public class UserDao {
 
             stmt.setString(1, roleName);
 
-            try(ResultSet rs = stmt.executeQuery()) {
+            try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
 
-                    User user = new User();
-                    user.setEmail(rs.getString("email"));
-                    user.setInstId(rs.getString("institution_id"));
-                    user.setFirstName(rs.getString("first_name"));
-                    user.setLastName(rs.getString("last_name"));
+                    User user = new UserBuilder().addEmail(rs.getString("email")).addInstId(rs.getString("institution_id")).addFirstName(rs.getString("first_name")).addLastName(rs.getString("last_name")).build();
+
                     users.add(user);
                 }
                 LOGGER.info("Users list: {}", users);

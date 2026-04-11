@@ -26,30 +26,16 @@ public class User implements Serializable {
 
 
 
-    public User (){}
-
-
-    // create new user
-    public User(String email, String passwordHash, int roleId, String instId, String firstName, String lastName ) {
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.verifiedStatus = false;
-        this.roleId = roleId;
-        this.instId = instId;
-        this.firstName = firstName;
-        this.lastName = lastName;
+   User (UserBuilder builder){
+       this.instId = builder.instId;
+       this.email = builder.email;
+       this.passwordHash = builder.passwordHash;
+       this.verifiedStatus = builder.verifiedStatus;
+       this.firstName = builder.firstName;
+       this.lastName = builder.lastName;
+       this.roleId = builder.roleId;
     }
 
-    // user login
-    public User(String email, String passwordHash, boolean verifiedStatus, int roleId, String instId,  String firstName, String lastName) {
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.verifiedStatus = verifiedStatus;
-        this.roleId = roleId;
-        this.instId = instId;
-        this.firstName = firstName;
-        this.lastName = lastName;
-    }
 
     public int getUserId() {
         return userId;
@@ -75,14 +61,10 @@ public class User implements Serializable {
     public int getRoleId() {
         return roleId;
     }
-
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setInstId(String instId) {
-        this.instId = instId;
-    }
     public void setEmail(String email) {this.email = email; }
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
@@ -90,22 +72,7 @@ public class User implements Serializable {
     public void setVerifiedStatus(boolean verifiedStatus) {
         this.verifiedStatus = verifiedStatus;
     }
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-    public void setRoleId(int roleId) {
-        this.roleId = roleId;
-    }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
 
     @Override
     public String toString() {

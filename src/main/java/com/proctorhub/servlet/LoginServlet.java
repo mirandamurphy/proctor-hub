@@ -2,9 +2,8 @@ package com.proctorhub.servlet;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.model.User;
-import com.proctorhub.service.AuthFacade;
+import com.proctorhub.service.AccountFacade;
 import com.proctorhub.service.UserService;
-import com.proctorhub.service.RegistrationFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,19 +13,18 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 
 /**
  * This Servlet allows users to log in to their account.
- * If they are an authenticated user, they will be redirected to the dashboard
+ * If they are an authenticated user, they will be redirected to the dashboard.
  * A facade is used to simplify the interface the Servlet interacts with
  * @author Miranda
  */
 
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
-    private Logger LOGGER;
-    private AuthFacade authFacade;
+    private static final Logger LOGGER = LoggerFactory.getLogger(LoginServlet.class);
+    private AccountFacade facade;
 
     @Override
     public void init() throws ServletException {
@@ -34,9 +32,7 @@ public class LoginServlet extends HttpServlet {
         UserDao userDao = new UserDao();
         UserRoleDao userRoleDao = new UserRoleDao();
         UserService userService = new UserService(userDao, userRoleDao);
-        authFacade = new AuthFacade(userService);
-        LOGGER = LoggerFactory.getLogger(LoginServlet.class);
-        LOGGER.info("LoginServlet initialized");
+        facade = new AccountFacade(userService);
     }
 
     @Override
@@ -52,7 +48,7 @@ public class LoginServlet extends HttpServlet {
         String password = req.getParameter("password");
 
         try {
-            User user = authFacade.login(email, password);
+            User user = facade.login(email, password);
             req.getSession().setAttribute("user", user);
             req.getSession().setAttribute("firstName", user.getFirstName());
             LOGGER.info("First name session attribute set to: {}", user.getFirstName());

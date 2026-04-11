@@ -4,6 +4,7 @@ import com.proctorhub.BCrypt.BCrypt;
 import com.proctorhub.model.User;
 import com.proctorhub.dao.UserDao;
 import com.proctorhub.dao.UserRoleDao;
+import com.proctorhub.model.UserBuilder;
 import com.proctorhub.util.Validations;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,8 +23,6 @@ public class UserService {
 
     private final UserDao userDao;
     private final UserRoleDao userRoleDao;
-
-
 
     public UserService(UserDao userDao, UserRoleDao userRoleDao) {
         this.userDao = userDao;
@@ -72,13 +71,7 @@ public class UserService {
 
     public boolean createUser(String email, String passwordHash, String instId, String firstName, String lastName) {
         int roleId = userRoleDao.getRoleByInstId(instId);
-        User user = new User();
-        user.setEmail(email);
-        user.setPasswordHash(passwordHash);
-        user.setInstId(instId);
-        user.setRoleId(roleId);
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
+        User user = new UserBuilder().addEmail(email).addPasswordHash(passwordHash).addFirstName(firstName).addLastName(lastName).addRoleId(roleId).build();
         if (userDao.insertNewUser(user)) {
             LOGGER.info("Successfully inserted new user with inst id: {} and email: {} ", instId, email);
             return true;

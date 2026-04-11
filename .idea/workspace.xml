@@ -9,29 +9,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="manual UI testing complete">
-      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="remove scriptlet code form dashboard.jsp that sets response headers - keeping only in Servlet to follow MVC">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/UserBuilder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/Role.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AuthFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AuthFacade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AuthFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AccountFacade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationFacade.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/Validations.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationUtilsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/util/ValidationsTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="79" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -43,8 +38,8 @@
         <option value="Interface" />
         <option value="CSS File" />
         <option value="Jsp File" />
-        <option value="Class" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -137,7 +132,7 @@
     <urls />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
+    <option name="selectedTabId" value="CurrentFile" />
     <option name="showPreview" value="true" />
   </component>
   <component name="ProjectColorInfo">{
@@ -213,11 +208,6 @@
     ]
   }
 }]]></component>
-  <component name="QodanaReportsService">
-    <option name="descriptions">
-      <ReportDescription localRun="true" path="C:\Users\gator\AppData\Local\Temp\qodana_output\qodana.sarif.json" reportGuid="5094c439-14e3-48c9-a344-d7d65a34cb93" reportId="exam-booking-system/qodana/2026-04-11" />
-    </option>
-  </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\main\webapp" />
@@ -275,7 +265,7 @@
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.service.*" />
+          <option name="PATTERN" value="com.proctorhub.model.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -291,7 +281,7 @@
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.service.*" />
+          <option name="PATTERN" value="com.proctorhub.model.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -307,7 +297,7 @@
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.service.*" />
+          <option name="PATTERN" value="com.proctorhub.model.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -510,23 +500,7 @@
       <workItem from="1775562430905" duration="6778000" />
       <workItem from="1775569252673" duration="35383000" />
       <workItem from="1775933307334" duration="2484000" />
-      <workItem from="1775935877289" duration="2429000" />
-    </task>
-    <task id="LOCAL-00128" summary="change user verification_status to update on instId instead of email">
-      <option name="closed" value="true" />
-      <created>1774455160982</created>
-      <option name="number" value="00128" />
-      <option name="presentableId" value="LOCAL-00128" />
-      <option name="project" value="LOCAL" />
-      <updated>1774455160982</updated>
-    </task>
-    <task id="LOCAL-00129" summary="created new method in UserService for to validate inputs">
-      <option name="closed" value="true" />
-      <created>1774458517326</created>
-      <option name="number" value="00129" />
-      <option name="presentableId" value="LOCAL-00129" />
-      <option name="project" value="LOCAL" />
-      <updated>1774458517327</updated>
+      <workItem from="1775935877289" duration="9478000" />
     </task>
     <task id="LOCAL-00130" summary="remove Role reference from User class to simplify, and only use UserRole">
       <option name="closed" value="true" />
@@ -904,7 +878,23 @@
       <option name="project" value="LOCAL" />
       <updated>1775604903459</updated>
     </task>
-    <option name="localTasksCounter" value="177" />
+    <task id="LOCAL-00177" summary="simplified regex method">
+      <option name="closed" value="true" />
+      <created>1775938349415</created>
+      <option name="number" value="00177" />
+      <option name="presentableId" value="LOCAL-00177" />
+      <option name="project" value="LOCAL" />
+      <updated>1775938349416</updated>
+    </task>
+    <task id="LOCAL-00178" summary="remove scriptlet code form dashboard.jsp that sets response headers - keeping only in Servlet to follow MVC">
+      <option name="closed" value="true" />
+      <created>1775938429255</created>
+      <option name="number" value="00178" />
+      <option name="presentableId" value="LOCAL-00178" />
+      <option name="project" value="LOCAL" />
+      <updated>1775938429255</updated>
+    </task>
+    <option name="localTasksCounter" value="179" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -922,8 +912,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="delete logout.jsp as it was redundant" />
-    <MESSAGE value="add cache control back to dashboard.jsp" />
     <MESSAGE value="create landing page" />
     <MESSAGE value="move index.jsp outside of views" />
     <MESSAGE value="add password input styling to css" />
@@ -947,7 +935,9 @@
     <MESSAGE value="move HTTP cache headers to DashboardServlet from dashboard.jsp so Servlet configures response" />
     <MESSAGE value="move session cleanup from verify.jsp to VerifyServlet" />
     <MESSAGE value="manual UI testing complete" />
-    <option name="LAST_COMMIT_MESSAGE" value="manual UI testing complete" />
+    <MESSAGE value="simplified regex method" />
+    <MESSAGE value="remove scriptlet code form dashboard.jsp that sets response headers - keeping only in Servlet to follow MVC" />
+    <option name="LAST_COMMIT_MESSAGE" value="remove scriptlet code form dashboard.jsp that sets response headers - keeping only in Servlet to follow MVC" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -970,10 +960,10 @@
       <configuration name="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory">
         <watch expression="s" language="JAVA" />
       </configuration>
-      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="105">
+      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="98">
         <watch expression=" User user = userDao.getUserByEmail(email);&#10;" />
       </inline-watch>
-      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="117">
+      <inline-watch fileUrl="file://$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserService.java" line="110">
         <watch expression="  return user" />
       </inline-watch>
     </watches-manager>
