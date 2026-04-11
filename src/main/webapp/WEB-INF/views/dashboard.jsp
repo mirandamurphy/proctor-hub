@@ -1,13 +1,6 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-<%
-    // prevents user from re-accessing secure page by hitting back button after logout
-    response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate" );
-    response.setHeader("Pragma", "no-cache");
-    response.setHeader("Expires", "0");
-
-%>
 <html>
 <head>
     <meta charset="UTF-8" />
