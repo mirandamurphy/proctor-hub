@@ -25,30 +25,6 @@ class EmailServiceTest {
     }
 
     @Test
-    void sendVerificationEmail_invalidEmailShouldThrowException() {
-        EmailService emailService = new EmailService();
-        assertThrows(IllegalArgumentException.class, () -> emailService.sendVerificationEmail("invalidEmail"));
-    }
-
-    @Test
-    void sendVerificationEmail_nullEmailShouldThrowException() {
-        EmailService emailService = new EmailService();
-        assertThrows(IllegalArgumentException.class, () -> emailService.sendVerificationEmail(null));
-    }
-
-    @Test
-    void sendVerificationEmail_emailWithSpacesShouldThrowException() {
-        EmailService emailService = new EmailService();
-        assertThrows(IllegalArgumentException.class, () -> emailService.sendVerificationEmail("test @example.com"));
-    }
-
-    @Test
-    void sendVerificationEmail_emptyEmailShouldThrowException() {
-        EmailService emailService = new EmailService();
-        assertThrows(IllegalArgumentException.class, () -> emailService.sendVerificationEmail(""));
-    }
-
-    @Test
     void sendVerificationEmail_sameValidEmailShouldReturnDifferentValuesEachTime() {
         EmailService emailService = new EmailService();
         String token1 = emailService.sendVerificationEmail("test@example.com");

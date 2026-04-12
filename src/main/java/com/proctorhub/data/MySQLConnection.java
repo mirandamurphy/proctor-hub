@@ -10,12 +10,13 @@ import java.sql.SQLException;
  * @author Miranda
  *
  */
-public class MySQLConnection implements ConnectionPool {
 
+public class MySQLConnection implements ConnectionPool {
 
     private static final String USERNAME = "ph_user";
     private static final String PASSWORD = "CST8288";
     private static final String JDBC_URL = "jdbc:mysql://localhost:3306/proctor_hub";
+    private static final int MAX_POOL_SIZE = 20;
     private volatile static MySQLConnection INSTANCE;
     private final HikariDataSource dataSource;
 
@@ -25,7 +26,6 @@ public class MySQLConnection implements ConnectionPool {
         config.setUsername(USERNAME);
         config.setPassword(PASSWORD);
         config.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        int MAX_POOL_SIZE = 20;
         config.setMaximumPoolSize(MAX_POOL_SIZE);
         this.dataSource = new HikariDataSource(config);
     }

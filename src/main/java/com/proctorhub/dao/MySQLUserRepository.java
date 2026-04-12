@@ -1,6 +1,7 @@
 package com.proctorhub.dao;
 
 import com.proctorhub.data.ConnectionPool;
+import com.proctorhub.data.MySQLConnection;
 import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
