@@ -2,8 +2,8 @@ package com.proctorhub.service;
 
 import com.proctorhub.BCrypt.BCrypt;
 
-import com.proctorhub.dao.UserDao;
-import com.proctorhub.dao.UserRoleDao;
+import com.proctorhub.dao.UserRepository;
+import com.proctorhub.dao.UserRoleRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,19 +13,19 @@ import static org.mockito.Mockito.when;
 
 class UserServiceTest {
 
-    private UserRoleDao userRoleDao;
+    private UserRoleRepository userRoleRepository;
     private UserService userService;
 
     @BeforeEach
     public void setUp() {
-        UserDao userDao = mock(UserDao.class);
-        userRoleDao = mock(UserRoleDao.class);
-        userService = new UserService(userDao, userRoleDao);
+        UserRepository userRepository = mock(UserRepository.class);
+        userRoleRepository = mock(UserRoleRepository.class);
+        userService = new UserService(userRepository, userRoleRepository);
     }
 
     @Test
     void validateRegistrationInput_InvalidInstIdShouldThrowException(){
-        when(userRoleDao.doesInstIdExist("7474049")).thenReturn(false);
+        when(userRoleRepository.doesInstIdExist("7474049")).thenReturn(false);
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> userService.validateRegistration("test@gmail.com", "password", "password", "7464049", "Sara", "Smith"));
         assertEquals("Institution ID is invalid", e.getMessage());
     }

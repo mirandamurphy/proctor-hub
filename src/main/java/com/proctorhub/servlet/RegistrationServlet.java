@@ -1,17 +1,16 @@
 package com.proctorhub.servlet;
 
 
-import com.proctorhub.dao.UserDao;
-import com.proctorhub.dao.UserRoleDao;
-import com.proctorhub.service.UserService;
-import com.proctorhub.service.EmailService;
-import com.proctorhub.service.RegistrationFacade;
+import com.proctorhub.service.RegistrationService;
+import com.proctorhub.service.UserAccountFacade;
+
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.inject.Inject;
 
 /**
  * This Servlet allows users register for an account.
@@ -26,17 +25,18 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(urlPatterns = {"/register"})
 public class RegistrationServlet extends HttpServlet {
 
-    private RegistrationFacade facade;
+    @Inject
+    private UserAccountFacade facade;
 
-    @Override
-    public void init() throws ServletException {
-        super.init();
-        UserDao userDao = new UserDao();
-        UserRoleDao userRoleDao = new UserRoleDao();
-        UserService userService = new UserService(userDao, userRoleDao);
-        EmailService emailService = new EmailService();
-        facade = new RegistrationFacade(userService, emailService);
-    }
+//    @Override
+//    public void init() throws ServletException {
+//        super.init();
+//        UserDao userDao = new UserDao();
+//        UserRoleDao userRoleDao = new UserRoleDao();
+//        UserService userService = new UserService(userDao, userRoleDao);
+//        EmailService emailService = new EmailService();
+//        facade = new RegistrationFacade(userService, emailService);
+//    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

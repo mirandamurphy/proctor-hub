@@ -7,12 +7,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * @author Miranda
- */
-public class UserRoleDao {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserRoleDao.class);
+public class UserRoleRepository {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserRoleRepository.class);
 
     private static final String SELECT_INST_ID_EXISTS = "SELECT EXISTS(SELECT 1 FROM user_role WHERE institution_id = ?)";
     private static final String SELECT_ROLE_ID_BY_INSTITUTION_ID = "SELECT role_id FROM user_role WHERE institution_id = ?";

@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
  * This class handles general user registration and login validations
  * @author Miranda
  */
-public class Validations {
+public class InputValidations {
 
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+$");
 

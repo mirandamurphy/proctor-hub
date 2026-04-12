@@ -1,13 +1,11 @@
 package com.proctorhub.servlet;
-import com.proctorhub.dao.UserDao;
-import com.proctorhub.dao.UserRoleDao;
 import com.proctorhub.model.User;
-import com.proctorhub.service.AccountFacade;
-import com.proctorhub.service.UserService;
+import com.proctorhub.service.UserAccountFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import javax.inject.Inject;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -24,16 +22,18 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginServlet.class);
-    private AccountFacade facade;
 
-    @Override
-    public void init() throws ServletException {
-        super.init();
-        UserDao userDao = new UserDao();
-        UserRoleDao userRoleDao = new UserRoleDao();
-        UserService userService = new UserService(userDao, userRoleDao);
-        facade = new AccountFacade(userService);
-    }
+   @Inject
+    private UserAccountFacade facade;
+
+//    @Override
+//    public void init() throws ServletException {
+//        super.init();
+//        UserDao userDao = new UserDao();
+//        UserRoleDao userRoleDao = new UserRoleDao();
+//        UserService userService = new UserService(userDao, userRoleDao);
+//        facade = new AccountFacade(userService);
+//    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

@@ -4,8 +4,8 @@ import com.proctorhub.util.AuthTokenGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Mock email send to user
- * @author Miranda
+/**
+ * Mock emails sent to user
  */
 public class EmailService {
 
@@ -18,5 +18,7 @@ public class EmailService {
         LOGGER.info("[MOCK EMAIL] To: {} \n From: ProctorHub \n Your verification code is: {} \n Please enter this to verify your account.", email, token);
         return token;
     }
+
+
 
 }

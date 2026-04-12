@@ -8,9 +8,9 @@ import org.slf4j.LoggerFactory;
 import java.sql.*;
 
 
-public class UserDao {
+public class UserRepository {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserDao.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserRepository.class);
 
 
     private static final String INSERT_USER = "INSERT INTO user(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";

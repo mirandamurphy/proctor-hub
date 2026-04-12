@@ -1,12 +1,11 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.dao.UserDao;
-import com.proctorhub.dao.UserRoleDao;
-import com.proctorhub.service.EmailService;
-import com.proctorhub.service.UserService;
-import com.proctorhub.service.RegistrationFacade;
+import com.proctorhub.service.RegistrationService;
+import com.proctorhub.service.UserAccountFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import javax.inject.Inject;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -25,17 +24,19 @@ import java.io.IOException;
 public class VerifyServlet extends HttpServlet {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(VerifyServlet.class);
-    private RegistrationFacade facade;
 
-    @Override
-    public void init() throws ServletException {
-        super.init();
-        UserDao userDao = new UserDao();
-        UserRoleDao userRoleDao = new UserRoleDao();
-        UserService userService = new UserService(userDao, userRoleDao);
-        EmailService emailService = new EmailService();
-        facade = new RegistrationFacade(userService, emailService);
-    }
+    @Inject
+    private UserAccountFacade facade;
+
+//    @Override
+//    public void init() throws ServletException {
+//        super.init();
+//        UserDao userDao = new UserDao();
+//        UserRoleDao userRoleDao = new UserRoleDao();
+//        UserService userService = new UserService(userDao, userRoleDao);
+//        EmailService emailService = new EmailService();
+//        facade = new RegistrationFacade(userService, emailService);
+//    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -54,7 +55,7 @@ public class VerifyServlet extends HttpServlet {
 
         try{
             if("resend".equals(action)) {
-                token = facade.resendToken(email);
+                token = facade.resendVerificationEmail(email);
                 req.getSession().setAttribute("token", token);
                 req.setAttribute("alertMessage", "Verification code resent. Please check your email.");
                 req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
