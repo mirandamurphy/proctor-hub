@@ -24,7 +24,7 @@ public class LoginServlet extends HttpServlet {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginServlet.class);
 
    @Inject
-    private UserAccountFacade facade;
+    private UserAccountFacade account;
 
 //    @Override
 //    public void init() throws ServletException {
@@ -48,7 +48,7 @@ public class LoginServlet extends HttpServlet {
         String password = req.getParameter("password");
 
         try {
-            User user = facade.login(email, password);
+            User user = account.login(email, password);
             req.getSession().setAttribute("user", user);
             req.getSession().setAttribute("firstName", user.getFirstName());
             LOGGER.info("First name session attribute set to: {}", user.getFirstName());

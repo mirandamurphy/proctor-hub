@@ -4,7 +4,12 @@ import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.enterprise.context.ApplicationScoped;
+import javax.enterprise.context.Dependent;
+import javax.inject.Inject;
 
+
+@Dependent
 public class UserAccountFacade {
 
     private final RegistrationValidator registrationValidator;
@@ -16,6 +21,9 @@ public class UserAccountFacade {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(UserAccountFacade.class);
 
+
+
+    @Inject
     public UserAccountFacade(RegistrationValidator registrationValidator, RegistrationService registrationService, AccountVerificationService accountVerificationService, LoginService loginService, EmailService emailService, PasswordService passwordService) {
         this.registrationValidator = registrationValidator;
         this.registrationService = registrationService;
@@ -26,7 +34,7 @@ public class UserAccountFacade {
     }
 
     public String register(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
-        registrationValidator.validateInput(email, password, confirmPassword, instId, firstName, lastName);
+        registrationValidator.validateInput(instId, email, firstName, lastName, password, confirmPassword);
         String passwordHash =  passwordService.hashPassword(password);
         if(registrationService.createUser(email, passwordHash, instId, firstName, lastName)) {
             return emailService.sendVerificationEmail(email);

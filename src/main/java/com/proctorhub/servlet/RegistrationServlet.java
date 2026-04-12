@@ -1,8 +1,11 @@
 package com.proctorhub.servlet;
 
-
-import com.proctorhub.service.RegistrationService;
-import com.proctorhub.service.UserAccountFacade;
+import com.proctorhub.dao.MySQLUserRepository;
+import com.proctorhub.dao.UserRepository;
+import com.proctorhub.dao.UserRoleRepository;
+import com.proctorhub.service.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import javax.servlet.ServletException;
@@ -25,17 +28,26 @@ import javax.inject.Inject;
 @WebServlet(urlPatterns = {"/register"})
 public class RegistrationServlet extends HttpServlet {
 
-    @Inject
-    private UserAccountFacade facade;
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationServlet.class);
+
+
+    @Inject
+    private UserAccountFacade account;
+
+//
 //    @Override
 //    public void init() throws ServletException {
 //        super.init();
-//        UserDao userDao = new UserDao();
-//        UserRoleDao userRoleDao = new UserRoleDao();
-//        UserService userService = new UserService(userDao, userRoleDao);
-//        EmailService emailService = new EmailService();
-//        facade = new RegistrationFacade(userService, emailService);
+//        UserRepository = mySQLUserRepository
+//        UserRoleRepository userRoleRepository;
+//        RegistrationValidator registrationValidator = new RegistrationValidator();
+//        RegistrationService registrationService;
+//        AccountVerificationService accountVerificationService;
+//        LoginService loginService;
+//        EmailService emailService;
+//        PasswordService passwordService;
+//        account= new UserAccountFacade(registrationValidator)
 //    }
 
     @Override
@@ -53,8 +65,10 @@ public class RegistrationServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
+        LOGGER.info("Registration params inst id: {} email:{} firstName:{} lastname:{} password:{} confirmPassword:{}", instId, email, firstName, lastName, password, confirmPassword);
+
         try {
-            String token = facade.register(email, password, confirmPassword, instId, firstName, lastName);
+            String token = account.register(email, password, confirmPassword, instId, firstName, lastName);
             req.getSession().setAttribute("token", token);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);

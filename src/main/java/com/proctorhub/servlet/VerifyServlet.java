@@ -1,6 +1,5 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.service.RegistrationService;
 import com.proctorhub.service.UserAccountFacade;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

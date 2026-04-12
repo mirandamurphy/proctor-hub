@@ -3,8 +3,11 @@ package com.proctorhub.service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.enterprise.context.ApplicationScoped;
+import javax.enterprise.context.Dependent;
 import java.util.Objects;
 
+@ApplicationScoped
 public class TokenValidationService {
     private static final Logger LOGGER = LoggerFactory.getLogger(TokenValidationService.class);
 

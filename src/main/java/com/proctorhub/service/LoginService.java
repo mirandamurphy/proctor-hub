@@ -1,25 +1,30 @@
 package com.proctorhub.service;
-
 import com.proctorhub.dao.UserRepository;
 import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.enterprise.context.ApplicationScoped;
+import javax.enterprise.context.Dependent;
+import javax.inject.Inject;
+
+@Dependent
 public class LoginService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationValidator.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(LoginService.class);
 
     private final UserRepository userRepository;
     private final PasswordService passwordService;
 
+    @Inject
     public LoginService(UserRepository userRepository, PasswordService passwordService){
         this.userRepository = userRepository;
         this.passwordService = passwordService;
     }
 
     public User authenticateLogin(String email, String enteredPassword) {
-        User user = userRepository.getUserByEmail(email);
+        User user = userRepository.findByEmail(email);
 
-        if ((user == null) || (!passwordService.validatePassword(enteredPassword, user.getPasswordHash()))){
+        if ((user == null) || (!passwordService.doPasswordsMatch(enteredPassword, user.getPasswordHash()))){
             LOGGER.warn("Login attempt with email: {} that does not exist in system or passwords that do not match", email);
             throw new IllegalArgumentException("An incorrect email or password was entered");
         }

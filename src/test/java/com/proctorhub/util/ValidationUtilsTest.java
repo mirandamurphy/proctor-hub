@@ -4,110 +4,110 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class InputValidationsTest {
+class ValidationUtilsTest {
 
     @Test
     void isPasswordNullOrEmpty_nullShouldReturnTrue() {
-        assertTrue(InputValidations.isPasswordNullOrEmpty(null));
+        assertTrue(ValidationUtils.isPasswordNullOrEmpty(null));
     }
 
     @Test
     void isPasswordNullOrEmpty_emptyShouldReturnTrue() {
-        assertTrue(InputValidations.isPasswordNullOrEmpty(""));
+        assertTrue(ValidationUtils.isPasswordNullOrEmpty(""));
     }
 
     @Test
     void isPasswordNullOrEmpty_spacesShouldReturnTrue() {
-        assertTrue(InputValidations.isPasswordNullOrEmpty("   "));
+        assertTrue(ValidationUtils.isPasswordNullOrEmpty("   "));
     }
 
     @Test
     void isPasswordNullOrEmpty_validPasswordShouldReturnFalse() {
-        assertFalse(InputValidations.isPasswordNullOrEmpty("password"));
+        assertFalse(ValidationUtils.isPasswordNullOrEmpty("password"));
     }
 
     @Test
     void isPasswordNullOrEmpty_validPasswordWithSpacesShouldReturnFalse() {
-        assertFalse(InputValidations.isPasswordNullOrEmpty("   password   "));
+        assertFalse(ValidationUtils.isPasswordNullOrEmpty("   password   "));
     }
 
     @Test
     void isNameNullOrEmpty_nullShouldReturnTrue() {
-        assertTrue(InputValidations.isNameNullOrEmpty(null));
+        assertTrue(ValidationUtils.isNameNullOrEmpty(null));
     }
 
     @Test
     void isNameNullOrEmpty_emptyShouldReturnTrue() {
-        assertTrue(InputValidations.isNameNullOrEmpty(""));
+        assertTrue(ValidationUtils.isNameNullOrEmpty(""));
     }
 
     @Test
     void isNameNullOrEmpty_spacesShouldReturnTrue() {
-        assertTrue(InputValidations.isNameNullOrEmpty("     "));
+        assertTrue(ValidationUtils.isNameNullOrEmpty("     "));
     }
 
     @Test
     void isNameNullOrEmpty_validNameShouldReturnFalse() {
-        assertFalse(InputValidations.isNameNullOrEmpty("Taylor"));
+        assertFalse(ValidationUtils.isNameNullOrEmpty("Taylor"));
     }
 
     @Test
     void isNameNullOrEmpty_validNameWithSpacesShouldReturnFalse() {
-        assertFalse(InputValidations.isNameNullOrEmpty("  Taylor   "));
+        assertFalse(ValidationUtils.isNameNullOrEmpty("  Taylor   "));
     }
 
     @Test
     void NULL_passwordsThatMatchShouldReturnFalse() {
-        assertFalse(InputValidations.passwordsMatch(null, null));
+        assertFalse(ValidationUtils.doPasswordsMatch(null, null));
     }
 
     @Test
     void EMPTY_passwordsThatMatchShouldReturnFalse() {
-        assertFalse(InputValidations.passwordsMatch("", ""));
+        assertFalse(ValidationUtils.doPasswordsMatch("", ""));
     }
 
     @Test
      void passwordsWithSpacesThatMatchShouldReturnFalse() {
-        assertFalse(InputValidations.passwordsMatch("  ", "  "));
+        assertFalse(ValidationUtils.doPasswordsMatch("  ", "  "));
     }
 
     @Test
     void passwordsThatMatchShouldReturnTrue() {
-        assertTrue(InputValidations.passwordsMatch("password", "password"));
+        assertTrue(ValidationUtils.doPasswordsMatch("password", "password"));
     }
 
     @Test
     void emailPatternMatches_emptyEmailShouldReturnFalsePattern() {
-        assertFalse(InputValidations.emailMatchesPattern(""));
+        assertFalse(ValidationUtils.emailMatchesPattern(""));
     }
 
     @Test
     void emailPatternMatches_nullEmailShouldReturnFalsePattern() {
-        assertFalse(InputValidations.emailMatchesPattern(null));
+        assertFalse(ValidationUtils.emailMatchesPattern(null));
     }
 
     @Test
     void emailPatternMatches_emailWithoutAtSignShouldReturnFalsePattern() {
-        assertFalse(InputValidations.emailMatchesPattern("testexample.com"));
+        assertFalse(ValidationUtils.emailMatchesPattern("testexample.com"));
     }
 
     @Test
     void emailPatternMatches_emailWithoutEmailDomainShouldReturnFalsePattern() {
-        assertFalse(InputValidations.emailMatchesPattern("test@"));
+        assertFalse(ValidationUtils.emailMatchesPattern("test@"));
     }
 
     @Test
     void emailPatternMatches_emailWithoutUsernameShouldReturnFalsePattern() {
-        assertFalse(InputValidations.emailMatchesPattern("@example.com"));
+        assertFalse(ValidationUtils.emailMatchesPattern("@example.com"));
     }
 
     @Test
     void emailPatternMatches_emailWithSpacesShouldReturnFalsePattern() {
-        assertFalse(InputValidations.emailMatchesPattern("test @example.com"));
+        assertFalse(ValidationUtils.emailMatchesPattern("test @example.com"));
     }
 
     @Test
     void emailPatternMatches_validEmailShouldReturnTruePattern() {
-        assertTrue(InputValidations.emailMatchesPattern("test@example.com"));
+        assertTrue(ValidationUtils.emailMatchesPattern("test@example.com"));
     }
 }

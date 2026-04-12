@@ -22,7 +22,7 @@ public class User implements Serializable {
 
 
 
-   User (UserBuilder builder){
+   private User (UserBuilder builder){
        this.instId = builder.instId;
        this.email = builder.email;
        this.passwordHash = builder.passwordHash;
@@ -32,6 +32,59 @@ public class User implements Serializable {
        this.roleId = builder.roleId;
     }
 
+    public static class UserBuilder {
+
+        private String instId;
+        private String email;
+        private String passwordHash;
+        private boolean verifiedStatus = false;
+        private String firstName;
+        private String lastName;
+        private int roleId;
+
+        public UserBuilder instId(String instId){
+            this.instId = instId;
+            return this;
+        }
+
+        public UserBuilder email(String email){
+            this.email = email;
+            return this;
+        }
+
+        public UserBuilder passwordHash(String passwordHash){
+            this.passwordHash = passwordHash;
+            return this;
+        }
+
+        public UserBuilder verifiedStatus(boolean verifiedStatus){
+            this.verifiedStatus = verifiedStatus;
+            return this;
+        }
+
+        public UserBuilder firstName(String firstName){
+            this.firstName = firstName;
+            return this;
+        }
+
+        public UserBuilder lastName(String lastName){
+            this.lastName = lastName;
+            return this;
+        }
+
+        public UserBuilder roleId(int roleId){
+            this.roleId = roleId;
+            return this;
+        }
+
+        public User build(){
+            if(instId == null || email == null || passwordHash == null || firstName == null || lastName == null) {
+                throw new IllegalStateException("Missing required user fields");
+            }
+            return new User(this);
+        }
+
+    }
 
     public String getInstId() {
         return instId;
@@ -57,12 +110,7 @@ public class User implements Serializable {
 
 
     public void setEmail(String email) {this.email = email; }
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
-    public void setVerifiedStatus(boolean verifiedStatus) {
-        this.verifiedStatus = verifiedStatus;
-    }
+
 
 
     @Override
@@ -76,4 +124,5 @@ public class User implements Serializable {
                 ", roleId=" + roleId +
                 '}';
     }
+
 }
