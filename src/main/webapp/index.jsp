@@ -34,7 +34,7 @@
         <li> Professors post exams</li>
         <li> Students pick their slot</li>
         <li> Counselors upload accommodations</li>
-        <li> Auto-applied at booking</li>
+        <li> Everything auto-applied at booking</li>
     </ul>
 
     </section>

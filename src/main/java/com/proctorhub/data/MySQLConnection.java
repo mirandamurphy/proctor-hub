@@ -2,6 +2,8 @@ package com.proctorhub.data;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+
+import javax.enterprise.inject.Vetoed;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -11,6 +13,7 @@ import java.sql.SQLException;
  *
  */
 
+@Vetoed
 public class MySQLConnection implements ConnectionPool {
 
     private static final String USERNAME = "ph_user";

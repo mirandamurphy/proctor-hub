@@ -7,6 +7,7 @@ import javax.enterprise.inject.Produces;
 public class ConnectionPoolProducer {
 
     @Produces
+    @ApplicationScoped
     public ConnectionPool connectionPool() {
         return MySQLConnection.getInstance();
     }
