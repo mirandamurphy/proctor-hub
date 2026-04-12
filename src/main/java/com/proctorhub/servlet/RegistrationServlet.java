@@ -1,12 +1,9 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.dao.MySQLUserRepository;
-import com.proctorhub.dao.UserRepository;
-import com.proctorhub.dao.UserRoleRepository;
+
 import com.proctorhub.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -33,22 +30,7 @@ public class RegistrationServlet extends HttpServlet {
 
 
     @Inject
-    private UserAccountFacade account;
-
-//
-//    @Override
-//    public void init() throws ServletException {
-//        super.init();
-//        UserRepository = mySQLUserRepository
-//        UserRoleRepository userRoleRepository;
-//        RegistrationValidator registrationValidator = new RegistrationValidator();
-//        RegistrationService registrationService;
-//        AccountVerificationService accountVerificationService;
-//        LoginService loginService;
-//        EmailService emailService;
-//        PasswordService passwordService;
-//        account= new UserAccountFacade(registrationValidator)
-//    }
+    private UserAccountService userAccountService;
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -65,10 +47,8 @@ public class RegistrationServlet extends HttpServlet {
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
 
-        LOGGER.info("Registration params inst id: {} email:{} firstName:{} lastname:{} password:{} confirmPassword:{}", instId, email, firstName, lastName, password, confirmPassword);
-
         try {
-            String token = account.register(email, password, confirmPassword, instId, firstName, lastName);
+            String token = userAccountService.registerUser(email, password, confirmPassword, instId, firstName, lastName);
             req.getSession().setAttribute("token", token);
             req.getSession().setAttribute("email", email);
             req.getSession().setAttribute("instId", instId);

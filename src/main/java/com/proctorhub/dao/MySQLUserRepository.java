@@ -1,11 +1,10 @@
 package com.proctorhub.dao;
 
+import com.proctorhub.data.ConnectionPool;
 import com.proctorhub.model.User;
 import com.proctorhub.data.MySQLConnection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import java.sql.*;
 
@@ -13,7 +12,9 @@ import java.sql.*;
 @Dependent
 public class MySQLUserRepository implements UserRepository {
 
+    private final ConnectionPool connectionPool;
     private static final Logger LOGGER = LoggerFactory.getLogger(MySQLUserRepository.class);
+
 
 
     private static final String INSERT_USER = "INSERT INTO user(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";
@@ -21,8 +22,13 @@ public class MySQLUserRepository implements UserRepository {
     private static final String SELECT_EMAIL_EXISTS = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
     private static final String SELECT_USER_BY_EMAIL = "SELECT email, password_hash, verified_status, role_id, institution_id, first_name, last_name FROM user WHERE email = ? ";
 
+    public MySQLUserRepository(ConnectionPool connectionPool) {
+        this.connectionPool = connectionPool;
+    }
+
+
     @Override
-    public boolean insertUser(User user) {
+    public boolean saveUser(User user) {
         try (Connection connection = MySQLConnection.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(INSERT_USER)) {
 

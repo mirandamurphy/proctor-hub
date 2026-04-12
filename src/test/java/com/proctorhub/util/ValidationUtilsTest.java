@@ -58,56 +58,56 @@ class ValidationUtilsTest {
 
     @Test
     void NULL_passwordsThatMatchShouldReturnFalse() {
-        assertFalse(ValidationUtils.doPasswordsMatch(null, null));
+        assertFalse(ValidationUtils.passwordsMatch(null, null));
     }
 
     @Test
     void EMPTY_passwordsThatMatchShouldReturnFalse() {
-        assertFalse(ValidationUtils.doPasswordsMatch("", ""));
+        assertFalse(ValidationUtils.passwordsMatch("", ""));
     }
 
     @Test
      void passwordsWithSpacesThatMatchShouldReturnFalse() {
-        assertFalse(ValidationUtils.doPasswordsMatch("  ", "  "));
+        assertFalse(ValidationUtils.passwordsMatch("  ", "  "));
     }
 
     @Test
     void passwordsThatMatchShouldReturnTrue() {
-        assertTrue(ValidationUtils.doPasswordsMatch("password", "password"));
+        assertTrue(ValidationUtils.passwordsMatch("password", "password"));
     }
 
     @Test
     void emailPatternMatches_emptyEmailShouldReturnFalsePattern() {
-        assertFalse(ValidationUtils.emailMatchesPattern(""));
+        assertFalse(ValidationUtils.isValidEmail(""));
     }
 
     @Test
     void emailPatternMatches_nullEmailShouldReturnFalsePattern() {
-        assertFalse(ValidationUtils.emailMatchesPattern(null));
+        assertFalse(ValidationUtils.isValidEmail(null));
     }
 
     @Test
     void emailPatternMatches_emailWithoutAtSignShouldReturnFalsePattern() {
-        assertFalse(ValidationUtils.emailMatchesPattern("testexample.com"));
+        assertFalse(ValidationUtils.isValidEmail("testexample.com"));
     }
 
     @Test
     void emailPatternMatches_emailWithoutEmailDomainShouldReturnFalsePattern() {
-        assertFalse(ValidationUtils.emailMatchesPattern("test@"));
+        assertFalse(ValidationUtils.isValidEmail("test@"));
     }
 
     @Test
     void emailPatternMatches_emailWithoutUsernameShouldReturnFalsePattern() {
-        assertFalse(ValidationUtils.emailMatchesPattern("@example.com"));
+        assertFalse(ValidationUtils.isValidEmail("@example.com"));
     }
 
     @Test
     void emailPatternMatches_emailWithSpacesShouldReturnFalsePattern() {
-        assertFalse(ValidationUtils.emailMatchesPattern("test @example.com"));
+        assertFalse(ValidationUtils.isValidEmail("test @example.com"));
     }
 
     @Test
     void emailPatternMatches_validEmailShouldReturnTruePattern() {
-        assertTrue(ValidationUtils.emailMatchesPattern("test@example.com"));
+        assertTrue(ValidationUtils.isValidEmail("test@example.com"));
     }
 }

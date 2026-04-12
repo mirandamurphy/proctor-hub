@@ -1,9 +1,8 @@
 package com.proctorhub.servlet;
 
-import com.proctorhub.service.UserAccountFacade;
+import com.proctorhub.service.UserAccountService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import javax.inject.Inject;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -19,23 +18,14 @@ import java.io.IOException;
  * A facade is used to simplify the interface the Servlet interacts with
  * @author Miranda
  */
+
 @WebServlet(urlPatterns = {"/verify"})
 public class VerifyServlet extends HttpServlet {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(VerifyServlet.class);
 
     @Inject
-    private UserAccountFacade facade;
-
-//    @Override
-//    public void init() throws ServletException {
-//        super.init();
-//        UserDao userDao = new UserDao();
-//        UserRoleDao userRoleDao = new UserRoleDao();
-//        UserService userService = new UserService(userDao, userRoleDao);
-//        EmailService emailService = new EmailService();
-//        facade = new RegistrationFacade(userService, emailService);
-//    }
+    private UserAccountService userAccountService;
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -54,14 +44,14 @@ public class VerifyServlet extends HttpServlet {
 
         try{
             if("resend".equals(action)) {
-                token = facade.resendVerificationEmail(email);
+                token = userAccountService.resendVerificationEmail(email);
                 req.getSession().setAttribute("token", token);
                 req.setAttribute("alertMessage", "Verification code resent. Please check your email.");
                 req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
                 return;
             }
             // normal verification
-            facade.verifyAccount(instId, enteredToken, token);
+            userAccountService.verifyAccount(instId, enteredToken, token);
             resp.sendRedirect(req.getContextPath() + "/login");
         } catch (IllegalArgumentException e) {
             LOGGER.error("IllegalArgumentException: ", e);

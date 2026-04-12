@@ -1,8 +1,6 @@
 package com.proctorhub.service;
 
 import com.proctorhub.dao.UserRepository;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
@@ -10,16 +8,16 @@ import javax.inject.Inject;
 public class AccountVerificationService {
 
     private final UserRepository userRepository;
-    private final TokenValidationService tokenValidationService;
+    private final TokenValidator tokenValidator;
 
     @Inject
-    public AccountVerificationService(UserRepository userRepository, TokenValidationService tokenValidationService) {
+    public AccountVerificationService(UserRepository userRepository, TokenValidator tokenValidator) {
         this.userRepository = userRepository;
-        this.tokenValidationService = tokenValidationService;
+        this.tokenValidator = tokenValidator;
     }
 
-    public void authenticateAccount(String instId, String enteredToken, String token) {
-        tokenValidationService.validateEmailTokenInput(enteredToken, token);
+    public void markAccountVerified(String instId, String enteredToken, String token) {
+        tokenValidator.validateVerificationToken(enteredToken, token);
         userRepository.markVerified(instId);
     }
 }

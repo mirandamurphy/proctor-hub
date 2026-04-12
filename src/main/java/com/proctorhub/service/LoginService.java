@@ -3,8 +3,6 @@ import com.proctorhub.dao.UserRepository;
 import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
@@ -21,14 +19,14 @@ public class LoginService {
         this.passwordService = passwordService;
     }
 
-    public User authenticateLogin(String email, String enteredPassword) {
+    public User authenticateUser(String email, String enteredPassword) {
         User user = userRepository.findByEmail(email);
 
-        if ((user == null) || (!passwordService.doPasswordsMatch(enteredPassword, user.getPasswordHash()))){
+        if ((user == null) || (!passwordService.matches(enteredPassword, user.getPasswordHash()))){
             LOGGER.warn("Login attempt with email: {} that does not exist in system or passwords that do not match", email);
             throw new IllegalArgumentException("An incorrect email or password was entered");
         }
-        if (!user.getVerifiedStatus()) {
+        if (!user.isVerified()) {
             LOGGER.warn("Attempted login with an account that is not verified");
             throw new IllegalArgumentException("Account is not verified.\nPlease verify account by email.");
         }

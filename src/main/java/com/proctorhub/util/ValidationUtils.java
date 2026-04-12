@@ -8,10 +8,10 @@ import java.util.regex.Pattern;
  */
 public class ValidationUtils {
 
-    private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+$");
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+$");
 
-    public static boolean emailMatchesPattern(String email){
-        return email != null && EMAIL.matcher(email).matches();
+    public static boolean isValidEmail(String email){
+        return email != null && EMAIL_PATTERN.matcher(email).matches();
     }
 
     public static boolean isNameNullOrEmpty(String name){
@@ -22,7 +22,7 @@ public class ValidationUtils {
         return (password == null || password.trim().isEmpty());
     }
 
-    public static boolean doPasswordsMatch(String password, String confirmPassword){
+    public static boolean passwordsMatch(String password, String confirmPassword){
         return !isPasswordNullOrEmpty(password) && password.equals(confirmPassword);
     }
 

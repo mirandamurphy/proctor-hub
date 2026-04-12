@@ -12,7 +12,7 @@ public class AuthTokenGenerator {
         private static final SecureRandom secureRandom = new SecureRandom();
         private static final Base64.Encoder base64Encoder = Base64.getUrlEncoder();
 
-        public static String generateEmailToken(){
+        public static String generateVerificationToken(){
             byte[] randomBytes = new byte[4];
             secureRandom.nextBytes(randomBytes);
             return base64Encoder.encodeToString(randomBytes);

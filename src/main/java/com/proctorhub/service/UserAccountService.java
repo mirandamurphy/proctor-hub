@@ -3,14 +3,12 @@ package com.proctorhub.service;
 import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
 
 @Dependent
-public class UserAccountFacade {
+public class UserAccountService {
 
     private final RegistrationValidator registrationValidator;
     private final RegistrationService registrationService;
@@ -19,12 +17,10 @@ public class UserAccountFacade {
     private final EmailService emailService;
     private final PasswordService passwordService;
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserAccountFacade.class);
-
-
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserAccountService.class);
 
     @Inject
-    public UserAccountFacade(RegistrationValidator registrationValidator, RegistrationService registrationService, AccountVerificationService accountVerificationService, LoginService loginService, EmailService emailService, PasswordService passwordService) {
+    public UserAccountService(RegistrationValidator registrationValidator, RegistrationService registrationService, AccountVerificationService accountVerificationService, LoginService loginService, EmailService emailService, PasswordService passwordService) {
         this.registrationValidator = registrationValidator;
         this.registrationService = registrationService;
         this.accountVerificationService = accountVerificationService;
@@ -33,10 +29,10 @@ public class UserAccountFacade {
         this.passwordService = passwordService;
     }
 
-    public String register(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
-        registrationValidator.validateInput(instId, email, firstName, lastName, password, confirmPassword);
+    public String registerUser(String email, String password, String confirmPassword, String instId, String firstName, String lastName){
+        registrationValidator.validateRegistration(instId, email, firstName, lastName, password, confirmPassword);
         String passwordHash =  passwordService.hashPassword(password);
-        if(registrationService.createUser(email, passwordHash, instId, firstName, lastName)) {
+        if(registrationService.registerUser(email, passwordHash, instId, firstName, lastName)) {
             return emailService.sendVerificationEmail(email);
         }
         LOGGER.error("New user was not created because createNewUser() in UserDao returned false for instId: {} email: {}", instId, email);
@@ -48,11 +44,11 @@ public class UserAccountFacade {
     }
 
     public void verifyAccount(String instId, String enteredToken, String token){
-        accountVerificationService.authenticateAccount(instId, enteredToken, token);
+        accountVerificationService.markAccountVerified(instId, enteredToken, token);
     }
 
     public User login(String email, String password){
-        return loginService.authenticateLogin(email, password);
+        return loginService.authenticateUser(email, password);
     }
 
 

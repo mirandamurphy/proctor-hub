@@ -15,7 +15,7 @@ public class User implements Serializable {
     private final String instId;
     private String email;
     private String passwordHash;
-    private boolean verifiedStatus;
+    private boolean verified;
     private final String firstName;
     private final String lastName;
     private final int roleId;
@@ -26,7 +26,7 @@ public class User implements Serializable {
        this.instId = builder.instId;
        this.email = builder.email;
        this.passwordHash = builder.passwordHash;
-       this.verifiedStatus = builder.verifiedStatus;
+       this.verified = builder.verifiedStatus;
        this.firstName = builder.firstName;
        this.lastName = builder.lastName;
        this.roleId = builder.roleId;
@@ -95,8 +95,8 @@ public class User implements Serializable {
     public String getPasswordHash() {
         return passwordHash;
     }
-    public boolean getVerifiedStatus() {
-        return verifiedStatus;
+    public boolean isVerified() {
+        return verified;
     }
     public String getFirstName() {
         return firstName;
@@ -118,7 +118,7 @@ public class User implements Serializable {
         return "User{" +
                 ", instId='" + instId + '\'' +
                 ", email='" + email + '\'' +
-                ", verifiedStatus=" + verifiedStatus +
+                ", verifiedStatus=" + verified +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", roleId=" + roleId +

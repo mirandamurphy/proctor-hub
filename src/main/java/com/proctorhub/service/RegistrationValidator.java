@@ -5,8 +5,6 @@ import com.proctorhub.dao.UserRoleRepository;
 import com.proctorhub.util.ValidationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
@@ -23,13 +21,13 @@ public class RegistrationValidator {
         this.userRoleRepository = userRoleRepository;
     }
 
-    public void validateInput(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
+    public void validateRegistration(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
         if (!userRoleRepository.instIdExists(instId)) {
             LOGGER.warn("Registration attempt with invalid inst id {}", instId);
             throw new IllegalArgumentException("Institution ID is invalid");
         }
 
-        if (!ValidationUtils.emailMatchesPattern(email)) {
+        if (!ValidationUtils.isValidEmail(email)) {
             LOGGER.warn("Registration attempt with invalid email format");
             throw new IllegalArgumentException("Email is invalid");
         }
@@ -49,7 +47,7 @@ public class RegistrationValidator {
             throw new IllegalArgumentException("You must enter a last name");
         }
 
-        if (!ValidationUtils.doPasswordsMatch(password, confirmPassword)) {
+        if (!ValidationUtils.passwordsMatch(password, confirmPassword)) {
             LOGGER.warn("Registration attempt with passwords that do not match");
             throw new IllegalArgumentException("Passwords do not match");
         }

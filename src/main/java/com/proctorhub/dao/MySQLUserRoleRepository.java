@@ -2,8 +2,6 @@ package com.proctorhub.dao;
 import com.proctorhub.data.MySQLConnection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -24,7 +22,6 @@ public class MySQLUserRoleRepository implements UserRoleRepository {
              PreparedStatement stmt = connection.prepareStatement(SELECT_INST_ID_EXISTS)) {
 
             stmt.setString(1, instId);
-            LOGGER.info("Looking for instid: {} in user_role table", instId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     return rs.getBoolean(1); // return true if instId exists

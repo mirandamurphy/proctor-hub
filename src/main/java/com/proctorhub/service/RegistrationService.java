@@ -5,8 +5,6 @@ import com.proctorhub.dao.UserRoleRepository;
 import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
@@ -29,7 +27,7 @@ public class RegistrationService {
         this.userRoleRepository = userRoleRepository;
     }
 
-    public boolean createUser(String email, String passwordHash, String instId, String firstName, String lastName) {
+    public boolean registerUser(String email, String passwordHash, String instId, String firstName, String lastName) {
         int roleId = userRoleRepository.findRoleId(instId);
         User user = new User.UserBuilder()
                 .email(email)
@@ -39,7 +37,7 @@ public class RegistrationService {
                 .instId(instId)
                 .roleId(roleId)
                 .build();
-        if (userRepository.insertUser(user)) {
+        if (userRepository.saveUser(user)) {
             LOGGER.info("Successfully inserted new user with inst id: {} and email: {} ", instId, email);
             return true;
         }

@@ -1,9 +1,9 @@
 package com.proctorhub.servlet;
+
 import com.proctorhub.model.User;
-import com.proctorhub.service.UserAccountFacade;
+import com.proctorhub.service.UserAccountService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import javax.inject.Inject;
 import javax.servlet.ServletException;
@@ -24,20 +24,10 @@ public class LoginServlet extends HttpServlet {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginServlet.class);
 
    @Inject
-    private UserAccountFacade account;
-
-//    @Override
-//    public void init() throws ServletException {
-//        super.init();
-//        UserDao userDao = new UserDao();
-//        UserRoleDao userRoleDao = new UserRoleDao();
-//        UserService userService = new UserService(userDao, userRoleDao);
-//        facade = new AccountFacade(userService);
-//    }
+    private UserAccountService userAccountService;
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        LOGGER.info("LoginServlet doGet Called");
         req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
     }
 
@@ -48,7 +38,7 @@ public class LoginServlet extends HttpServlet {
         String password = req.getParameter("password");
 
         try {
-            User user = account.login(email, password);
+            User user = userAccountService.login(email, password);
             req.getSession().setAttribute("user", user);
             req.getSession().setAttribute("firstName", user.getFirstName());
             LOGGER.info("First name session attribute set to: {}", user.getFirstName());
