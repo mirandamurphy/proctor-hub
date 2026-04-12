@@ -2,10 +2,10 @@ package com.proctorhub.dao;
 
 import com.proctorhub.data.ConnectionPool;
 import com.proctorhub.model.User;
-import com.proctorhub.data.MySQLConnection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import javax.enterprise.context.Dependent;
+import javax.inject.Inject;
 import java.sql.*;
 
 
@@ -15,13 +15,12 @@ public class MySQLUserRepository implements UserRepository {
     private final ConnectionPool connectionPool;
     private static final Logger LOGGER = LoggerFactory.getLogger(MySQLUserRepository.class);
 
-
-
     private static final String INSERT_USER = "INSERT INTO user(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";
     private static final String UPDATE_USER_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE institution_id = ?";
     private static final String SELECT_EMAIL_EXISTS = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
     private static final String SELECT_USER_BY_EMAIL = "SELECT email, password_hash, verified_status, role_id, institution_id, first_name, last_name FROM user WHERE email = ? ";
 
+    @Inject
     public MySQLUserRepository(ConnectionPool connectionPool) {
         this.connectionPool = connectionPool;
     }
@@ -29,7 +28,7 @@ public class MySQLUserRepository implements UserRepository {
 
     @Override
     public boolean saveUser(User user) {
-        try (Connection connection = MySQLConnection.getInstance().getConnection();
+        try (Connection connection = connectionPool.getConnection();
              PreparedStatement stmt = connection.prepareStatement(INSERT_USER)) {
 
             stmt.setString(1, user.getEmail());
@@ -53,7 +52,7 @@ public class MySQLUserRepository implements UserRepository {
     @Override
     public boolean emailExists(String email) {
 
-        try (Connection connection = MySQLConnection.getInstance().getConnection();
+        try (Connection connection = connectionPool.getConnection();
              PreparedStatement stmt = connection.prepareStatement(SELECT_EMAIL_EXISTS)) {
 
             stmt.setString(1, email);
@@ -71,7 +70,7 @@ public class MySQLUserRepository implements UserRepository {
     @Override
     public User findByEmail(String email) {
 
-        try (Connection connection = MySQLConnection.getInstance().getConnection();
+        try (Connection connection = connectionPool.getConnection();
              PreparedStatement stmt = connection.prepareStatement(SELECT_USER_BY_EMAIL)) {
 
             stmt.setString(1, email);
@@ -98,7 +97,7 @@ public class MySQLUserRepository implements UserRepository {
     @Override
     public void markVerified(String instId) {
 
-        try (Connection connection = MySQLConnection.getInstance().getConnection();
+        try (Connection connection = connectionPool.getConnection();
              PreparedStatement stmt = connection.prepareStatement(UPDATE_USER_VERIFICATION_STATUS)) {
 
             stmt.setString(1, instId);
