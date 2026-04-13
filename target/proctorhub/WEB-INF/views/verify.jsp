@@ -1,0 +1,55 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Account Verification</title>
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/style.css" />
+</head>
+
+<body class="verify-page">
+
+<%@ include file="navigation.jsp"%>
+
+<div class="verify-wrapper">
+
+        <%
+            String alertMessage = (String) request.getAttribute("alertMessage");
+            if (alertMessage != null && !alertMessage.isEmpty()) {
+        %>
+        <div class="alert-container">
+            <p class="alert-message">
+                <%= alertMessage %> </p>
+        </div>
+        <%
+            }
+        %>
+
+    <form method="post" action="<%= request.getContextPath() %>/verify" class="verify-form">
+
+       <h2 class="form-title">Verify your account</h2>
+        <p class="form-subtitle">Please enter the verification code sent to your email</p>
+
+        <div class="form-field">
+            <input type="text" name="enteredToken" placeholder="Verification Code" required />
+        </div>
+
+        <button class="btn-submit" type="submit">Verify</button>
+    </form>
+<div class="resend-code">
+    <form method="post" action="<%= request.getContextPath() %>/verify">
+        <input type="hidden" name="action" value="resend">
+        <button class="btn-resend" type="submit">Resend code</button>
+    </form>
+</div>
+
+    <p>Already have an account? <a href="<%= request.getContextPath() %>/login" class="text-link">Login</a></p>
+
+    </div>
+
+
+<%@ include file="footer.jsp"%>
+
+</body>
+</html>
+

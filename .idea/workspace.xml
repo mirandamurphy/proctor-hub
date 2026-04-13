@@ -9,34 +9,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="updates to mvn dependencies">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/logback.xml" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="javadoc add">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/proctor-hub.iml" beforeDir="false" afterPath="$PROJECT_DIR$/proctor-hub.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/qodana.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRoleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRoleRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPoolProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPoolProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AccountVerificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AccountVerificationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/LoginService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/PasswordService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/PasswordService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationValidator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/TokenValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/TokenValidator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserAccountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserAccountService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/VerifyServletTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/VerifyServletTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/beans.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/beans.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/dao/MySQLUserRepositoryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/dao/MySQLUserRepositoryTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -247,7 +227,7 @@
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "ml.llm.LLMThirdPartyAiProvidersConfigurable",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.notifications",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -256,18 +236,6 @@
     ]
   }
 }]]></component>
-  <component name="QodanaHighlightedReportService">
-    <option name="localRunNotPublishedPersistedInfo">
-      <LocalReportPersistedInfo>
-        <option name="path" value="C:\Users\gator\AppData\Local\Temp\qodana_output1\qodana.sarif.json" />
-        <option name="reportGuid" value="78cdf950-1d1d-4ec3-829b-afced1b8b182" />
-        <option name="reportName" value="exam-booking-system/qodana/2026-04-12" />
-      </LocalReportPersistedInfo>
-    </option>
-  </component>
-  <component name="QodanaIsSelectedPersistenceService">
-    <option name="selectedOrLoading" value="true" />
-  </component>
   <component name="QodanaReportsService">
     <option name="descriptions">
       <ReportDescription localRun="true" path="C:\Users\gator\AppData\Local\Temp\qodana_output\qodana.sarif.json" reportGuid="6e1912ac-e65b-438b-b2f5-6e14d37a5622" reportId="exam-booking-system/qodana/2026-04-11" />
@@ -315,32 +283,32 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.VerifyServletTest">
-    <configuration name="DashboardServletTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.java in proctor-hub">
+    <configuration name="AuthTokenGeneratorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.servlet.*" />
+          <option name="PATTERN" value="com.proctorhub.util.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.proctorhub.servlet" />
-      <option name="MAIN_CLASS_NAME" value="com.proctorhub.servlet.DashboardServletTest" />
+      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.AuthTokenGeneratorTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="PasswordServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ValidationUtilsTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.proctorhub.service.*" />
+          <option name="PATTERN" value="com.proctorhub.util.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.proctorhub.service" />
-      <option name="MAIN_CLASS_NAME" value="com.proctorhub.service.PasswordServiceTest" />
+      <option name="PACKAGE_NAME" value="com.proctorhub.util" />
+      <option name="MAIN_CLASS_NAME" value="com.proctorhub.util.ValidationUtilsTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -465,8 +433,8 @@
       </method>
     </configuration>
     <list>
-      <item itemvalue="JUnit.DashboardServletTest" />
-      <item itemvalue="JUnit.PasswordServiceTest" />
+      <item itemvalue="JUnit.AuthTokenGeneratorTest" />
+      <item itemvalue="JUnit.ValidationUtilsTest" />
       <item itemvalue="JUnit.VerifyServletTest" />
       <item itemvalue="JUnit.java in proctor-hub" />
       <item itemvalue="JUnit.proctorhub in proctor-hub" />
@@ -474,11 +442,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.VerifyServletTest" />
         <item itemvalue="JUnit.proctorhub in proctor-hub" />
-        <item itemvalue="JUnit.PasswordServiceTest" />
         <item itemvalue="JUnit.java in proctor-hub" />
-        <item itemvalue="JUnit.DashboardServletTest" />
+        <item itemvalue="JUnit.VerifyServletTest" />
+        <item itemvalue="JUnit.ValidationUtilsTest" />
+        <item itemvalue="JUnit.AuthTokenGeneratorTest" />
       </list>
     </recent_temporary>
   </component>
@@ -554,15 +522,8 @@
       <workItem from="1775569252673" duration="35383000" />
       <workItem from="1775933307334" duration="2484000" />
       <workItem from="1775935877289" duration="30421000" />
-      <workItem from="1776022599484" duration="16267000" />
-    </task>
-    <task id="LOCAL-00139" summary="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests">
-      <option name="closed" value="true" />
-      <created>1774466900969</created>
-      <option name="number" value="00139" />
-      <option name="presentableId" value="LOCAL-00139" />
-      <option name="project" value="LOCAL" />
-      <updated>1774466900969</updated>
+      <workItem from="1776022599484" duration="17277000" />
+      <workItem from="1776042382534" duration="127000" />
     </task>
     <task id="LOCAL-00140" summary="finish adding tests for EmailService, all tests pass">
       <option name="closed" value="true" />
@@ -948,7 +909,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776032295866</updated>
     </task>
-    <option name="localTasksCounter" value="188" />
+    <task id="LOCAL-00188" summary="javadoc add">
+      <option name="closed" value="true" />
+      <created>1776041354601</created>
+      <option name="number" value="00188" />
+      <option name="presentableId" value="LOCAL-00188" />
+      <option name="project" value="LOCAL" />
+      <updated>1776041354601</updated>
+    </task>
+    <option name="localTasksCounter" value="189" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -966,7 +935,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="css updates" />
     <MESSAGE value="add right css to accountverification.jsp" />
     <MESSAGE value="update dashboard.jsp css" />
     <MESSAGE value="login works, add session to dashboard.jsp" />
@@ -991,7 +959,8 @@
     <MESSAGE value="update MySQLUserRepository to use ConnectionPool interface" />
     <MESSAGE value="Add lenient() to HappyPathMocks in RegistrationValidatorTest" />
     <MESSAGE value="updates to mvn dependencies" />
-    <option name="LAST_COMMIT_MESSAGE" value="updates to mvn dependencies" />
+    <MESSAGE value="javadoc add" />
+    <option name="LAST_COMMIT_MESSAGE" value="javadoc add" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -1031,7 +1000,7 @@
     <SUITE FILE_PATH="coverage/exam_booking_system$EmailServiceTest_sendVerificationEmail_validEmailShouldReturnToken.ic" NAME="EmailServiceTest.sendVerificationEmail_validEmailShouldReturnToken Coverage Results" MODIFIED="1774467196674" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>com.proctorhub.service.*</FILTER>
     </SUITE>
-    <SUITE FILE_PATH="coverage/exam_booking_system$java_in_proctor_hub.ic" NAME="java in proctor-hub Coverage Results" MODIFIED="1776030915257" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/exam_booking_system$java_in_proctor_hub.ic" NAME="java in proctor-hub Coverage Results" MODIFIED="1776041899732" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/exam_booking_system$proctorhub_in_proctor_hub.ic" NAME="proctorhub in proctor-hub Coverage Results" MODIFIED="1776031375749" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/exam_booking_system$EmailServiceTest.ic" NAME="EmailServiceTest Coverage Results" MODIFIED="1774467214513" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>com.proctorhub.service.*</FILTER>

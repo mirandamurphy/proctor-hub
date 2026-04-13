@@ -2,8 +2,6 @@ package com.proctorhub.servlet;
 
 
 import com.proctorhub.service.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

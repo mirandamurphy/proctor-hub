@@ -1,0 +1,24 @@
+<Context>
+
+    <Resource name="jdbc/proctor_hub"
+              auth="Container"
+              type="javax.sql.DataSource"
+              username="ph_user"
+              password="CST8288"
+              driverClassName="com.mysql.cj.jdbc.Driver"
+              url="jdbc:mysql://localhost:3306/proctor_hub"
+              maxTotal="20"
+              maxIdle="10"
+              minIdle="2"
+              maxWaitMillis="10000"
+              testOnBorrow="true"
+              validationQuery="SELECT 1"
+              removeAbandonedOnBorrow="true"
+              removeAbandonedTimeout="60"
+              logAbandoned="true"
+              />
+
+
+
+</Context>
+

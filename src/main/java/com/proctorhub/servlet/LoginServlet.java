@@ -48,7 +48,6 @@ public class LoginServlet extends HttpServlet {
      */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        LOGGER.info("LoginServlet doPost Called");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
 
