@@ -99,17 +99,17 @@
     &quot;url&quot;: &quot;https://github.com/mirandamurphy/proctor-hub.git&quot;,
     &quot;accountId&quot;: &quot;b9d2f28a-28b8-43c9-8599-79b74eb652b2&quot;
   },
-  &quot;recentNewPullRequestHead&quot;: {
-    &quot;server&quot;: {
-      &quot;useHttp&quot;: false,
-      &quot;host&quot;: &quot;github.com&quot;,
-      &quot;port&quot;: null,
-      &quot;suffix&quot;: null
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
     },
-    &quot;owner&quot;: &quot;mirandamurphy&quot;,
-    &quot;repository&quot;: &quot;exam-booking-system&quot;
+    "owner": "mirandamurphy",
+    "repository": "exam-booking-system"
   }
-}</component>
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegisterServlet.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar!/javax/servlet/http/HttpSession.class" root0="SKIP_INSPECTION" />
