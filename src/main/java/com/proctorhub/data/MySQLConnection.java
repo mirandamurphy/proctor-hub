@@ -8,11 +8,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 /**
- * Connects to MySQL database and creates a connection pool of size 20
- * @author Miranda
- *
+ * Singleton MySQL connection pool implementation using HikariCP.
+ * Manages and provides database connections to the application.
  */
-
 @Vetoed
 public class MySQLConnection implements ConnectionPool {
 
@@ -33,6 +31,12 @@ public class MySQLConnection implements ConnectionPool {
         this.dataSource = new HikariDataSource(config);
     }
 
+    /**
+     * Provides a singleton MySQL connection pool using HikariCP.
+     * Supplies database connections to the application.
+     *
+     * @return a database connection from the pool
+     */
     public static MySQLConnection getInstance(){
         if (INSTANCE == null){
             synchronized (MySQLConnection.class){

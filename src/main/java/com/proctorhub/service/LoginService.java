@@ -6,6 +6,9 @@ import org.slf4j.LoggerFactory;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
+/**
+ * Service for authenticating users via email and password
+ */
 @Dependent
 public class LoginService {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginService.class);
@@ -13,12 +16,24 @@ public class LoginService {
     private final UserRepository userRepository;
     private final PasswordService passwordService;
 
+    /**
+     * @param userRepository repository for user persistence operations
+     * @param passwordService service for password hashing and comparison
+     */
     @Inject
     public LoginService(UserRepository userRepository, PasswordService passwordService){
         this.userRepository = userRepository;
         this.passwordService = passwordService;
     }
 
+    /**
+     * Authenticates a user by email and password.
+     *
+     * @param email the user's email address
+     * @param enteredPassword the plaintext password the user entered at login
+     * @return the authenticated {@link User}
+     * @throws IllegalArgumentException if email/passsword are not correct or if account unverified
+     */
     public User authenticateUser(String email, String enteredPassword) {
         User user = userRepository.findByEmail(email);
 

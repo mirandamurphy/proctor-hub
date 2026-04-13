@@ -13,30 +13,39 @@ import javax.servlet.http.HttpServletResponse;
 import javax.inject.Inject;
 
 /**
- * This Servlet allows users register for an account.
- * If they have a valid institution id, they will receive an email
- * that contains a verification token.
- * If all registration inputs are valid, they will be redirected to
- * the account-verification to enter the emailed token.
- * A facade is used to simplify the interface the Servlet interacts with
- * @author Miranda
+ * Servlet for user registration.
+ * Validates input, registers the user, and redirects to account verification.
+ * Uses {@link UserAccountService} as a facade for registration logic.
  */
-
 @WebServlet(urlPatterns = {"/register"})
 public class RegistrationServlet extends HttpServlet {
-
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationServlet.class);
-
 
     @Inject
     private UserAccountService userAccountService;
 
+    /**
+     * Forwards GET requests to the registration view.
+     *
+     * @param req  the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
     }
 
+    /**
+     * Registers a new user and redirects to the verification page on success.
+     * Re-renders the registration view with an error message on failure.
+     *
+     * @param req  the HTTP request containing {@code instId}, {@code email}, {@code firstName},
+     *             {@code lastName}, {@code password}, and {@code confirmPassword} parameters
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 

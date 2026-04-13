@@ -9,32 +9,34 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="Add lenient() to HappyPathMocks in RegistrationValidatorTest">
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/AccountVerificationServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/LoginServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/RegistrationServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/DashboardServletTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/LoginServletTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/LogoutServletTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/RegistrationServletTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/VerifyServletTest.java" afterDir="false" />
+    <list default="true" id="3a05769a-8982-4291-897c-7a2b1bad337c" name="Changes" comment="updates to mvn dependencies">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/logback.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/proctor-hub.iml" beforeDir="false" afterPath="$PROJECT_DIR$/proctor-hub.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/qodana.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRoleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/MySQLUserRoleRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/dao/UserRoleRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPool.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPoolProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/ConnectionPoolProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/data/MySQLConnection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/PasswordServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/service/PasswordServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/jBCrypt-0.4/LICENSE" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/jBCrypt-0.4/README" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/jBCrypt-0.4/TODO" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/jBCrypt-0.4/build.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/jBCrypt-0.4/test/org/mindrot/jbcrypt/TestBCrypt.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AccountVerificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/AccountVerificationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/EmailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/LoginService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/PasswordService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/PasswordService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/RegistrationValidator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/TokenValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/TokenValidator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserAccountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/service/UserAccountService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/DashboardServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LoginServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/LogoutServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/RegistrationServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/servlet/VerifyServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/AuthTokenGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/proctorhub/util/ValidationUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/VerifyServletTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/proctorhub/servlet/VerifyServletTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,7 +155,7 @@
     <urls />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
+    <option name="selectedTabId" value="CurrentFile" />
     <option name="showPreview" value="true" />
   </component>
   <component name="ProjectColorInfo">{
@@ -313,7 +315,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Tomcat Server.Tomcat 9.0.115">
+  <component name="RunManager" selected="JUnit.VerifyServletTest">
     <configuration name="DashboardServletTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="proctor-hub" />
       <extension name="coverage">
@@ -472,11 +474,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.VerifyServletTest" />
         <item itemvalue="JUnit.proctorhub in proctor-hub" />
         <item itemvalue="JUnit.PasswordServiceTest" />
         <item itemvalue="JUnit.java in proctor-hub" />
         <item itemvalue="JUnit.DashboardServletTest" />
-        <item itemvalue="JUnit.VerifyServletTest" />
       </list>
     </recent_temporary>
   </component>
@@ -552,15 +554,7 @@
       <workItem from="1775569252673" duration="35383000" />
       <workItem from="1775933307334" duration="2484000" />
       <workItem from="1775935877289" duration="30421000" />
-      <workItem from="1776022599484" duration="9622000" />
-    </task>
-    <task id="LOCAL-00138" summary="update urlToken test to check if it is URL safe after test failed, test now passes">
-      <option name="closed" value="true" />
-      <created>1774466059684</created>
-      <option name="number" value="00138" />
-      <option name="presentableId" value="LOCAL-00138" />
-      <option name="project" value="LOCAL" />
-      <updated>1774466059684</updated>
+      <workItem from="1776022599484" duration="16267000" />
     </task>
     <task id="LOCAL-00139" summary="add check for email pattern in sendVerificationEmail(), identified as missing while writing tests">
       <option name="closed" value="true" />
@@ -946,7 +940,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776025325197</updated>
     </task>
-    <option name="localTasksCounter" value="187" />
+    <task id="LOCAL-00187" summary="updates to mvn dependencies">
+      <option name="closed" value="true" />
+      <created>1776032295866</created>
+      <option name="number" value="00187" />
+      <option name="presentableId" value="LOCAL-00187" />
+      <option name="project" value="LOCAL" />
+      <updated>1776032295866</updated>
+    </task>
+    <option name="localTasksCounter" value="188" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -964,7 +966,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="update css" />
     <MESSAGE value="css updates" />
     <MESSAGE value="add right css to accountverification.jsp" />
     <MESSAGE value="update dashboard.jsp css" />
@@ -989,7 +990,8 @@
     <MESSAGE value="refactor method names" />
     <MESSAGE value="update MySQLUserRepository to use ConnectionPool interface" />
     <MESSAGE value="Add lenient() to HappyPathMocks in RegistrationValidatorTest" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add lenient() to HappyPathMocks in RegistrationValidatorTest" />
+    <MESSAGE value="updates to mvn dependencies" />
+    <option name="LAST_COMMIT_MESSAGE" value="updates to mvn dependencies" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

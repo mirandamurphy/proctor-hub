@@ -12,13 +12,10 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * This Servlet allows a user to verify their account by entering the email token sent to them.
- * If they enter the correct token, their account is authenticated, and they can now log in
- * and access secure dashboard page.
- * A facade is used to simplify the interface the Servlet interacts with
- * @author Miranda
+ * Servlet for user account verification.
+ * Validates token input, verifies account, and redirects to log in.
+ * Uses {@link UserAccountService} as a facade for verification logic.
  */
-
 @WebServlet(urlPatterns = {"/verify"})
 public class VerifyServlet extends HttpServlet {
 
@@ -27,12 +24,30 @@ public class VerifyServlet extends HttpServlet {
     @Inject
     private UserAccountService userAccountService;
 
+
+    /**
+     * Forwards GET requests to the verification view.
+     *
+     * @param req  the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.getSession().removeAttribute("token");
         req.getRequestDispatcher("/WEB-INF/views/verify.jsp").forward(req, resp);
     }
 
+    /**
+     * Verifies user account and redirects to the login page on success.
+     * Re-renders the verification view with an error message on failure or resend.
+     *
+     * @param req  the HTTP request containing {@code action} and {@code enteredToken} parameters,
+     *             and session attributes {@code token}, {@code email}, and {@code instId}
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
@@ -52,6 +67,9 @@ public class VerifyServlet extends HttpServlet {
             }
             // normal verification
             userAccountService.verifyAccount(instId, enteredToken, token);
+            req.getSession().removeAttribute("token");
+            req.getSession().removeAttribute("email");
+            req.getSession().removeAttribute("instId");
             resp.sendRedirect(req.getContextPath() + "/login");
         } catch (IllegalArgumentException e) {
             LOGGER.error("IllegalArgumentException: ", e);

@@ -8,6 +8,9 @@ import org.slf4j.LoggerFactory;
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
+/**
+ * Validates registration input from the user
+ */
 @Dependent
 public class RegistrationValidator {
     private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationValidator.class);
@@ -15,12 +18,29 @@ public class RegistrationValidator {
     private final UserRepository userRepository;
     private final UserRoleRepository userRoleRepository;
 
+    /**
+     * @param userRepository repository for user persistence operations
+     * @param userRoleRepository repository for user role persistence operations
+     */
     @Inject
     public RegistrationValidator(UserRepository userRepository, UserRoleRepository userRoleRepository) {
         this.userRepository = userRepository;
         this.userRoleRepository = userRoleRepository;
     }
 
+    /**
+     * Validates registration input from the user
+     *
+     * @param instId          the institution id entered
+     * @param email           the email entered
+     * @param firstName       the first name entered
+     * @param lastName        the last name entered
+     * @param password        the password entered
+     * @param confirmPassword the password entered in the confirm password field
+     * @throws IllegalArgumentException if the institution ID is invalid, email is invalid or
+     *                                  already registered, first/last name is empty,
+     *                                  or passwords do not match
+     */
     public void validateRegistration(String instId, String email, String firstName, String lastName, String password, String confirmPassword) {
         if (!userRoleRepository.instIdExists(instId)) {
             LOGGER.warn("Registration attempt with invalid inst id {}", instId);

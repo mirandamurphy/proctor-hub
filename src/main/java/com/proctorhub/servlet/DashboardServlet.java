@@ -11,32 +11,39 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
-/** This servlet allows authenticated users to access secure dashboard page
- * The page allows users to access the features they have permission for.
- * @author Miranda
+/**
+ * Servlet for the secure dashboard page.
+ * Redirects unauthenticated users to login, then forwards authenticated
+ * users to the dashboard view with their profile attributes.
+ *
  */
-
 @WebServlet(urlPatterns = "/dashboard")
 public class DashboardServlet extends HttpServlet {
     private static final Logger LOGGER = LoggerFactory.getLogger(DashboardServlet.class);
 
+
+    /**
+     * Handles GET requests to the dashboard.
+     * Validates the session, sets cache headers, and forwards to the dashboard view.
+     *
+     * @param req  the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        LOGGER.info("DashboardServlet doGet called");
 
-        // check session before letting into secure page
         HttpSession session = req.getSession(false);
         if ((session == null) || (session.getAttribute("user") == null)) {
             resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        // set cache headers before forwarding
         resp.setHeader("Cache-Control", "no-cache, no-store, must-revalidate" );
         resp.setHeader("Pragma", "no-cache");
         resp.setHeader("Expires", "0");
 
-        // forward to view
         User user = (User) session.getAttribute("user");
         req.setAttribute("email", user.getEmail());
         req.setAttribute("firstName", user.getFirstName());

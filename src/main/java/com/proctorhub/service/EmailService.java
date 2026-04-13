@@ -7,7 +7,7 @@ import javax.enterprise.context.ApplicationScoped;
 
 
 /**
- * Mock emails sent to user
+ * Service for sending mock emails to the user
  */
 
 @ApplicationScoped
@@ -15,6 +15,12 @@ public class EmailService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(EmailService.class);
 
+    /**
+     * Sends mock verification email to the user via Logs
+     *
+     * @param email the user's email
+     * @return verification token
+     */
     public String sendVerificationEmail(String email) {
         String token = AuthTokenGenerator.generateVerificationToken();
         LOGGER.info("[SYSTEM] Sending verification to email to {} .... ", email);

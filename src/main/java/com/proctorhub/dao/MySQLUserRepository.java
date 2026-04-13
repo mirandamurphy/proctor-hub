@@ -1,7 +1,6 @@
 package com.proctorhub.dao;
 
 import com.proctorhub.data.ConnectionPool;
-import com.proctorhub.data.MySQLConnection;
 import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,13 +8,15 @@ import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 import java.sql.*;
 
-
+/**
+ * Data Access Object for managing {@link User} entities using a JDBC Driver and MySQL database.
+ * Provides CRUD operations and custom search methods for user-related data in persistent storage.
+ */
 @Dependent
 public class MySQLUserRepository implements UserRepository {
 
-    private final ConnectionPool connectionPool;
     private static final Logger LOGGER = LoggerFactory.getLogger(MySQLUserRepository.class);
-
+    private final ConnectionPool connectionPool;
     private static final String INSERT_USER = "INSERT INTO user(email, password_hash, role_id, institution_id,  first_name, last_name) values (?, ?, ?, ?, ?, ?)";
     private static final String UPDATE_USER_VERIFICATION_STATUS = "UPDATE user SET verified_status = true WHERE institution_id = ?";
     private static final String SELECT_EMAIL_EXISTS = "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)";
@@ -26,7 +27,12 @@ public class MySQLUserRepository implements UserRepository {
         this.connectionPool = connectionPool;
     }
 
-
+    /**
+     * Persists a new user in the database.
+     *
+     * @param user the user to save
+     * @return true if the insert was successful, false otherwise
+     */
     @Override
     public boolean saveUser(User user) {
         try (Connection connection = connectionPool.getConnection();
@@ -50,6 +56,12 @@ public class MySQLUserRepository implements UserRepository {
         return false;
     }
 
+    /**
+     * Checks if a user with the given email exists.
+     *
+     * @param email the email to check
+     * @return true if the email exists, false otherwise
+     */
     @Override
     public boolean emailExists(String email) {
 
@@ -68,6 +80,12 @@ public class MySQLUserRepository implements UserRepository {
         return false;
     }
 
+    /**
+     * Retrieves a user by email.
+     *
+     * @param email the email to search for
+     * @return the matching user, or null if not found
+     */
     @Override
     public User findByEmail(String email) {
 
@@ -95,6 +113,12 @@ public class MySQLUserRepository implements UserRepository {
         return null;
     }
 
+
+    /**
+     * Marks a user as verified using their institution ID.
+     *
+     * @param instId the institution ID of the user
+     */
     @Override
     public void markVerified(String instId) {
 

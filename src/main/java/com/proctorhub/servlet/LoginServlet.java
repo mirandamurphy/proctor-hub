@@ -13,12 +13,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * This Servlet allows users to log in to their account.
- * If they are an authenticated user, they will be redirected to the dashboard.
- * A facade is used to simplify the interface the Servlet interacts with
- * @author Miranda
+ * Servlet for user login.
+ * Redirects authenticated users to the dashboard.
+ * Uses {@link UserAccountService} as a facade for authentication logic.
  */
-
 @WebServlet(urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginServlet.class);
@@ -26,11 +24,28 @@ public class LoginServlet extends HttpServlet {
    @Inject
     private UserAccountService userAccountService;
 
+    /**
+     * Forwards GET requests to the login view.
+     *
+     * @param req  the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
     }
 
+    /**
+     * Authenticates the user and redirects to the dashboard on success.
+     * Re-renders the login view with an error message on failure.
+     *
+     * @param req  the HTTP request containing {@code email} and {@code password} parameters
+     * @param resp the HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         LOGGER.info("LoginServlet doPost Called");

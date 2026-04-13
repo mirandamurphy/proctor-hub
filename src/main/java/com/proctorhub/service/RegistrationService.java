@@ -9,7 +9,7 @@ import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 
 /**
- * Unified interface for user registration and login for client
+ * Service for r
  * @author Miranda
  */
 

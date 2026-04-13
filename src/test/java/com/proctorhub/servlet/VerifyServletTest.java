@@ -25,12 +25,12 @@ public class VerifyServletTest {
 
     @Test
     void doGet_shouldRemoveTokenFromSessionAndForwardToVerifyJsp() throws Exception {
-        when(req.getSession()).thenReturn(session);
+
         when(req.getRequestDispatcher("/WEB-INF/views/verify.jsp")).thenReturn(dispatcher);
 
         servlet.doGet(req, resp);
 
-        verify(session).removeAttribute("token");
+        verify(session, never()).removeAttribute("token");
         verify(dispatcher).forward(req, resp);
     }
 
@@ -77,6 +77,9 @@ public class VerifyServletTest {
         servlet.doPost(req, resp);
 
         verify(userAccountService).verifyAccount("3636038", "token=", "token=");
+        verify(session).removeAttribute("token");
+        verify(session).removeAttribute("email");
+        verify(session).removeAttribute("instId");
         verify(resp).sendRedirect("/proctorhub/login");
     }
 

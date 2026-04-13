@@ -7,15 +7,21 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-
 /**
- * This Servlet will be used to allow a user to logout securely
- * @author Miranda
+ * Servlet for secure use logout.
  */
 @WebServlet(urlPatterns = "/logout")
 public class LogoutServlet extends HttpServlet {
 
 
+    /**
+     * Logs out the current user by invalidating the session and clearing cache.
+     * Redirects to the home page after logout.
+     *
+     * @param req  the HTTP request
+     * @param resp the HTTP response
+     * @throws IOException if an I/O error occurs during redirect
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws  IOException {
 
@@ -24,13 +30,11 @@ public class LogoutServlet extends HttpServlet {
             session.invalidate();
         }
 
-        // set cache headers before forwarding
         resp.setHeader("Cache-Control", "no-cache, no-store, must-revalidate" );
         resp.setHeader("Pragma", "no-cache");
         resp.setHeader("Expires", "0");
 
         resp.sendRedirect(req.getContextPath()+ "/index.jsp");
-       
     }
 
 }

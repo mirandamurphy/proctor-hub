@@ -1,5 +1,6 @@
 package com.proctorhub.dao;
 import com.proctorhub.data.ConnectionPool;
+import com.proctorhub.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import javax.enterprise.context.Dependent;
@@ -9,6 +10,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Data Access Object for managing {@link User} entities using a JDBC Driver and MySQL database.
+ * Provides CRUD operations and custom search methods for user-related data in persistent storage.
+ */
 @Dependent
 public class MySQLUserRoleRepository implements UserRoleRepository {
 
@@ -23,6 +28,12 @@ public class MySQLUserRoleRepository implements UserRoleRepository {
         this.connectionPool = connectionPool;
     }
 
+    /**
+     * Checks if an institution ID exists in the user_role table.
+     *
+     * @param instId the institution ID to check
+     * @return true if the ID exists, false otherwise
+     */
     @Override
     public boolean instIdExists(String instId) {
         try (Connection connection = connectionPool.getConnection();
@@ -40,6 +51,12 @@ public class MySQLUserRoleRepository implements UserRoleRepository {
         return false;
     }
 
+    /**
+     * Retrieves the role ID associated with an institution ID.
+     *
+     * @param instId the institution ID
+     * @return the role ID, or -1 if not found
+     */
     @Override
     public int findRoleId(String instId){
 

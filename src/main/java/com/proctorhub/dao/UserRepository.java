@@ -2,6 +2,9 @@ package com.proctorhub.dao;
 
 import com.proctorhub.model.User;
 
+/**
+ * Defines data access operations for {@link User} entities.
+ */
 public interface UserRepository {
 
     boolean saveUser(User user);
