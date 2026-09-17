@@ -1,4 +1,4 @@
-C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\test\java\com\proctorhub\data\MySQLConnectionTest.java
-C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\test\java\com\proctorhub\service\EmailServiceTest.java
-C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\test\java\com\proctorhub\util\AuthTokenGeneratorTest.java
-C:\Users\gator\IdeaProjects\WEB_APPS\ProctorHub\exam-booking-system\src\test\java\com\proctorhub\util\ValidationUtilsTest.java
+/app/src/test/java/com/proctorhub/data/MySQLConnectionTest.java
+/app/src/test/java/com/proctorhub/service/EmailServiceTest.java
+/app/src/test/java/com/proctorhub/util/AuthTokenGeneratorTest.java
+/app/src/test/java/com/proctorhub/util/ValidationUtilsTest.java
