@@ -1,41 +1,102 @@
 # PROCTOR HUB 
 
-### HIGH LEVEL REQUIREMENTS 
+## Overview
+Proctor Hub is an exam booking web application designed for students, professors, and disability counsellors. It aims to facilitate the process of scheduling, managing, and taking exams with necessary accommodations.
 
-<b> User Authentication </b> 
+## Features Implemented
 
-The system must verify user identity via login credentials, assign roles (Student, Professor, Counsellor, Admin) based on institutional ID, and grant access only to role-enabled features. 
+**User Authentication & Registration**
+- **PR0001 - User registers with credentials and ID number**: Users can sign up for an account using their institutional ID.
+- **PR0002 - System validates ID**: The system ensures the provided ID is valid against institutional records.
+- **PR0003 - System assigns role based on ID**: Users are automatically assigned appropriate roles (Student, Professor, Disability Counsellor, Admin).
+- **PR0004 - System sends email verification link**: An email is sent to the user to verify their account.
+- **PR0005 - User verifies email**: Users confirm their identity by clicking the link.
+- **PR0006 - System activates account**: Once verified, the account becomes fully active.
 
-### CORE FEATURES
+**Login and Access Control**
+- **PR0007 - User enters credentials**: Secure login functionality.
+- **PR0008 - System authenticates User**: Verifies email and password.
+- **PR0009 - System grants role-based access**: Displays specific dashboards (e.g., Student dashboard vs. Professor dashboard) depending on the user's role.
 
-<b>Registration:</b>
+**Password Recovery**
+- **PR0010 - User requests password reset**
+- **PR0011 - System emails reset link**
+- **PR0012 - User submits new password**
+- **PR0013 - System updates password**
 
-PR0001 - User registers with credentials and ID number 
+## Getting Started Instructions
 
-PR0002 - System validates ID 
+### Prerequisites
+- Java 8
+- Maven 3.x
+- MySQL 8.x
 
-PR0003 - System assigns role based on ID 
+### Installation
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd proctor-hub
+   ```
 
-PR0004 - System sends email verification link 
+2. **Database Setup**
+   - Create a MySQL database and import the provided schema.
+   ```bash
+   mysql -u root -p < proctorhub.sql
+   ```
 
-PR0005 - User verifies email 
+3. **Build the Application**
+   Use Maven to resolve dependencies and build the WAR file:
+   ```bash
+   mvn clean install
+   ```
 
-PR0006 - System activates account  
+4. **Run the Application**
+   Deploy the generated `target/proctorhub.war` to your Tomcat or compatible Servlet container server.
 
-<b>Login:</b>
+## Limitations
+Currently, the application implements user authentication and role-based access control, but the following core exam management features are **not yet implemented**:
+- **Exam Booking**: Students cannot yet book or schedule their exams.
+- **Course Management**: Professors cannot create or manage courses.
+- **Exam Management**: Professors cannot upload or define exam details (duration, format).
+- **Accommodations Workflow**: Disability counsellors cannot yet review, approve, or manage specific accommodations for student exams.
 
-PR0007 - User enters credentials 
+## Database Schema (ERD)
 
-PR0008 - System authenticates User 
+```mermaid
+erDiagram
+    ROLE ||--o{ USER_ROLE : "referenced by"
+    ROLE ||--o{ USER : "assigned to"
+    USER_ROLE ||--o{ USER : "identifies"
 
-PR0009 - System grants role-based access 
-
-<b>Password Recovery:</b>
-
-PR0010 - User requests password reset 
-
-PR0011 - System emails reset link 
-
-PR0012 - User submits new password 
-
-PR0013 - System updates password 
+    ROLE {
+        int role_id PK
+        varchar role_name
+    }
+    USER_ROLE {
+        varchar institution_id PK
+        int role_id FK
+    }
+    COURSE {
+        int course_id PK
+        varchar course_code
+        varchar course_name
+    }
+    EXAM {
+        int exam_id PK
+        varchar title
+        varchar exam_format
+        smallint duration
+        datetime due_date
+    }
+    USER {
+        int user_id PK
+        varchar email
+        varchar password_hash
+        tinyint verified_status
+        int role_id FK
+        varchar institution_id FK
+        varchar first_name
+        varchar last_name
+        timestamp created_at
+    }
+```
