@@ -27,9 +27,10 @@ Proctor Hub is an exam booking web application designed for students, professors
 ## Getting Started Instructions
 
 ### Prerequisites
-- Java 8
+- Java 8 EE
 - Maven 3.x
-- MySQL 8.x
+- MySQL 8 (Community Version)
+- Tomcat 9
 
 ### Installation
 1. **Clone the repository**
@@ -53,12 +54,26 @@ Proctor Hub is an exam booking web application designed for students, professors
 4. **Run the Application**
    Deploy the generated `target/proctorhub.war` to your Tomcat or compatible Servlet container server.
 
-## Limitations
-Currently, the application implements user authentication and role-based access control, but the following core exam management features are **not yet implemented**:
+## Technologies Used
+- **Java 8 EE**: Core programming language and enterprise edition platform.
+- **MySQL 8 (Community Version)**: Relational database.
+- **HikariCP 4.0.3**: Database connection pool.
+- **jBCrypt**: Password hashing library.
+- **Tomcat 9**: Servlet container (compatible with the generated WAR file).
+
+## Limitations & Scope
+User authentication and authorization were the **sole focus** for this project. Consequently, the following core exam management features are considered out of scope and are **not yet implemented**:
 - **Exam Booking**: Students cannot yet book or schedule their exams.
 - **Course Management**: Professors cannot create or manage courses.
 - **Exam Management**: Professors cannot upload or define exam details (duration, format).
 - **Accommodations Workflow**: Disability counsellors cannot yet review, approve, or manage specific accommodations for student exams.
+
+## What I Learned
+- Gained a behind-the-scenes understanding of how Servlet technology works.
+- Implemented user authentication from scratch without relying on abstractions like ORMs, Spring Security, or ExceptionHandlers. This provided a much deeper appreciation for what happens under the hood when using frameworks like Spring/Spring Boot.
+- Learned how to resourcefully search for and integrate libraries compatible with older technologies, such as jBCrypt for password hashing and HikariCP for database connection pooling.
+- Explored integrating design patterns into systems and observed their benefits, such as using the Singleton pattern for the MySQL database connection manager.
+- Reinforced the importance of testing in software development.
 
 ## Database Schema (ERD)
 
