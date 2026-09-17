@@ -9,8 +9,8 @@ Proctor Hub is an exam booking web application designed for students, professors
 - **PR0001 - User registers with credentials and ID number**: Users can sign up for an account using their institutional ID.
 - **PR0002 - System validates ID**: The system ensures the provided ID is valid against institutional records.
 - **PR0003 - System assigns role based on ID**: Users are automatically assigned appropriate roles (Student, Professor, Disability Counsellor, Admin).
-- **PR0004 - System sends email verification link**: An email is sent to the user to verify their account.
-- **PR0005 - User verifies email**: Users confirm their identity by clicking the link.
+- **PR0004 - System sends email verification code**: A verification code is generated to verify their account. (Note: The project currently mocks sending emails by printing them to the logs via SLF4J).
+- **PR0005 - User verifies email**: Users confirm their identity by entering the verification code.
 - **PR0006 - System activates account**: Once verified, the account becomes fully active.
 
 **Login and Access Control**
@@ -20,7 +20,7 @@ Proctor Hub is an exam booking web application designed for students, professors
 
 **Password Recovery**
 - **PR0010 - User requests password reset**
-- **PR0011 - System emails reset link**
+- **PR0011 - System emails reset code**: (Note: The project currently mocks sending emails by printing them to the logs via SLF4J).
 - **PR0012 - User submits new password**
 - **PR0013 - System updates password**
 
