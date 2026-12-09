@@ -35,7 +35,7 @@ Proctor Hub is an exam booking web application designed for students, professors
 ### Installation
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/mirandamurphy/proctor-hub.git
    cd proctor-hub
    ```
 
